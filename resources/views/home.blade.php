@@ -138,7 +138,7 @@
                 <article class="flex flex-col rounded-[2px] border border-navy/12 bg-white/90 p-7 folio-shadow paper-grain">
                     <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">{{ $plan->name }}</p>
                     <p class="mt-5 font-display text-4xl text-navy">{{ $plan->currency }} {{ number_format((float) $plan->monthly_price, 0) }}</p>
-                    <p class="mt-1 text-xs text-ink/55">per month · {{ $plan->billing_hint ?? 'billed monthly' }}</p>
+                    <p class="mt-1 text-xs text-ink/55">per month · billed monthly</p>
                     @if ($plan->description)
                         <p class="mt-5 text-sm leading-7 text-ink/65">{{ $plan->description }}</p>
                     @endif

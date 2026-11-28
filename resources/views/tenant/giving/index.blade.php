@@ -128,7 +128,7 @@
                     return response.json();
                 })
                 .then(function (data) {
-                    tithe.textContent = (data.currency || '') + ' ' + Number(data.expected_tithe || 0).toLocaleString();
+                    tithe.textContent = 'UGX ' + Number(data.expected_tithe || 0).toLocaleString();
                     note.textContent = data.note || '';
                     result.classList.remove('hidden');
                 })

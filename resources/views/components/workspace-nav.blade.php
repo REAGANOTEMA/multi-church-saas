@@ -36,7 +36,7 @@
     };
 @endphp
 
-<nav {{ $attributes ?? '' }} aria-label="Workspace navigation" class="scrollbar-slim h-full overflow-y-auto py-6">
+<nav {{ $attributes->merge(['class' => 'scrollbar-slim h-full overflow-y-auto py-6']) }} aria-label="Workspace navigation">
     <p class="px-4 pb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold/80">Workspace</p>
     <div class="space-y-0.5">
         @foreach ($workspaceLinks as $link)
