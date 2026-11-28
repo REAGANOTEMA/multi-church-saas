@@ -40,7 +40,6 @@ class LoginController extends Controller
 
         Auth::login($user, (bool) ($credentials['remember'] ?? false));
         $request->session()->regenerate();
-        $request->session()->put('church_id', $user->church_id);
 
         return redirect()->intended(route('dashboard'));
     }
@@ -49,6 +48,7 @@ class LoginController extends Controller
     {
         return view('auth.register', [
             'plans' => \App\Models\Plan::where('is_active', true)->orderBy('sort_order')->get(),
+            'selectedPlan' => request()->query('plan'),
         ]);
     }
 
@@ -61,6 +61,7 @@ class LoginController extends Controller
             'admin_email' => ['required', 'email', 'max:191', 'unique:users,email'],
             'email' => ['required', 'email', 'max:191'],
             'phone' => ['nullable', 'string', 'max:50'],
+            'address' => ['nullable', 'string', 'max:500'],
             'password' => ['required', 'string', 'min:10', 'confirmed'],
             'country' => ['nullable', 'string', 'max:120'],
             'city' => ['nullable', 'string', 'max:120'],
@@ -73,7 +74,6 @@ class LoginController extends Controller
 
         Auth::login($result['user'], true);
         $request->session()->regenerate();
-        $request->session()->put('church_id', $result['church']->id);
 
         return redirect()->route('dashboard')->with('status', 'Your church workspace is ready. Your 14-day trial has started.');
     }

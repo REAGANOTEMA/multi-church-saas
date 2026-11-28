@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ApiToken;
+use App\Models\Notification;
 use App\Services\ApiTokenService;
 use App\Services\ReportService;
 use App\Support\TenantContext;
@@ -46,8 +47,8 @@ class DashboardController extends Controller
             'email' => ['required', 'email', 'max:191'],
             'address' => ['nullable', 'string', 'max:1000'],
             'service_times' => ['nullable', 'string', 'max:1000'],
-            'primary_color' => ['nullable', 'string', 'max:20'],
-            'secondary_color' => ['nullable', 'string', 'max:20'],
+            'primary_color' => ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'],
+            'secondary_color' => ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'vision' => ['nullable', 'string'],
             'mission' => ['nullable', 'string'],
             'history' => ['nullable', 'string'],
@@ -76,7 +77,10 @@ class DashboardController extends Controller
         $expiresAt = isset($data['expires_in_days']) ? now()->addDays((int) $data['expires_in_days']) : null;
         $result = $tokens->create(Auth::user(), $data['name'], ['*'], $expiresAt);
 
-        return back()->with('status', 'Token created. Copy it now: '.$result['token']);
+        return view('settings.tokens', [
+            'tokens' => ApiToken::where('user_id', Auth::id())->latest()->get(),
+            'newToken' => $result['token'],
+        ]);
     }
 
     public function revokeToken(ApiToken $token)
@@ -85,5 +89,25 @@ class DashboardController extends Controller
         $token->update(['revoked_at' => now()]);
 
         return back()->with('status', 'Token revoked.');
+    }
+
+    public function markNotificationsRead()
+    {
+        Notification::where('user_id', Auth::id())
+            ->whereNull('read_at')
+            ->update(['read_at' => now()]);
+
+        return back()->with('status', 'All notifications were marked as read.');
+    }
+
+    public function markNotificationRead(Notification $notification)
+    {
+        abort_unless((int) $notification->user_id === (int) Auth::id(), 404);
+
+        if (! $notification->read_at) {
+            $notification->update(['read_at' => now()]);
+        }
+
+        return back()->with('status', 'Notification marked as read.');
     }
 }

@@ -36,38 +36,64 @@ class TenantContext
         return $this->bypass;
     }
 
+    public function clear(): void
+    {
+        $this->church = null;
+        $this->bypass = false;
+    }
+
+    public function isPlatformAdmin(): bool
+    {
+        return Auth::user()?->isSuperAdmin() === true;
+    }
+
     public function resolveFromRequest(): ?Church
     {
         $request = request();
-        $slug = $request->route('church');
-        if (is_string($slug)) {
-            return Church::where('slug', $slug)->orWhere('custom_domain', $slug)->first();
+        $user = Auth::user();
+
+        $routeChurch = $request->route('church');
+        if ($routeChurch instanceof Church) {
+            return $routeChurch;
+        }
+
+        if (is_string($routeChurch) && $routeChurch !== '') {
+            return Church::where('slug', $routeChurch)
+                ->orWhere('custom_domain', $routeChurch)
+                ->first();
         }
 
         $host = strtolower((string) $request->getHost());
-        $parts = explode('.', $host);
-        $reserved = ['www', 'app', 'admin', 'api', 'localhost', '127', 'test', 'multi-church-saas'];
-        if (count($parts) > 2 && ! in_array($parts[0], $reserved, true)) {
-            return Church::where('slug', $parts[0])->orWhere('custom_domain', $host)->first();
+        if ($host && $host !== config('app.central_host')) {
+            $domainChurch = Church::where('custom_domain', $host)->first();
+            if ($domainChurch) {
+                return $domainChurch;
+            }
+
+            $parts = explode('.', $host);
+            $centralHost = config('app.central_host');
+            if ($centralHost && str_ends_with($host, '.'.$centralHost) && count($parts) > 2) {
+                $subdomainChurch = Church::where('slug', $parts[0])->first();
+                if ($subdomainChurch) {
+                    return $subdomainChurch;
+                }
+            }
         }
 
-        if ($request->hasHeader('X-Church-Slug')) {
-            return Church::where('slug', $request->header('X-Church-Slug'))->first();
-        }
+        if ($user) {
+            if ($user->isSuperAdmin()) {
+                $headerSlug = $request->header('X-Church-Slug') ?: $request->query('church');
+                if (is_string($headerSlug) && $headerSlug !== '') {
+                    $church = Church::where('slug', $headerSlug)->first();
+                    if ($church) {
+                        return $church;
+                    }
+                }
 
-        $querySlug = $request->query('church');
-        if (is_string($querySlug) && $querySlug !== '') {
-            return Church::where('slug', $querySlug)->first();
-        }
+                return null;
+            }
 
-        $sessionChurch = $request->session()->get('church_id');
-        if ($sessionChurch) {
-            return Church::find($sessionChurch);
-        }
-
-        $user = Auth::user();
-        if ($user && $user->church_id) {
-            return Church::find($user->church_id);
+            return $user->church_id ? Church::find($user->church_id) : null;
         }
 
         return null;

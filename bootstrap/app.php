@@ -3,6 +3,7 @@
 use App\Http\Middleware\ApiTokenAuth;
 use App\Http\Middleware\EnsurePermission;
 use App\Http\Middleware\EnsureRole;
+use App\Http\Middleware\EnsureTenantAccess;
 use App\Http\Middleware\EnsureSubscriptionActive;
 use App\Http\Middleware\ResolveChurch;
 use App\Http\Middleware\SecureHeaders;
@@ -20,8 +21,10 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [SecureHeaders::class, ResolveChurch::class]);
         $middleware->api(append: [SecureHeaders::class, ApiTokenAuth::class, ResolveChurch::class]);
+        $middleware->throttleApi();
         $middleware->alias([
-            'tenant' => ResolveChurch::class,
+            'tenant' => EnsureTenantAccess::class,
+            'church' => ResolveChurch::class,
             'subscription' => EnsureSubscriptionActive::class,
             'role' => EnsureRole::class,
             'permission' => EnsurePermission::class,

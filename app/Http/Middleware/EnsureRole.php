@@ -2,7 +2,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Support\TenantContext;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -22,10 +21,6 @@ class EnsureRole
 
         if (! $user->hasAnyRole($roles)) {
             abort(403);
-        }
-
-        if (in_array('super_admin', $roles, true)) {
-            app(TenantContext::class)->bypass();
         }
 
         return $next($request);

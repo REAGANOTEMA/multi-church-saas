@@ -25,6 +25,7 @@ class MfaController extends Controller
     {
         $data = $request->validate(['code' => ['required', 'string', 'max:100']]);
         $user = User::findOrFail(session('mfa_user_id'));
+        abort_unless($user->status === 'active', 403, 'This account is not active.');
         $verified = $mfa->verify($user->two_factor_secret ? Crypt::decryptString($user->two_factor_secret) : '', $data['code']);
 
         if (! $verified) {
@@ -38,7 +39,6 @@ class MfaController extends Controller
         Auth::login($user, (bool) session('mfa_remember'));
         $request->session()->regenerate();
         $request->session()->forget(['mfa_user_id', 'mfa_remember']);
-        $request->session()->put('church_id', $user->church_id);
 
         return redirect()->intended(route('dashboard'));
     }
@@ -70,8 +70,11 @@ class MfaController extends Controller
         return redirect()->route('dashboard')->with('status', 'Two-factor authentication is enabled.');
     }
 
-    public function disable(MfaService $mfa)
+    public function disable(Request $request, MfaService $mfa)
     {
+        $request->validate(['password' => ['required', 'string']]);
+        abort_unless(Auth::validate(['email' => Auth::user()->email, 'password' => $request->input('password')]), 403);
+
         $mfa->disable(Auth::user());
 
         return redirect()->route('dashboard')->with('status', 'Two-factor authentication is disabled.');

@@ -10,6 +10,7 @@ use App\Models\Plan;
 use App\Models\Subscription;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+
 use Illuminate\Support\Str;
 
 class ChurchRegistrationService
@@ -45,8 +46,6 @@ class ChurchRegistrationService
                 'timezone' => $data['timezone'] ?? 'Africa/Kampala',
             ]);
 
-            $owner->assignRole('church_admin');
-
             Member::create([
                 'church_id' => $church->id,
                 'user_id' => $owner->id,
@@ -66,6 +65,10 @@ class ChurchRegistrationService
                 'phone' => $data['phone'] ?? null,
                 'is_main' => true,
             ]);
+
+            app(ChurchSetupService::class)->setup($church);
+            $owner->assignRole('senior_pastor');
+            $owner->assignRole('church_admin');
 
             $subscription = null;
             if ($plan) {

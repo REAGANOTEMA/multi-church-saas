@@ -64,6 +64,13 @@ class User extends Authenticatable
         return DB::table('user_roles')
             ->join('roles', 'roles.id', '=', 'user_roles.role_id')
             ->where('user_roles.user_id', $this->id)
+            ->whereColumn('user_roles.church_id', 'roles.church_id')
+            ->where(function ($query): void {
+                $query->where('user_roles.church_id', $this->church_id);
+                if (! $this->church_id) {
+                    $query->orWhereNull('user_roles.church_id');
+                }
+            })
             ->where('roles.slug', $role)
             ->exists();
     }
@@ -86,9 +93,12 @@ class User extends Authenticatable
         }
 
         return DB::table('user_roles')
+            ->join('roles', 'roles.id', '=', 'user_roles.role_id')
             ->join('role_permissions', 'role_permissions.role_id', '=', 'user_roles.role_id')
             ->join('permissions', 'permissions.id', '=', 'role_permissions.permission_id')
             ->where('user_roles.user_id', $this->id)
+            ->whereColumn('user_roles.church_id', 'roles.church_id')
+            ->where('user_roles.church_id', $this->church_id)
             ->where('permissions.slug', $permission)
             ->exists();
     }
@@ -100,16 +110,51 @@ class User extends Authenticatable
 
     public function assignRole(string $slug): void
     {
-        $role = Role::where('slug', $slug)->first();
+        $role = Role::where('slug', $slug)
+            ->where(function ($query): void {
+                $query->where('church_id', $this->church_id);
+                if (! $this->church_id) {
+                    $query->orWhereNull('church_id');
+                }
+            })
+            ->first();
+
         if ($role && ! $this->hasRole($slug)) {
             DB::table('user_roles')->insert([
                 'user_id' => $this->id,
                 'role_id' => $role->id,
-                'church_id' => $this->church_id,
+                'church_id' => $role->church_id,
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
         }
+    }
+
+    public function roleSlugs(): array
+    {
+        return DB::table('user_roles')
+            ->join('roles', 'roles.id', '=', 'user_roles.role_id')
+            ->where('user_roles.user_id', $this->id)
+            ->where('user_roles.church_id', $this->church_id)
+            ->pluck('roles.slug')
+            ->all();
+    }
+
+    public function primaryRole(): string
+    {
+        $order = [
+            'super_admin', 'senior_pastor', 'pastor', 'associate_pastor', 'church_admin', 'finance_director',
+            'treasurer', 'accountant', 'auditor', 'ministry_leader', 'media_team', 'membership_officer',
+            'volunteer', 'member', 'visitor', 'donor',
+        ];
+
+        foreach ($order as $role) {
+            if ($this->hasRole($role)) {
+                return $role;
+            }
+        }
+
+        return 'member';
     }
 
     public function displayName(): string

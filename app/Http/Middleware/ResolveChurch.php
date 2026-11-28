@@ -14,10 +14,6 @@ class ResolveChurch
         $context = app(TenantContext::class);
         $context->set($context->resolveFromRequest());
 
-        if ($context->current() && ! $request->expectsJson()) {
-            $request->session()->put('church_id', $context->id());
-        }
-
         return $next($request);
     }
 }
