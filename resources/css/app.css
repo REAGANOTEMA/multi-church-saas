@@ -8,4 +8,56 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif;
+
+    --color-navy: #0b1f3a;
+    --color-navy-deep: #061629;
+    --color-navy-soft: #173655;
+    --color-gold: #c9a227;
+    --color-gold-soft: #e2c96f;
+    --color-ivory: #f7f4ec;
+    --color-parchment: #efe8d8;
+    --color-emerald: #0e7c66;
+    --color-ink: #263241;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--color-ivory);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-gold);
+        outline-offset: 2px;
+    }
+
+    ::selection {
+        background-color: var(--color-gold);
+        color: var(--color-navy);
+    }
+}
+
+@utility paper-grain {
+    background-image: radial-gradient(rgba(11, 31, 58, 0.055) 0.7px, transparent 0.7px);
+    background-size: 6px 6px;
+}
+
+@utility folio-shadow {
+    box-shadow: 0 1px 0 rgba(11, 31, 58, 0.04), 0 18px 48px -36px rgba(11, 31, 58, 0.45);
+}
+
+@utility rule-gold {
+    border-top: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
+}
+
+@utility scrollbar-slim {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(11, 31, 58, 0.25) transparent;
 }

@@ -2,21 +2,19 @@
 
 namespace App\Providers;
 
+use App\Services\PaymentGateway;
+use App\Services\TestPaymentGateway;
+use App\Support\TenantContext;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
-        //
+        $this->app->singleton(TenantContext::class);
+        $this->app->bind(PaymentGateway::class, TestPaymentGateway::class);
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
         //
