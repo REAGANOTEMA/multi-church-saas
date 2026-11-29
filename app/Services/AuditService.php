@@ -11,7 +11,7 @@ class AuditService
     public function record(string $action, ?string $subjectType = null, ?int $subjectId = null, mixed $before = null, mixed $after = null): AuditLog
     {
         return AuditLog::create([
-            'church_id' => app(\App\Support\TenantContext::class)->id(),
+            'church_id' => app(\App\Support\TenantContext::class)->trustedId(),
             'user_id' => Auth::id(),
             'action' => $action,
             'subject_type' => $subjectType,

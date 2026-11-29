@@ -129,7 +129,7 @@
                         <span class="grid size-9 place-items-center rounded-full bg-navy text-xs font-semibold text-gold-soft" aria-hidden="true">{{ $userInitials }}</span>
                         <span class="leading-tight">
                             <span class="block text-sm font-medium text-navy">{{ $currentUser?->displayName() ?? 'Guest' }}</span>
-                            <span class="block text-[11px] text-ink/55">{{ $currentUser?->isSuperAdmin() ? 'Platform admin' : 'Church administrator' }}</span>
+                            <span class="block text-[11px] text-ink/55">{{ $currentUser?->isSuperAdmin() ? 'Platform admin' : (collect($currentUser?->roleSlugs() ?? [])->map(fn ($role) => str_replace('_', ' ', ucfirst($role)))->implode(', ') ?: 'Church member') }}</span>
                         </span>
                     </div>
                 </div>

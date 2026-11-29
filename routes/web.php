@@ -5,7 +5,26 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\MfaController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Fellowship\DevotionalController;
+use App\Http\Controllers\Fellowship\FellowshipController;
+use App\Http\Controllers\Fellowship\PostCommentController;
+use App\Http\Controllers\Fellowship\ReactionController;
+use App\Http\Controllers\Fellowship\SermonDiscussionController;
+use App\Http\Controllers\Fellowship\TestimonyController;
+use App\Http\Controllers\Finance\FinanceController;
+use App\Http\Controllers\Finance\NotificationController as FinanceNotificationController;
+use App\Http\Controllers\Finance\ReportController;
+use App\Http\Controllers\Finance\SubscriptionController as FinanceSubscriptionController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Ministry\AppointmentController;
+use App\Http\Controllers\Ministry\AttendanceController;
+use App\Http\Controllers\Ministry\EventRegistrationController as MinistryEventRegistrationController;
+use App\Http\Controllers\Ministry\MessageController;
+use App\Http\Controllers\Ministry\PastoralController;
+use App\Http\Controllers\Ministry\ServiceRoleController;
+use App\Http\Controllers\Ministry\VolunteerController;
+use App\Http\Controllers\PublicSite\PublicContactController;
+use App\Http\Controllers\PublicSite\PublicSiteController;
 use App\Http\Controllers\Tenant\BookstoreController;
 use App\Http\Controllers\Tenant\CommunicationController;
 use App\Http\Controllers\Tenant\EventController;
@@ -26,6 +45,13 @@ Route::post('/contact', [HomeController::class, 'contactSubmit'])->name('contact
 Route::get('/legal', [HomeController::class, 'legal'])->name('legal');
 Route::view('/app/{path?}', 'spa')->where('path', '.*')->name('spa');
 Route::post('/webhooks/{provider}', [WebhookController::class, 'handle'])->name('webhooks.handle');
+
+Route::get('/sites', [PublicSiteController::class, 'index'])->name('public-site.index')->middleware('throttle:60,1');
+Route::get('/sites/{church}', [PublicSiteController::class, 'show'])->name('public-site.church')->middleware('throttle:60,1');
+Route::get('/sites/{church}/sermons/{sermon}', [PublicSiteController::class, 'sermon'])->name('public-site.sermon')->middleware('throttle:60,1');
+Route::get('/sites/{church}/events/{event}', [PublicSiteController::class, 'event'])->name('public-site.event')->middleware('throttle:60,1');
+Route::post('/sites/{church}/prayer', [PublicContactController::class, 'storePrayer'])->name('public-site.prayer.store')->middleware('throttle:contact');
+Route::post('/sites/{church}/contact', [PublicContactController::class, 'storeContact'])->name('public-site.contact.store')->middleware('throttle:contact');
 
 Route::get('/login', [LoginController::class, 'showLogin'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])->name('login.submit')->middleware('throttle:login');
@@ -48,6 +74,8 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/settings/tokens', [DashboardController::class, 'tokens'])->name('settings.tokens')->middleware('permission:settings.manage');
     Route::post('/settings/tokens', [DashboardController::class, 'createToken'])->name('settings.tokens.store')->middleware('permission:settings.manage');
     Route::delete('/settings/tokens/{token}', [DashboardController::class, 'revokeToken'])->name('settings.tokens.destroy')->middleware('permission:settings.manage');
+    Route::get('/settings/password', [DashboardController::class, 'password'])->name('settings.password');
+    Route::put('/settings/password', [DashboardController::class, 'updatePassword'])->name('settings.password.update');
 
     Route::get('/security/mfa', [MfaController::class, 'showSetup'])->name('mfa.setup');
     Route::post('/security/mfa/confirm', [MfaController::class, 'confirmSetup'])->name('mfa.confirm');
@@ -66,6 +94,8 @@ Route::middleware('auth')->group(function (): void {
         Route::put('/plans/{plan}', [PlatformController::class, 'updatePlan'])->name('plans.update');
         Route::delete('/plans/{plan}', [PlatformController::class, 'destroyPlan'])->name('plans.destroy');
         Route::get('/subscriptions', [PlatformController::class, 'subscriptions'])->name('subscriptions');
+        Route::get('/users', [PlatformController::class, 'users'])->name('users');
+        Route::put('/users/{user}/password', [PlatformController::class, 'updateUserPassword'])->name('users.password.update');
     });
 
     Route::middleware(['tenant', 'subscription'])->group(function (): void {
@@ -122,4 +152,85 @@ Route::middleware('auth')->group(function (): void {
         Route::post('prayer-requests', [CommunicationController::class, 'storePrayerRequest'])->name('prayer-requests.store');
         Route::post('prayer-requests/{prayerRequest}/respond', [CommunicationController::class, 'respondPrayerRequest'])->name('prayer-requests.respond')->middleware('permission:pastoral.manage');
     });
+});
+
+Route::middleware(['auth', 'tenant'])->group(function (): void {
+    Route::get('notifications', [FinanceNotificationController::class, 'index'])->name('notifications.index');
+    Route::post('notifications/mark-all-read', [FinanceNotificationController::class, 'markAllRead'])->name('notifications.mark-all-read');
+    Route::put('notifications/{notification}/read', [FinanceNotificationController::class, 'markRead'])->name('notifications.mark-read');
+});
+
+Route::middleware(['auth', 'tenant', 'subscription'])->group(function (): void {
+    Route::get('fellowship', [FellowshipController::class, 'index'])->name('fellowship.index')->middleware('permission:fellowship.manage');
+    Route::post('fellowship/posts', [FellowshipController::class, 'store'])->name('fellowship.posts.store')->middleware('permission:fellowship.manage');
+    Route::get('fellowship/posts/{post}', [FellowshipController::class, 'show'])->name('fellowship.posts.show')->middleware('permission:fellowship.manage');
+    Route::post('fellowship/posts/{post}/status', [FellowshipController::class, 'updateStatus'])->name('fellowship.posts.status')->middleware('permission:fellowship.manage');
+    Route::delete('fellowship/posts/{post}', [FellowshipController::class, 'destroy'])->name('fellowship.posts.destroy')->middleware('permission:fellowship.manage');
+    Route::post('fellowship/posts/{post}/bookmark', [FellowshipController::class, 'bookmark'])->name('fellowship.posts.bookmark')->middleware('permission:fellowship.manage');
+    Route::post('fellowship/posts/{post}/report', [FellowshipController::class, 'report'])->name('fellowship.posts.report')->middleware('permission:fellowship.manage');
+    Route::post('fellowship/posts/{post}/reactions', [ReactionController::class, 'toggle'])->name('fellowship.reactions.toggle')->middleware('permission:fellowship.manage');
+    Route::post('fellowship/posts/{post}/comments', [PostCommentController::class, 'store'])->name('fellowship.comments.store')->middleware('permission:fellowship.manage');
+    Route::delete('fellowship/comments/{comment}', [PostCommentController::class, 'destroy'])->name('fellowship.comments.destroy')->middleware('permission:fellowship.manage');
+
+    Route::get('testimonies', [TestimonyController::class, 'index'])->name('testimonies.index')->middleware('permission:fellowship.manage');
+    Route::get('testimonies/create', [TestimonyController::class, 'create'])->name('testimonies.create')->middleware('permission:fellowship.manage');
+    Route::post('testimonies', [TestimonyController::class, 'store'])->name('testimonies.store')->middleware('permission:fellowship.manage');
+    Route::post('testimonies/{testimony}/approve', [TestimonyController::class, 'approve'])->name('testimonies.approve')->middleware('permission:fellowship.manage');
+    Route::post('testimonies/{testimony}/reject', [TestimonyController::class, 'reject'])->name('testimonies.reject')->middleware('permission:fellowship.manage');
+
+    Route::get('devotionals', [DevotionalController::class, 'index'])->name('devotionals.index')->middleware('permission:fellowship.manage');
+    Route::post('devotionals/{plan}/{day}/complete', [DevotionalController::class, 'complete'])->name('devotionals.complete')->middleware('permission:fellowship.manage');
+    Route::post('sermons/{sermon}/discussion', [SermonDiscussionController::class, 'store'])->name('sermon-discussions.store')->middleware('permission:sermons.view');
+
+    Route::get('messages', [MessageController::class, 'index'])->name('messages.index')->middleware('permission:messages.view');
+    Route::get('messages/create', [MessageController::class, 'create'])->name('messages.create')->middleware('permission:messages.view');
+    Route::post('messages', [MessageController::class, 'store'])->name('messages.store')->middleware('permission:messages.view');
+    Route::post('messages/{conversation}/reply', [MessageController::class, 'reply'])->name('messages.reply')->middleware('permission:messages.view');
+
+    Route::get('appointments', [AppointmentController::class, 'index'])->name('appointments.index')->middleware('permission:pastoral.manage');
+    Route::get('appointments/create', [AppointmentController::class, 'create'])->name('appointments.create')->middleware('permission:pastoral.manage');
+    Route::post('appointments', [AppointmentController::class, 'store'])->name('appointments.store')->middleware('permission:pastoral.manage');
+    Route::put('appointments/{appointment}', [AppointmentController::class, 'update'])->name('appointments.update')->middleware('permission:pastoral.manage');
+
+    Route::get('pastoral', [PastoralController::class, 'index'])->name('pastoral.index')->middleware('permission:pastoral.manage');
+    Route::post('pastoral/follow-ups', [PastoralController::class, 'storeFollowUp'])->name('pastoral.follow-ups.store')->middleware('permission:pastoral.manage');
+    Route::put('pastoral/follow-ups/{followUp}', [PastoralController::class, 'updateFollowUp'])->name('pastoral.follow-ups.update')->middleware('permission:pastoral.manage');
+
+    Route::get('attendance', [AttendanceController::class, 'index'])->name('attendance.index')->middleware('permission:events.manage');
+    Route::post('attendance', [AttendanceController::class, 'store'])->name('attendance.store')->middleware('permission:events.manage');
+
+    Route::get('ministry/volunteers', [VolunteerController::class, 'index'])->name('ministry.volunteers.index')->middleware('permission:ministries.manage');
+    Route::post('ministry/volunteers', [VolunteerController::class, 'store'])->name('ministry.volunteers.store')->middleware('permission:ministries.manage');
+    Route::put('ministry/volunteers/{assignment}', [VolunteerController::class, 'update'])->name('ministry.volunteers.update')->middleware('permission:ministries.manage');
+    Route::delete('ministry/volunteers/{assignment}', [VolunteerController::class, 'destroy'])->name('ministry.volunteers.destroy')->middleware('permission:ministries.manage');
+
+    Route::get('ministry/service-roles', [ServiceRoleController::class, 'index'])->name('ministry.service-roles.index')->middleware('permission:ministries.manage');
+    Route::post('ministry/service-roles', [ServiceRoleController::class, 'store'])->name('ministry.service-roles.store')->middleware('permission:ministries.manage');
+    Route::put('ministry/service-roles/{role}', [ServiceRoleController::class, 'update'])->name('ministry.service-roles.update')->middleware('permission:ministries.manage');
+    Route::delete('ministry/service-roles/{role}', [ServiceRoleController::class, 'destroy'])->name('ministry.service-roles.destroy')->middleware('permission:ministries.manage');
+
+    Route::get('ministry/registrations', [MinistryEventRegistrationController::class, 'index'])->name('ministry.registrations.index')->middleware('permission:ministries.manage');
+    Route::post('ministry/registrations', [MinistryEventRegistrationController::class, 'store'])->name('ministry.registrations.store')->middleware('permission:ministries.manage');
+    Route::put('ministry/registrations/{registration}', [MinistryEventRegistrationController::class, 'update'])->name('ministry.registrations.update')->middleware('permission:ministries.manage');
+
+    Route::get('finance', [FinanceController::class, 'index'])->name('finance.index')->middleware('permission:finance.view');
+    Route::get('finance/accounts', [FinanceController::class, 'accounts'])->name('finance.accounts')->middleware('permission:finance.view');
+    Route::get('finance/journals', [FinanceController::class, 'journals'])->name('finance.journals')->middleware('permission:finance.view');
+    Route::get('finance/bank', [FinanceController::class, 'bank'])->name('finance.bank')->middleware('permission:finance.view');
+    Route::get('finance/refunds', [FinanceController::class, 'refunds'])->name('finance.refunds')->middleware('permission:finance.manage');
+    Route::get('finance/pledges', [FinanceController::class, 'pledges'])->name('finance.pledges')->middleware('permission:giving.view');
+
+    Route::get('reports', [ReportController::class, 'index'])->name('reports.index')->middleware('permission:reports.view');
+    Route::get('reports/finance', [ReportController::class, 'finance'])->name('reports.finance')->middleware('permission:reports.view');
+    Route::get('reports/membership', [ReportController::class, 'membership'])->name('reports.membership')->middleware('permission:reports.view');
+    Route::get('reports/giving-trends', [ReportController::class, 'givingTrends'])->name('reports.giving-trends')->middleware('permission:reports.view');
+    Route::get('reports/membership-growth', [ReportController::class, 'membershipGrowth'])->name('reports.membership-growth')->middleware('permission:reports.view');
+    Route::get('reports/attendance', [ReportController::class, 'attendance'])->name('reports.attendance')->middleware('permission:reports.view');
+    Route::get('reports/event-participation', [ReportController::class, 'eventParticipation'])->name('reports.event-participation')->middleware('permission:reports.view');
+    Route::get('reports/project-funding', [ReportController::class, 'projectFunding'])->name('reports.project-funding')->middleware('permission:reports.view');
+    Route::get('reports/subscription-health', [ReportController::class, 'subscriptionHealth'])->name('reports.subscription-health')->middleware('permission:reports.view');
+
+    Route::get('subscriptions', [FinanceSubscriptionController::class, 'index'])->name('subscriptions.index')->middleware('permission:subscriptions.manage');
+    Route::post('subscriptions/plan', [FinanceSubscriptionController::class, 'selectPlan'])->name('subscriptions.plan')->middleware('permission:subscriptions.manage');
+    Route::post('subscriptions/invoices/{invoice}/pay', [FinanceSubscriptionController::class, 'payInvoice'])->name('subscriptions.invoices.pay')->middleware('permission:subscriptions.manage');
 });

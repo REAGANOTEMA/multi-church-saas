@@ -7,6 +7,7 @@ use App\Http\Requests\StorePublicPrayerRequest;
 use App\Models\Church;
 use App\Models\Message;
 use App\Models\PrayerRequest;
+use App\Support\TenantContext;
 
 class PublicContactController extends PublicSiteController
 {
@@ -24,15 +25,17 @@ class PublicContactController extends PublicSiteController
             $this->clean($data['body'])
         );
 
-        PrayerRequest::withoutGlobalScope('church')->create([
-            'church_id' => $target->id,
-            'user_id' => $inbox->id,
-            'member_id' => null,
-            'title' => $this->clean($data['title']),
-            'body' => $body,
-            'is_confidential' => true,
-            'status' => 'open',
-        ]);
+        app(TenantContext::class)->forChurch($target, function () use ($target, $inbox, $data, $body): void {
+            PrayerRequest::withoutGlobalScope('church')->create([
+                'church_id' => $target->id,
+                'user_id' => $inbox->id,
+                'member_id' => null,
+                'title' => $this->clean($data['title']),
+                'body' => $body,
+                'is_confidential' => true,
+                'status' => 'open',
+            ]);
+        });
 
         return back()->with('status', 'Your prayer request has been received and will be handled confidentially.');
     }
@@ -53,12 +56,14 @@ class PublicContactController extends PublicSiteController
             $this->clean($data['message'])
         );
 
-        Message::withoutGlobalScope('church')->create([
-            'church_id' => $target->id,
-            'conversation_id' => $conversation->id,
-            'sender_id' => $inbox->id,
-            'body' => $body,
-        ]);
+        app(TenantContext::class)->forChurch($target, function () use ($target, $conversation, $inbox, $body): void {
+            Message::withoutGlobalScope('church')->create([
+                'church_id' => $target->id,
+                'conversation_id' => $conversation->id,
+                'sender_id' => $inbox->id,
+                'body' => $body,
+            ]);
+        });
 
         return back()->with('status', 'Your message has been sent to the church.');
     }

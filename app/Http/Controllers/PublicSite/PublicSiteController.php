@@ -12,6 +12,7 @@ use App\Models\PrayerRequest;
 use App\Models\Sermon;
 use App\Models\Testimony;
 use App\Models\User;
+use App\Support\TenantContext;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -217,43 +218,47 @@ class PublicSiteController extends Controller
 
     protected function publicInbox(Church $church): User
     {
-        return User::withTrashed()->firstOrCreate(
-            [
-                'church_id' => $church->id,
-                'email' => 'public-inbox-'.$church->id.'@kingdomconnect.invalid',
-            ],
-            [
-                'name' => 'Public Inbox',
-                'password' => Str::random(64),
-                'status' => 'active',
-                'locale' => $church->locale ?: 'en',
-                'timezone' => $church->timezone ?: 'Africa/Kampala',
-            ]
-        );
+        return app(TenantContext::class)->forChurch($church, function () use ($church): User {
+            return User::withTrashed()->firstOrCreate(
+                [
+                    'church_id' => $church->id,
+                    'email' => 'public-inbox-'.$church->id.'@kingdomconnect.invalid',
+                ],
+                [
+                    'name' => 'Public Inbox',
+                    'password' => Str::random(64),
+                    'status' => 'active',
+                    'locale' => $church->locale ?: 'en',
+                    'timezone' => $church->timezone ?: 'Africa/Kampala',
+                ]
+            );
+        });
     }
 
     protected function contactConversation(Church $church, User $inbox): Conversation
     {
-        $conversation = Conversation::withoutGlobalScope('church')->firstOrCreate(
-            [
-                'church_id' => $church->id,
-                'type' => 'public_contact',
-                'subject' => 'Website enquiries',
-                'created_by' => $inbox->id,
-            ],
-            ['is_confidential' => true]
-        );
+        return app(TenantContext::class)->forChurch($church, function () use ($church, $inbox): Conversation {
+            $conversation = Conversation::withoutGlobalScope('church')->firstOrCreate(
+                [
+                    'church_id' => $church->id,
+                    'type' => 'public_contact',
+                    'subject' => 'Website enquiries',
+                    'created_by' => $inbox->id,
+                ],
+                ['is_confidential' => true]
+            );
 
-        ConversationParticipant::withoutGlobalScope('church')->firstOrCreate(
-            [
-                'church_id' => $church->id,
-                'conversation_id' => $conversation->id,
-                'user_id' => $inbox->id,
-            ],
-            ['role' => 'owner', 'joined_at' => now()]
-        );
+            ConversationParticipant::withoutGlobalScope('church')->firstOrCreate(
+                [
+                    'church_id' => $church->id,
+                    'conversation_id' => $conversation->id,
+                    'user_id' => $inbox->id,
+                ],
+                ['role' => 'owner', 'joined_at' => now()]
+            );
 
-        return $conversation;
+            return $conversation;
+        });
     }
 
     protected function clean(string $value): string

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\CartItem;
+use App\Models\Church;
 use App\Models\DigitalEntitlement;
 use App\Models\GivingRecord;
 use App\Models\Order;
@@ -62,6 +63,21 @@ class PaymentManager
             return false;
         }
 
+        $church = Church::find($churchId);
+        if (! $church) {
+            return false;
+        }
+
+        $context = app(TenantContext::class);
+
+        return $context->forChurch(
+            $church,
+            fn (): bool => $this->confirmWebhookInContext($payload, $provider, $eventId, $rawPayload, $churchId)
+        );
+    }
+
+    protected function confirmWebhookInContext(array $payload, string $provider, string $eventId, string $rawPayload, int $churchId): bool
+    {
         $signature = $this->webhookSignature($payload);
         $gateway = new WebhookPaymentGateway();
 
@@ -476,8 +492,8 @@ class PaymentManager
 
     protected function resolveChurchId(array $data, ?int $trustedChurchId = null): ?int
     {
-        $contextId = app(TenantContext::class)->id();
-        $candidates = [$trustedChurchId, $contextId, Auth::user()?->church_id];
+        $contextId = app(TenantContext::class)->trustedId();
+        $candidates = [$trustedChurchId, $contextId];
 
         foreach ($candidates as $candidate) {
             if (is_numeric($candidate) && (int) $candidate > 0) {

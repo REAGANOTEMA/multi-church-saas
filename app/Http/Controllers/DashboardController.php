@@ -9,9 +9,34 @@ use App\Services\ReportService;
 use App\Support\TenantContext;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
 
 class DashboardController extends Controller
 {
+    private const ROLE_FOCUS = [
+        'senior_pastor' => ['title' => 'Lead with a clear view of the whole ministry.', 'description' => 'People, giving, teaching and operations in one place.', 'actions' => ['members.index', 'giving.index', 'sermons.index', 'reports.index']],
+        'associate_pastor' => ['title' => 'Stay close to people and programs.', 'description' => 'Support shepherding, teaching and pastoral care.', 'actions' => ['members.index', 'sermons.index', 'pastoral.index', 'reports.index']],
+        'pastor' => ['title' => 'Care for people and the Word.', 'description' => 'Keep your flock, messages and fellowship connected.', 'actions' => ['members.index', 'sermons.index', 'fellowship.index', 'pastoral.index']],
+        'church_admin' => ['title' => 'Keep every ministry running smoothly.', 'description' => 'Records, giving, events and reporting at a glance.', 'actions' => ['members.create', 'giving.create', 'events.create', 'reports.index']],
+        'church_secretary' => ['title' => 'Keep records and communication accurate.', 'description' => 'Members, events and announcements are close at hand.', 'actions' => ['members.create', 'events.create', 'announcements.index', 'reports.index']],
+        'finance_director' => ['title' => 'Steward giving with confidence.', 'description' => 'Follow gifts, balances and the church plan.', 'actions' => ['finance.index', 'giving.index', 'reports.index', 'subscribe']],
+        'treasurer' => ['title' => 'Track gifts and balances.', 'description' => 'Recording and reviewing contributions with care.', 'actions' => ['finance.index', 'giving.create', 'reports.index']],
+        'accountant' => ['title' => 'Keep the books clean and current.', 'description' => 'Accounts, journals and financial reports.', 'actions' => ['finance.accounts', 'finance.journals', 'reports.finance']],
+        'auditor' => ['title' => 'Review the financial record with confidence.', 'description' => 'Read-only oversight of giving and finance.', 'actions' => ['finance.index', 'giving.index', 'reports.finance']],
+        'membership_officer' => ['title' => 'Keep the church family connected.', 'description' => 'Maintain the directory and membership records.', 'actions' => ['members.index', 'members.create', 'reports.membership']],
+        'ministry_leader' => ['title' => 'Equip ministry teams and volunteers.', 'description' => 'Coordinate people, events and fellowship.', 'actions' => ['ministry.volunteers.index', 'events.create', 'fellowship.index', 'messages.index']],
+        'department_leader' => ['title' => "Coordinate your department's work.", 'description' => 'Teams, service roles and communication.', 'actions' => ['ministry.service-roles.index', 'events.index', 'messages.index']],
+        'media_team' => ['title' => 'Publish the message clearly.', 'description' => 'Sermons, announcements and fellowship media.', 'actions' => ['sermons.create', 'announcements.index', 'fellowship.index']],
+        'worship_team' => ['title' => 'Plan worship and service roles.', 'description' => 'Services, volunteers and sermon resources.', 'actions' => ['events.create', 'ministry.service-roles.index', 'sermons.index']],
+        'youth_leader' => ['title' => 'Walk with the next generation.', 'description' => 'Youth events, fellowship and safe communication.', 'actions' => ['members.index', 'events.create', 'fellowship.index', 'messages.index']],
+        'childrens_leader' => ['title' => 'Safeguard and teach the children.', 'description' => 'Children’s events, records and devotionals.', 'actions' => ['members.index', 'events.create', 'devotionals.index']],
+        'volunteer' => ['title' => 'Serve where you are needed.', 'description' => 'Fellowship, messages and daily encouragement.', 'actions' => ['fellowship.index', 'messages.index', 'devotionals.index']],
+        'member' => ['title' => 'Stay connected to your church family.', 'description' => 'Fellowship, teaching and daily devotionals.', 'actions' => ['fellowship.index', 'sermons.index', 'devotionals.index']],
+        'visitor' => ['title' => 'Find your place in the church family.', 'description' => 'Explore teaching and community life.', 'actions' => ['sermons.index', 'fellowship.index']],
+        'donor' => ['title' => 'See the impact of your generosity.', 'description' => 'Stories and fellowship from the church community.', 'actions' => ['fellowship.index', 'testimonies.index']],
+    ];
+
     public function index(ReportService $reports, TenantContext $context)
     {
         $user = Auth::user();
@@ -27,6 +52,7 @@ class DashboardController extends Controller
         return view('dashboard', [
             'church' => $church,
             'report' => $reports->dashboard($church),
+            'roleFocus' => $this->roleFocus($user->roleSlugs()),
         ]);
     }
 
@@ -60,6 +86,15 @@ class DashboardController extends Controller
         return back()->with('status', 'Church profile updated.');
     }
 
+    protected function roleFocus(array $roles): array
+    {
+        $slug = collect($roles)->first(fn (string $role) => isset(self::ROLE_FOCUS[$role])) ?? 'member';
+        $focus = self::ROLE_FOCUS[$slug];
+        $focus['label'] = str_replace('_', ' ', ucfirst($slug));
+
+        return $focus;
+    }
+
     public function tokens()
     {
         return view('settings.tokens', [
@@ -89,6 +124,37 @@ class DashboardController extends Controller
         $token->update(['revoked_at' => now()]);
 
         return back()->with('status', 'Token revoked.');
+    }
+
+    public function password()
+    {
+        return view('settings.password');
+    }
+
+    public function updatePassword(Request $request)
+    {
+        $data = $request->validate([
+            'current_password' => ['required', 'string'],
+            'password' => ['required', 'string', 'min:10', 'confirmed'],
+        ]);
+
+        $user = Auth::user();
+        if (! Hash::check($data['current_password'], $user->password)) {
+            throw ValidationException::withMessages([
+                'current_password' => 'Your current password is incorrect.',
+            ]);
+        }
+
+        if (Hash::check($data['password'], $user->password)) {
+            throw ValidationException::withMessages([
+                'password' => 'Choose a new password different from the current one.',
+            ]);
+        }
+
+        $user->update(['password' => $data['password']]);
+        $request->session()->regenerate();
+
+        return back()->with('status', 'Password updated.');
     }
 
     public function markNotificationsRead()

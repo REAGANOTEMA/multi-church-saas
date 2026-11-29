@@ -3,21 +3,45 @@
     $categories = $report['giving_by_category'] ?? [];
     $maxCategory = $categories ? max($categories) : 0;
     $subscription = $report['subscription'] ?? null;
-    $quickActions = [
-        ['route' => 'members.create', 'label' => 'Add a member', 'description' => 'Grow your church directory.', 'paths' => ['M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19', 'M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z', 'M17 8h4M19 6v4']],
-        ['route' => 'giving.create', 'label' => 'Record giving', 'description' => 'Tithes, offerings and projects.', 'paths' => ['M12 3v18', 'M16 7.5c0-1.7-1.8-2.8-4-2.8S8 5.8 8 7.5s1.8 2.6 4 3 4 1.3 4 3.1-1.8 3-4 3-4-1.2-4-3']],
-        ['route' => 'sermons.create', 'label' => 'Add a sermon', 'description' => 'Archive the message and notes.', 'paths' => ['M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Z', 'M9 8h6M9 12h6M9 16h4']],
-        ['route' => 'events.create', 'label' => 'Plan an event', 'description' => 'Services, meetings and outreach.', 'paths' => ['M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z']],
-        ['route' => 'projects.create', 'label' => 'Open a project', 'description' => 'Track a ministry goal.', 'paths' => ['M4 20h16M6 20V9l6-5 6 5v11']],
-        ['route' => 'bookstore.index', 'label' => 'Visit bookstore', 'description' => 'Books and teaching materials.', 'paths' => ['M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4V5ZM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6V5Z']],
+    $roleFocus = $roleFocus ?? ['label' => 'Church member', 'title' => 'A clear view of your ministry.', 'description' => 'Everything you need for your role in one place.', 'actions' => ['sermons.index', 'fellowship.index']];
+    $actionCatalog = [
+        'members.index' => ['label' => 'Member directory', 'description' => 'See the church family.', 'paths' => ['M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19', 'M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z']],
+        'members.create' => ['label' => 'Add a member', 'description' => 'Grow your church directory.', 'paths' => ['M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19', 'M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z', 'M17 8h4M19 6v4']],
+        'giving.index' => ['label' => 'View giving', 'description' => 'Tithes, offerings and projects.', 'paths' => ['M12 3v18', 'M16 7.5c0-1.7-1.8-2.8-4-2.8S8 5.8 8 7.5s1.8 2.6 4 3 4 1.3 4 3.1-1.8 3-4 3-4-1.2-4-3']],
+        'giving.create' => ['label' => 'Record giving', 'description' => 'Tithes, offerings and projects.', 'paths' => ['M12 3v18', 'M16 7.5c0-1.7-1.8-2.8-4-2.8S8 5.8 8 7.5s1.8 2.6 4 3 4 1.3 4 3.1-1.8 3-4 3-4-1.2-4-3']],
+        'sermons.index' => ['label' => 'Sermon archive', 'description' => 'Messages and teaching notes.', 'paths' => ['M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Z', 'M9 8h6M9 12h6M9 16h4']],
+        'sermons.create' => ['label' => 'Add a sermon', 'description' => 'Archive the message and notes.', 'paths' => ['M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Z', 'M9 8h6M9 12h6M9 16h4']],
+        'events.index' => ['label' => 'Church calendar', 'description' => 'Services, meetings and outreach.', 'paths' => ['M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z']],
+        'events.create' => ['label' => 'Plan an event', 'description' => 'Services, meetings and outreach.', 'paths' => ['M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z']],
+        'reports.index' => ['label' => 'Church reports', 'description' => 'A wider ministry view.', 'paths' => ['M5 20V10M12 20V4M19 20v-7']],
+        'reports.finance' => ['label' => 'Finance report', 'description' => 'Financial activity at a glance.', 'paths' => ['M5 20V10M12 20V4M19 20v-7']],
+        'reports.membership' => ['label' => 'Membership report', 'description' => 'People and directory health.', 'paths' => ['M5 20V10M12 20V4M19 20v-7']],
+        'finance.index' => ['label' => 'Finance', 'description' => 'Accounts, journals and balances.', 'paths' => ['M4 6h16v12H4V6Z', 'M4 10h16M8 14h3']],
+        'finance.accounts' => ['label' => 'Chart of accounts', 'description' => 'Review the financial structure.', 'paths' => ['M4 6h16v12H4V6Z', 'M4 10h16M8 14h3']],
+        'finance.journals' => ['label' => 'Journals', 'description' => 'Review recorded entries.', 'paths' => ['M5 4h14v16H5V4Z', 'M9 8h6M9 12h6M9 16h4']],
+        'subscribe' => ['label' => 'Subscription', 'description' => 'Review your church plan.', 'paths' => ['M4 7h16v12H4V7Z', 'M4 11h16M8 15h3']],
+        'pastoral.index' => ['label' => 'Pastoral care', 'description' => 'Cases, visits and follow-ups.', 'paths' => ['M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z']],
+        'fellowship.index' => ['label' => 'Fellowship', 'description' => 'Posts, stories and community.', 'paths' => ['M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4V5Z', 'M20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7V5Z']],
+        'messages.index' => ['label' => 'Messages', 'description' => 'Private church communication.', 'paths' => ['M4 5h16v11H8l-4 3V5Z', 'M8 9h8M8 12h5']],
+        'ministry.volunteers.index' => ['label' => 'Volunteers', 'description' => 'Assignments and service teams.', 'paths' => ['M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19', 'M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z']],
+        'ministry.service-roles.index' => ['label' => 'Service roles', 'description' => 'Plan who serves where.', 'paths' => ['M4 6h16M4 12h16M4 18h16', 'M7 6v12M17 6v12']],
+        'announcements.index' => ['label' => 'Announcements', 'description' => 'Share church updates.', 'paths' => ['M4 6h16v11H8l-4 3V6Z', 'M8 10h8M8 13h5']],
+        'devotionals.index' => ['label' => 'Devotionals', 'description' => 'Daily reading plans.', 'paths' => ['M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Z', 'M9 8h6M9 12h6']],
+        'testimonies.index' => ['label' => 'Testimonies', 'description' => 'Stories from the church family.', 'paths' => ['M12 3l2.4 5 5.6.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.8L12 3Z']],
     ];
+    $quickActions = collect($roleFocus['actions'] ?? [])
+        ->filter(fn (string $route) => isset($actionCatalog[$route]))
+        ->map(fn (string $route) => array_merge(['route' => $route], $actionCatalog[$route]))
+        ->values()
+        ->all();
 @endphp
 
 <x-app-layout title="Dashboard">
     <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">{{ $church?->name ?? 'Church workspace' }}</p>
-            <h2 class="mt-2 font-display text-3xl text-navy sm:text-4xl">A clear view of your ministry.</h2>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">{{ $church?->name ?? 'Church workspace' }} · {{ $roleFocus['label'] }}</p>
+            <h2 class="mt-2 font-display text-3xl text-navy sm:text-4xl">{{ $roleFocus['title'] }}</h2>
+            <p class="mt-2 max-w-2xl text-sm leading-6 text-ink/55">{{ $roleFocus['description'] }}</p>
         </div>
         <p class="text-sm text-ink/55">{{ now()->format('l, j F Y') }}</p>
     </div>
@@ -59,7 +83,9 @@
                 </div>
             @else
                 <x-empty-state compact title="No giving recorded yet" description="Once gifts are recorded they will appear here, grouped by category.">
-                    <x-slot:action><x-button :href="route('giving.create')" size="sm">Record giving</x-button></x-slot:action>
+                    @if ($quickActions)
+                        <x-slot:action><x-button :href="route($quickActions[0]['route'])" size="sm">{{ $quickActions[0]['label'] }}</x-button></x-slot:action>
+                    @endif
                 </x-empty-state>
             @endif
         </x-card>
@@ -86,7 +112,9 @@
                 </div>
             @else
                 <x-empty-state compact title="No active subscription" description="Choose a plan to unlock all ministry modules.">
-                    <x-slot:action><x-button :href="route('subscribe')" size="sm">View plans</x-button></x-slot:action>
+                    @if (auth()->user()?->hasPermission('subscriptions.manage'))
+                        <x-slot:action><x-button :href="route('subscribe')" size="sm">View plans</x-button></x-slot:action>
+                    @endif
                 </x-empty-state>
             @endif
         </x-card>

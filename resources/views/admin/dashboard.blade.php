@@ -4,6 +4,7 @@
         ['route' => 'admin.churches', 'label' => 'Review churches', 'description' => 'Approve new workspaces and manage status.'],
         ['route' => 'admin.plans', 'label' => 'Manage plans', 'description' => 'Adjust pricing, limits and included features.'],
         ['route' => 'admin.subscriptions', 'label' => 'View subscriptions', 'description' => 'Follow every church plan and billing cycle.'],
+        ['route' => 'admin.users', 'label' => 'Reset user passwords', 'description' => 'Update passwords for any account on the platform.'],
     ];
 @endphp
 

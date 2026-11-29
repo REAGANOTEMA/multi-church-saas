@@ -6,6 +6,7 @@ use App\Models\Church;
 use App\Models\Plan;
 use App\Models\Subscription;
 use App\Models\SubscriptionInvoice;
+use App\Support\TenantContext;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -15,36 +16,40 @@ class SubscriptionService
     {
         $plan ??= Plan::where('is_active', true)->orderBy('sort_order')->firstOrFail();
 
-        return Subscription::create([
-            'church_id' => $church->id,
-            'plan_id' => $plan->id,
-            'billing_cycle' => 'monthly',
-            'status' => 'trial',
-            'starts_at' => now(),
-            'ends_at' => now()->addDays($days),
-            'grace_until' => now()->addDays($days + $this->graceDays()),
-        ]);
+        return app(TenantContext::class)->forChurch($church, function () use ($church, $plan, $days): Subscription {
+            return Subscription::create([
+                'church_id' => $church->id,
+                'plan_id' => $plan->id,
+                'billing_cycle' => 'monthly',
+                'status' => 'trial',
+                'starts_at' => now(),
+                'ends_at' => now()->addDays($days),
+                'grace_until' => now()->addDays($days + $this->graceDays()),
+            ]);
+        });
     }
 
     public function subscribe(Church $church, Plan $plan, string $cycle, ?int $userId = null): Subscription
     {
-        return DB::transaction(function () use ($church, $plan, $cycle, $userId): Subscription {
-            $endsAt = $this->endsAt($cycle);
+        return app(TenantContext::class)->forChurch($church, function () use ($church, $plan, $cycle, $userId): Subscription {
+            return DB::transaction(function () use ($church, $plan, $cycle, $userId): Subscription {
+                $endsAt = $this->endsAt($cycle);
 
-            $subscription = Subscription::create([
-                'church_id' => $church->id,
-                'plan_id' => $plan->id,
-                'billing_cycle' => $cycle,
-                'status' => 'pending',
-                'starts_at' => now(),
-                'ends_at' => $endsAt,
-                'grace_until' => $endsAt->copy()->addDays($this->graceDays()),
-                'created_by' => $userId,
-            ]);
+                $subscription = Subscription::create([
+                    'church_id' => $church->id,
+                    'plan_id' => $plan->id,
+                    'billing_cycle' => $cycle,
+                    'status' => 'pending',
+                    'starts_at' => now(),
+                    'ends_at' => $endsAt,
+                    'grace_until' => $endsAt->copy()->addDays($this->graceDays()),
+                    'created_by' => $userId,
+                ]);
 
-            $this->invoice($subscription);
+                $this->invoice($subscription);
 
-            return $subscription;
+                return $subscription;
+            });
         });
     }
 
@@ -52,16 +57,20 @@ class SubscriptionService
     {
         $amount = $this->amountFor($subscription->plan, $subscription->billing_cycle);
 
-        return SubscriptionInvoice::create([
-            'church_id' => $subscription->church_id,
-            'subscription_id' => $subscription->id,
-            'invoice_no' => 'SUB-'.strtoupper(Str::random(10)),
-            'amount' => $amount,
-            'currency' => $subscription->plan->currency,
-            'status' => 'pending',
-            'due_at' => now()->addDays(7),
-            'metadata' => ['plan' => $subscription->plan->slug, 'cycle' => $subscription->billing_cycle],
-        ]);
+        $church = Church::findOrFail($subscription->church_id);
+
+        return app(TenantContext::class)->forChurch($church, function () use ($subscription, $amount): SubscriptionInvoice {
+            return SubscriptionInvoice::create([
+                'church_id' => $subscription->church_id,
+                'subscription_id' => $subscription->id,
+                'invoice_no' => 'SUB-'.strtoupper(Str::random(10)),
+                'amount' => $amount,
+                'currency' => $subscription->plan->currency,
+                'status' => 'pending',
+                'due_at' => now()->addDays(7),
+                'metadata' => ['plan' => $subscription->plan->slug, 'cycle' => $subscription->billing_cycle],
+            ]);
+        });
     }
 
     public function markPaid(SubscriptionInvoice $invoice, ?string $reference = null): void

@@ -39,15 +39,20 @@ class BootstrapSuperAdmin extends Command
             ['name' => 'Super Admin', 'is_system' => true]
         );
 
-        $user = User::withTrashed()->updateOrCreate(
-            ['email' => $email],
-            [
-                'name' => $name,
-                'church_id' => null,
-                'password' => Hash::make($password),
-                'status' => 'active',
-            ]
-        );
+        $user = User::withTrashed()->firstOrNew(['email' => $email]);
+
+        if ($user->exists && $user->church_id !== null) {
+            $this->components->error('Refusing to convert an existing church user into a super admin.');
+            return self::FAILURE;
+        }
+
+        $user->fill([
+            'name' => $name,
+            'church_id' => null,
+            'password' => Hash::make($password),
+            'status' => 'active',
+        ]);
+        $user->save();
 
         if ($user->trashed()) {
             $user->restore();

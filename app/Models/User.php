@@ -64,11 +64,13 @@ class User extends Authenticatable
         return DB::table('user_roles')
             ->join('roles', 'roles.id', '=', 'user_roles.role_id')
             ->where('user_roles.user_id', $this->id)
-            ->whereColumn('user_roles.church_id', 'roles.church_id')
             ->where(function ($query): void {
-                $query->where('user_roles.church_id', $this->church_id);
-                if (! $this->church_id) {
-                    $query->orWhereNull('user_roles.church_id');
+                if ($this->church_id) {
+                    $query->where('user_roles.church_id', $this->church_id)
+                        ->where('roles.church_id', $this->church_id);
+                } else {
+                    $query->whereNull('user_roles.church_id')
+                        ->whereNull('roles.church_id');
                 }
             })
             ->where('roles.slug', $role)
@@ -135,7 +137,13 @@ class User extends Authenticatable
         return DB::table('user_roles')
             ->join('roles', 'roles.id', '=', 'user_roles.role_id')
             ->where('user_roles.user_id', $this->id)
-            ->where('user_roles.church_id', $this->church_id)
+            ->where(function ($query): void {
+                if ($this->church_id) {
+                    $query->where('user_roles.church_id', $this->church_id);
+                } else {
+                    $query->whereNull('user_roles.church_id');
+                }
+            })
             ->pluck('roles.slug')
             ->all();
     }

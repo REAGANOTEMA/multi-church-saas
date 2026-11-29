@@ -7,6 +7,7 @@ use App\Models\Church;
 use App\Models\Payment;
 use App\Models\Plan;
 use App\Models\Subscription;
+use App\Models\User;
 use App\Services\NotificationService;
 use Illuminate\Http\Request;
 
@@ -96,6 +97,33 @@ class PlatformController extends Controller
         return view('admin.subscriptions', [
             'subscriptions' => Subscription::with('church', 'plan')->latest()->paginate(20),
         ]);
+    }
+
+    public function users(Request $request)
+    {
+        $search = $request->string('search')->toString();
+
+        return view('admin.users', [
+            'users' => User::with('church')
+                ->when($search, fn ($query) => $query->where(function ($query) use ($search): void {
+                    $query->where('name', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%");
+                }))
+                ->latest()
+                ->paginate(20),
+            'search' => $search,
+        ]);
+    }
+
+    public function updateUserPassword(Request $request, User $user)
+    {
+        $data = $request->validate([
+            'password' => ['required', 'string', 'min:10', 'confirmed'],
+        ]);
+
+        $user->update(['password' => $data['password']]);
+
+        return back()->with('status', 'Password updated for '.$user->email.'.');
     }
 
     protected function planData(Request $request): array
