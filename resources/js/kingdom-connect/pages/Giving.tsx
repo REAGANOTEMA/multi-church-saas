@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { ApiError, apiRequest } from '../api';
+import { apiRequest } from '../api';
 import { useAuth } from '../auth';
 import { displayValue } from '../components/CollectionPage';
 import { EmptyState } from '../components/EmptyState';
@@ -118,17 +118,10 @@ export function Giving() {
                 message: `The API returned status “${displayValue(result.status)}”. Check the giving records below before treating this as complete.`,
             });
         } catch (reason) {
-            if (reason instanceof ApiError && reason.status === 404) {
-                setFeedback({
-                    tone: 'error',
-                    message: 'The giving API endpoint is not available in this deployment.',
-                });
-            } else {
-                setFeedback({
-                    tone: 'error',
-                    message: reason instanceof Error ? reason.message : 'The contribution could not be recorded.',
-                });
-            }
+            setFeedback({
+                tone: 'error',
+                message: reason instanceof Error ? reason.message : 'The contribution could not be recorded. Check the giving records before treating it as complete.',
+            });
         } finally {
             setBusy(false);
         }
@@ -335,11 +328,7 @@ export function Giving() {
                     ) : records.error ? (
                         <EmptyState
                             title="Giving records unavailable"
-                            description={
-                                [404, 405, 501].includes(records.error.status)
-                                    ? 'No v1 giving records API is configured for this workspace.'
-                                    : records.error.message
-                            }
+                            description={records.error.message}
                         />
                     ) : (records.data?.data.length ?? 0) === 0 ? (
                         <EmptyState

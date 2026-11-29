@@ -24,7 +24,8 @@
     </div>
 
     <p class="mt-8 text-[10px] leading-5 text-ink/45">
-        KINGDOM CONNECT — A Reagansoft Innovation Limited Product —
-        <a href="https://reagansoftinnovation.com" target="_blank" rel="noopener noreferrer" class="text-navy underline decoration-gold/50 underline-offset-2 hover:text-gold">https://reagansoftinnovation.com</a>
+        {{ config('kingdom.name') }} — {{ config('kingdom.developer') }} —
+        <a href="{{ config('kingdom.developer_url') }}" target="_blank" rel="noopener noreferrer" class="text-navy underline decoration-gold/50 underline-offset-2 hover:text-gold">{{ config('kingdom.developer_url') }}</a> —
+        <a href="tel:{{ config('kingdom.developer_phone') }}" class="hover:text-gold">{{ config('kingdom.developer_phone') }}</a>
     </p>
 </x-auth-layout>

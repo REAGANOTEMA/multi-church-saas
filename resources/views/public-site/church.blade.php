@@ -1,10 +1,17 @@
 <x-public-layout :title="$church->name">
-    <section class="hero-canvas -mx-5 px-5 py-16 text-ivory sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10 lg:py-20">
-        <div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_320px] lg:items-end">
-            <div>
+    <section class="brand-cinema relative isolate -mx-5 overflow-hidden px-5 py-14 text-ivory sm:-mx-8 sm:px-8 sm:py-16 lg:-mx-10 lg:px-10 lg:py-20">
+        @if ($banner = $church->bannerUrl())
+            <img class="pointer-events-none absolute inset-0 -z-10 size-full object-cover opacity-20" src="{{ $banner }}" alt="" loading="lazy">
+        @endif
+        <x-brand-seal size="md" class="pointer-events-none absolute -right-12 top-8 hidden opacity-40 lg:block" />
+        <div class="relative mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_320px] lg:items-end">
+            <div class="min-w-0">
                 <a href="{{ route('public-site.index') }}" class="text-[11px] font-semibold uppercase tracking-[0.26em] text-gold-soft hover:text-ivory">Back to church directory</a>
+                @if ($logo = $church->logoUrl())
+                    <img class="mt-8 size-16 rounded-[2px] border border-gold/30 bg-white object-contain p-1" src="{{ $logo }}" alt="{{ $church->name }} logo" loading="lazy">
+                @endif
                 <p class="mt-8 text-[11px] font-semibold uppercase tracking-[0.3em] text-gold-soft">{{ $identity['name'] }}</p>
-                <h1 class="mt-3 font-display text-5xl leading-[1.05] sm:text-6xl">{{ $church->name }}</h1>
+                <h1 class="mt-3 font-display text-[2.25rem] leading-[1.05] sm:text-5xl lg:text-6xl">{{ $church->name }}</h1>
                 @if ($church->tagline)
                     <p class="mt-5 max-w-2xl font-display text-2xl italic text-gold-soft">{{ $church->tagline }}</p>
                 @endif

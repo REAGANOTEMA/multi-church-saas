@@ -50,8 +50,8 @@
             </nav>
             <div class="rule-gold mt-8 pt-6 text-xs leading-6 text-ink/60">
                 <p class="font-semibold uppercase tracking-[0.14em] text-navy">Questions?</p>
-                <p class="mt-2">REAGANSOFT INNOVATION LIMITED</p>
-                <a class="hover:text-gold" href="tel:0772514889">0772514889</a>
+                <p class="mt-2">{{ config('kingdom.developer') }}</p>
+                <a class="hover:text-gold" href="tel:{{ config('kingdom.developer_phone') }}">{{ config('kingdom.developer_phone') }}</a>
             </div>
         </aside>
     </div>

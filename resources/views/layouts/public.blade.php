@@ -3,34 +3,19 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B1F3A">
-    <meta name="description" content="A calm, connected workspace for church administration, giving, discipleship and communication.">
-    <title>{{ $title ? $title.' — ' : '' }}KINGDOM CONNECT</title>
-
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
-
+    <x-brand-head :title="$title" />
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif
 </head>
-<body class="min-h-screen bg-ivory paper-grain">
+<body class="min-h-dvh bg-ivory paper-grain">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-navy focus:px-4 focus:py-2 focus:text-sm focus:text-ivory">Skip to content</a>
 
     <header class="border-b border-navy/10 bg-ivory/95">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 sm:px-8 lg:px-10">
-            <a href="{{ route('home') }}" class="group flex items-center gap-3" aria-label="KINGDOM CONNECT home">
-                <span class="grid size-10 place-items-center rounded-[2px] bg-navy text-gold shadow-sm transition-colors group-hover:bg-navy-soft">
-                    <svg viewBox="0 0 32 32" class="size-6" fill="none" aria-hidden="true">
-                        <path d="M16 3.5c5.2 3.7 8.5 8.2 8.5 13.3A8.5 8.5 0 0 1 16 25.3a8.5 8.5 0 0 1-8.5-8.5C7.5 11.7 10.8 7.2 16 3.5Z" stroke="currentColor" stroke-width="1.2"/>
-                        <path d="M16 9.5v13M10.8 15.6h10.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-                    </svg>
-                </span>
-                <span class="leading-tight">
-                    <span class="block font-display text-lg text-navy">KINGDOM CONNECT</span>
-                    <span class="block text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">Reagansoft</span>
+            <a href="{{ route('home') }}" class="group min-w-0" aria-label="{{ config('kingdom.name') }} home">
+                <span class="block transition-transform group-hover:translate-y-px">
+                    <x-brand-mark size="sm" :showSubtext="true" />
                 </span>
             </a>
 
@@ -78,7 +63,9 @@
                     'about' => 'About',
                     'contact' => 'Contact',
                 ] as $route => $label)
-                    <a href="{{ route($route) }}" class="border-b border-navy/5 py-3 text-sm font-medium text-navy">{{ $label }}</a>
+                    @php($active = request()->routeIs($route))
+                    <a href="{{ route($route) }}" @if ($active) aria-current="page" @endif
+                       class="border-b py-3 text-sm font-medium {{ $active ? 'border-gold text-navy' : 'border-navy/5 text-ink/70 hover:text-navy' }}">{{ $label }}</a>
                 @endforeach
                 <div class="mt-4 flex items-center gap-4">
                     <x-button :href="route('register')" size="sm">Start free trial</x-button>
@@ -112,9 +99,9 @@
         <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10">
             <div class="grid gap-10 md:grid-cols-12">
                 <div class="md:col-span-5">
-                    <p class="font-display text-2xl">KINGDOM CONNECT</p>
-                    <p class="mt-3 max-w-sm text-sm leading-7 text-ivory/65">
-                        One quiet place for membership, stewardship, sermons and pastoral care — built for ministries of every size.
+                    <x-brand-mark tone="light" size="md" />
+                    <p class="mt-5 max-w-sm text-sm leading-7 text-ivory/65">
+                        {{ config('kingdom.tagline') }} One quiet place for membership, stewardship, sermons and pastoral care.
                     </p>
                 </div>
                 <div class="md:col-span-3">
@@ -130,41 +117,19 @@
                     <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-soft">Developer</p>
                     <p class="mt-4 text-sm text-ivory/70">
                         Designed and built by<br>
-                        <span class="font-semibold text-ivory">REAGANSOFT INNOVATION LIMITED</span>
+                        <span class="font-semibold text-ivory">{{ config('kingdom.developer') }}</span>
                     </p>
                     <p class="mt-3 text-sm text-ivory/70">
-                        <a class="hover:text-gold-soft" href="https://reagansoftinnovation.com" target="_blank" rel="noopener noreferrer">reagansoftinnovation.com</a><br>
-                        <a class="hover:text-gold-soft" href="tel:0772514889">0772514889</a>
+                        <a class="hover:text-gold-soft" href="{{ config('kingdom.developer_url') }}" target="_blank" rel="noopener noreferrer">{{ parse_url(config('kingdom.developer_url'), PHP_URL_HOST) }}</a><br>
+                        <a class="hover:text-gold-soft" href="tel:{{ config('kingdom.developer_phone') }}">{{ config('kingdom.developer_phone') }}</a>
                     </p>
                 </div>
             </div>
             <div class="rule-gold mt-12 flex flex-col gap-2 pt-6 text-xs text-ivory/50 sm:flex-row sm:items-center sm:justify-between">
-                <p>&copy; {{ date('Y') }} REAGANSOFT INNOVATION LIMITED. All rights reserved.</p>
+                <p>&copy; {{ date('Y') }} {{ config('kingdom.developer') }}. All rights reserved.</p>
                 <p>Sacred modern software, made with care.</p>
             </div>
         </div>
     </footer>
-
-    <script>
-        document.querySelectorAll('[data-menu-toggle]').forEach(function (button) {
-            button.addEventListener('click', function () {
-                var panel = document.getElementById(button.getAttribute('aria-controls'));
-                if (!panel) return;
-                var open = !panel.hidden;
-                panel.hidden = open;
-                button.setAttribute('aria-expanded', String(!open));
-                button.setAttribute('aria-label', open ? 'Open navigation menu' : 'Close navigation menu');
-            });
-        });
-        document.addEventListener('keydown', function (event) {
-            if (event.key !== 'Escape') return;
-            document.querySelectorAll('[data-menu-panel]').forEach(function (panel) {
-                panel.hidden = true;
-            });
-            document.querySelectorAll('[data-menu-toggle]').forEach(function (button) {
-                button.setAttribute('aria-expanded', 'false');
-            });
-        });
-    </script>
 </body>
 </html>

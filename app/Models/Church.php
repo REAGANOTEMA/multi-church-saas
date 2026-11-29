@@ -61,4 +61,29 @@ class Church extends Model
             '--church-secondary' => $this->secondary_color ?: '#C9A227',
         ];
     }
+
+    public function logoUrl(): ?string
+    {
+        return $this->safeAssetUrl($this->logo_path);
+    }
+
+    public function bannerUrl(): ?string
+    {
+        return $this->safeAssetUrl($this->banner_path);
+    }
+
+    protected function safeAssetUrl(mixed $path): ?string
+    {
+        if (! is_string($path) || $path === '') {
+            return null;
+        }
+
+        $normalised = ltrim(str_replace('\\', '/', $path), '/');
+
+        if (str_contains($normalised, '..') || ! preg_match('/^church-assets\/[A-Za-z0-9\/._-]+$/', $normalised)) {
+            return null;
+        }
+
+        return asset($normalised);
+    }
 }

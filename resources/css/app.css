@@ -34,6 +34,9 @@
     }
 
     body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-x: hidden;
         background-color: var(--color-ivory);
         color: var(--color-ink);
         font-family: var(--font-sans);
@@ -118,6 +121,48 @@
     }
 }
 
+@utility brand-cinema {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--color-navy-deep);
+    background-image:
+        radial-gradient(circle at 78% 12%, color-mix(in srgb, var(--color-gold) 18%, transparent), transparent 38%),
+        radial-gradient(circle at 12% 92%, color-mix(in srgb, var(--color-navy-soft) 70%, transparent), transparent 52%),
+        linear-gradient(118deg, var(--color-navy), var(--color-navy-deep));
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0.22;
+        background-image: radial-gradient(color-mix(in srgb, var(--color-ivory) 28%, transparent) 0.6px, transparent 0.6px);
+        background-size: 7px 7px;
+    }
+}
+
+@utility brand-glow {
+    background: radial-gradient(circle, color-mix(in srgb, var(--color-gold) 22%, transparent), transparent 68%);
+}
+
+@keyframes kc-seal-float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-8px) scale(1.025); }
+}
+
+@utility brand-seal {
+    position: relative;
+    display: grid;
+    place-items: center;
+    filter: drop-shadow(0 18px 32px color-mix(in srgb, var(--color-navy-deep) 45%, transparent));
+    animation: kc-seal-float 9s ease-in-out infinite;
+}
+
+@utility brand-seal-float {
+    animation: kc-seal-float 9s ease-in-out infinite;
+}
+
 @keyframes kc-rise {
     from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
@@ -125,6 +170,23 @@
 
 @utility animate-rise {
     animation: kc-rise 0.55s ease-out both;
+}
+
+@media print {
+    @page { size: A4; margin: 14mm; }
+
+    body {
+        background: white !important;
+        color: var(--color-navy-deep) !important;
+    }
+
+    .no-print, [data-print-hide] { display: none !important; }
+
+    .print-sheet {
+        border: 1px solid color-mix(in srgb, var(--color-navy) 20%, transparent) !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

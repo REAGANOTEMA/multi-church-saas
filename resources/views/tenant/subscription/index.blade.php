@@ -85,13 +85,11 @@
         @endif
     </section>
 
-    <section class="mt-12 rounded-[2px] bg-navy px-8 py-9 text-ivory">
-        <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-soft">Built by</p>
-        <p class="mt-2 font-display text-xl">REAGANSOFT INNOVATION LIMITED</p>
-        <p class="mt-2 text-sm text-ivory/60">
-            <a class="hover:text-gold-soft" href="https://reagansoftinnovation.com" target="_blank" rel="noopener noreferrer">https://reagansoftinnovation.com</a>
-            <span class="mx-2 text-ivory/25">|</span>
-            <a class="hover:text-gold-soft" href="tel:0772514889">0772514889</a>
-        </p>
+    <section class="brand-cinema relative isolate mt-12 overflow-hidden rounded-[2px] px-8 py-9 text-ivory">
+        <x-brand-seal size="sm" class="pointer-events-none absolute -right-8 top-4 hidden opacity-40 sm:block" />
+        <p class="relative text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-soft">Built by</p>
+        <div class="relative mt-3">
+            <x-brand-mark tone="light" size="md" :showRecognition="true" />
+        </div>
     </section>
 </x-app-layout>

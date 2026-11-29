@@ -10,15 +10,15 @@
             <div class="rule-gold mt-10 space-y-6 pt-8">
                 <div>
                     <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/50">Phone</p>
-                    <a href="tel:0772514889" class="mt-1 block font-display text-2xl text-navy hover:text-gold">0772514889</a>
+                    <a href="tel:{{ config('kingdom.developer_phone') }}" class="mt-1 block font-display text-2xl text-navy hover:text-gold">{{ config('kingdom.developer_phone') }}</a>
                 </div>
                 <div>
                     <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/50">Website</p>
-                    <a href="https://reagansoftinnovation.com" target="_blank" rel="noopener noreferrer" class="mt-1 block break-all font-display text-xl text-navy hover:text-gold">https://reagansoftinnovation.com</a>
+                    <a href="{{ config('kingdom.developer_url') }}" target="_blank" rel="noopener noreferrer" class="mt-1 block break-all font-display text-xl text-navy hover:text-gold">{{ config('kingdom.developer_url') }}</a>
                 </div>
                 <div>
                     <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/50">Developer</p>
-                    <p class="mt-1 text-sm text-ink/70">REAGANSOFT INNOVATION LIMITED</p>
+                    <p class="mt-1 text-sm text-ink/70">{{ config('kingdom.developer') }}</p>
                 </div>
             </div>
         </div>
@@ -29,7 +29,7 @@
                 <div class="grid gap-5 sm:grid-cols-2">
                     <x-form-input name="name" label="Your name" :value="old('name')" autocomplete="name" required placeholder="Full name" />
                     <x-form-input name="email" type="email" label="Email address" :value="old('email')" autocomplete="email" required placeholder="you@church.org" />
-                    <x-form-input name="phone" label="Phone" :value="old('phone')" autocomplete="tel" placeholder="0772514889" />
+                    <x-form-input name="phone" label="Phone" :value="old('phone')" autocomplete="tel" />
                     <x-form-input name="subject" label="Subject" :value="old('subject')" required placeholder="How can we help?" />
                 </div>
                 <x-form-input name="message" type="textarea" :rows="7" label="Message" :value="old('message')" required placeholder="Tell us a little about your church and what you need…" />

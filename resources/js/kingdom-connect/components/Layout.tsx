@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth';
+import { brand } from '../brand';
 import { visibleNav } from '../navigation';
 import { BrandMark } from './BrandMark';
 
@@ -8,8 +9,11 @@ export function Layout() {
     const { token, me, loading, signOut } = useAuth();
     const { pathname } = useLocation();
     const [mobileOpen, setMobileOpen] = useState(false);
+    const mobileButtonRef = useRef<HTMLButtonElement>(null);
     const items = visibleNav(me?.roles ?? null);
     const roleLabel = me?.roles[0]?.replaceAll('_', ' ');
+    const tabKeys = ['dashboard', 'members', 'giving', 'sermons'];
+    const tabs = items.filter((item) => tabKeys.includes(item.key));
 
     useEffect(() => {
         setMobileOpen(false);
@@ -17,14 +21,24 @@ export function Layout() {
 
     useEffect(() => {
         const onKeyDown = (event: KeyboardEvent) => {
-            if (event.key === 'Escape') setMobileOpen(false);
+            if (event.key === 'Escape' && mobileOpen) {
+                setMobileOpen(false);
+                mobileButtonRef.current?.focus();
+            }
         };
         window.addEventListener('keydown', onKeyDown);
         return () => window.removeEventListener('keydown', onKeyDown);
-    }, []);
+    }, [mobileOpen]);
+
+    useEffect(() => {
+        document.body.style.overflow = mobileOpen ? 'hidden' : '';
+        return () => {
+            document.body.style.overflow = '';
+        };
+    }, [mobileOpen]);
 
     return (
-        <div className="min-h-screen bg-ivory text-ink">
+        <div className="min-h-dvh bg-ivory text-ink">
             <a
                 href="#main"
                 className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-navy focus:px-4 focus:py-2 focus:text-ivory"
@@ -35,6 +49,7 @@ export function Layout() {
             <header className="sticky top-0 z-40 flex h-16 items-center justify-between gap-4 border-b border-gold/20 bg-navy-deep/95 px-4 text-ivory backdrop-blur sm:px-6">
                 <div className="flex min-w-0 items-center gap-3">
                     <button
+                        ref={mobileButtonRef}
                         type="button"
                         className="grid size-10 shrink-0 place-items-center rounded-[2px] border border-gold/30 text-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:hidden"
                         aria-controls="kc-sidebar"
@@ -84,14 +99,17 @@ export function Layout() {
                     type="button"
                     className="fixed inset-x-0 bottom-0 top-16 z-40 bg-navy-deep/65 lg:hidden"
                     aria-label="Close navigation"
-                    onClick={() => setMobileOpen(false)}
+                    onClick={() => {
+                        setMobileOpen(false);
+                        mobileButtonRef.current?.focus();
+                    }}
                 />
             )}
 
             <div className="lg:pl-[17.5rem]">
                 <aside
                     id="kc-sidebar"
-                    className={`${mobileOpen ? 'block' : 'hidden'} fixed bottom-0 left-0 top-16 z-50 flex w-[17.5rem] flex-col overflow-y-auto border-r border-gold/15 bg-navy-deep px-5 py-7 text-ivory scrollbar-slim lg:block`}
+                    className={`${mobileOpen ? 'block' : 'hidden'} fixed bottom-0 left-0 top-16 z-50 flex w-[17.5rem] min-h-0 flex-col overflow-y-auto border-r border-gold/15 bg-navy-deep px-5 py-7 text-ivory scrollbar-slim lg:block`}
                 >
                     <div className="px-2">
                         <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold">Workspace</p>
@@ -130,24 +148,38 @@ export function Layout() {
                     )}
 
                     <div className="mt-auto border-t border-gold/15 pt-6">
-                        <p className="text-[10px] leading-5 text-ivory/45">
-                            KINGDOM CONNECT — A Reagansoft Innovation Limited Product —{' '}
-                            <a
-                                href="https://reagansoftinnovation.com"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-gold-soft underline decoration-gold/40 underline-offset-2 hover:text-gold"
-                            >
-                                https://reagansoftinnovation.com
-                            </a>
+                        <BrandMark tone="light" compact showSubtext showRecognition />
+                        <p className="mt-4 font-display text-sm italic text-ivory/40">
+                            {brand.scriptureReference} — {brand.scriptureText}
                         </p>
-                        <p className="mt-3 font-display text-sm italic text-ivory/40">Colossians 3:17</p>
                     </div>
                 </aside>
 
-                <main id="main" className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-10 lg:py-12">
+                <main id="main" className="mx-auto w-full max-w-6xl px-4 pb-28 pt-8 sm:px-6 lg:px-10 lg:pb-12 lg:pt-12">
                     <Outlet />
                 </main>
+
+                <nav
+                    aria-label="Primary mobile"
+                    className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-navy/10 bg-ivory/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm lg:hidden"
+                >
+                    {tabs.map((item) => (
+                        <NavLink
+                            key={item.key}
+                            to={item.to}
+                            className={({ isActive }) =>
+                                `flex min-h-14 flex-col items-center justify-center gap-1 border-t-2 px-1 text-[10px] font-semibold ${
+                                    isActive ? 'border-gold text-navy' : 'border-transparent text-ink/55'
+                                }`
+                            }
+                        >
+                            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                                <path d={item.icon} strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                            {item.label}
+                        </NavLink>
+                    ))}
+                </nav>
             </div>
         </div>
     );

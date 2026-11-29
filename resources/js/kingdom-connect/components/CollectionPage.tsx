@@ -59,7 +59,7 @@ export function CollectionPage<T extends object>({
     columns,
     emptyTitle,
     emptyDescription,
-    unavailableDescription = 'This workspace does not expose an API endpoint for this view yet. No records are shown until one is available.',
+    unavailableDescription = 'No records are available from this API response. Check again once records have been added.',
     searchPlaceholder = 'Search records',
     actions,
 }: CollectionPageProps<T>) {

@@ -1,10 +1,18 @@
 const APP_SCOPE = self.registration.scope;
 const APP_BASE = new URL(APP_SCOPE).pathname.replace(/\/$/, '');
-const SHELL_CACHE = 'kingdom-connect-shell-v2';
+const SHELL_CACHE = 'kingdom-connect-shell-v3';
 const shellUrl = (path) => new URL(path, APP_SCOPE).href;
 const SHELL_ASSETS = [
     shellUrl('manifest.webmanifest'),
+    shellUrl('favicon.ico'),
     shellUrl('icons/icon.svg'),
+    shellUrl('icons/favicon-16.png'),
+    shellUrl('icons/favicon-32.png'),
+    shellUrl('icons/favicon-48.png'),
+    shellUrl('icons/apple-touch-icon.png'),
+    shellUrl('icons/icon-192.png'),
+    shellUrl('icons/icon-512.png'),
+    shellUrl('icons/icon-maskable-512.png'),
     shellUrl('icons/icon-192.svg'),
     shellUrl('icons/icon-512.svg'),
     shellUrl('icons/icon-maskable.svg'),

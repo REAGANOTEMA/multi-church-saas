@@ -1,8 +1,9 @@
 <x-public-layout :title="$identity['name'].' — Church directory'">
-    <section class="hero-canvas -mx-5 px-5 py-16 text-ivory sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10 lg:py-24">
-        <div class="mx-auto max-w-6xl">
+    <section class="brand-cinema relative isolate -mx-5 overflow-hidden px-5 py-14 text-ivory sm:-mx-8 sm:px-8 sm:py-16 lg:-mx-10 lg:px-10 lg:py-24">
+        <x-brand-seal size="lg" class="pointer-events-none absolute -right-10 -top-12 opacity-40 sm:size-56" />
+        <div class="relative mx-auto max-w-6xl">
             <p class="text-[11px] font-semibold uppercase tracking-[0.32em] text-gold-soft">{{ $identity['name'] }}</p>
-            <h1 class="mt-5 max-w-4xl font-display text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">One Body, gathered in every place.</h1>
+            <h1 class="mt-5 max-w-4xl font-display text-[2.25rem] leading-[1.05] sm:text-5xl lg:text-6xl">One Body, gathered in every place.</h1>
             <p class="mt-6 max-w-2xl text-lg leading-8 text-ivory/75">{{ $identity['tagline'] }}</p>
             <div class="rule-gold mt-10 max-w-xl pt-6">
                 <p class="font-display text-2xl text-gold-soft">{{ $identity['scripture']['reference'] }}</p>
@@ -34,12 +35,19 @@
 
         <div class="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             @forelse ($churches as $listed)
-                <article class="folio-shadow flex flex-col rounded-[2px] border border-navy/10 bg-ivory p-7">
-                    <div class="flex items-start justify-between gap-4">
-                        <div>
-                            <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">{{ implode(', ', array_filter([$listed->city, $listed->region, $listed->country])) ?: 'Location not listed' }}</p>
-                            <h3 class="mt-2 font-display text-3xl leading-tight text-navy">{{ $listed->name }}</h3>
-                        </div>
+                <article class="folio-shadow flex flex-col overflow-hidden rounded-[2px] border border-navy/10 bg-ivory">
+                    @if ($banner = $listed->bannerUrl())
+                        <img class="h-32 w-full object-cover" src="{{ $banner }}" alt="" loading="lazy">
+                    @endif
+                    <div class="flex flex-1 flex-col p-7">
+                        @if ($logo = $listed->logoUrl())
+                            <img class="mb-5 size-14 rounded-[2px] border border-navy/10 bg-white object-contain p-1" src="{{ $logo }}" alt="{{ $listed->name }} logo" loading="lazy">
+                        @endif
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="min-w-0">
+                                <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">{{ implode(', ', array_filter([$listed->city, $listed->region, $listed->country])) ?: 'Location not listed' }}</p>
+                                <h3 class="mt-2 font-display text-3xl leading-tight text-navy">{{ $listed->name }}</h3>
+                            </div>
                         @if ($listed->verified_at)
                             <span class="rounded-full border border-emerald/30 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald">Verified</span>
                         @endif
@@ -67,6 +75,7 @@
                             <path d="M4 10h11M11 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </a>
+                    </div>
                 </article>
             @empty
                 <div class="md:col-span-2 xl:col-span-3">

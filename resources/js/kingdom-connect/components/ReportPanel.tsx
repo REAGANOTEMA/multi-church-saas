@@ -43,9 +43,7 @@ export function ReportPanel() {
         return (
             <div className="space-y-4">
                 <StatusNotice tone="error">
-                    {error.status === 404
-                        ? 'The reporting API is not available in this deployment.'
-                        : `The report could not be loaded: ${error.message}`}
+                    {`The report could not be loaded: ${error.message}`}
                 </StatusNotice>
                 <button
                     type="button"

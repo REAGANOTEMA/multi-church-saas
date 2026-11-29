@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Notifications\ResetPasswordNotification;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -168,5 +169,15 @@ class User extends Authenticatable
     public function displayName(): string
     {
         return $this->member ? trim($this->member->first_name.' '.$this->member->last_name) : $this->name;
+    }
+
+    public function sendPasswordResetNotification($token): void
+    {
+        $url = url(route('password.reset', [
+            'token' => $token,
+            'email' => $this->email,
+        ], false));
+
+        $this->notify(new ResetPasswordNotification($url));
     }
 }

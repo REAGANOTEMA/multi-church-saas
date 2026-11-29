@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../auth';
+import { brand } from '../brand';
+import { BrandSeal } from '../components/BrandSeal';
 import { ReportPanel } from '../components/ReportPanel';
 import { PageHeader } from '../components/PageHeader';
 import { visibleNav } from '../navigation';
@@ -11,19 +13,22 @@ export function Workspace() {
     return (
         <div className="space-y-10">
             <PageHeader
-                eyebrow="KINGDOM CONNECT"
+                eyebrow={brand.name}
                 title="A quiet place for sacred work."
                 description="Membership, stewardship, teaching and pastoral care, held together in one considered workspace. Every record serves a person, and every task is an opportunity to honour Christ."
             />
 
-            <section className="hero-canvas relative overflow-hidden rounded-[2px] px-6 py-10 text-ivory folio-shadow sm:px-10 sm:py-14">
-                <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full border border-gold/15" aria-hidden="true" />
+            <section className="brand-cinema relative isolate overflow-hidden rounded-[2px] px-6 py-10 text-ivory folio-shadow sm:px-10 sm:py-14">
+                <div className="brand-glow pointer-events-none absolute -right-24 -top-24 size-72" aria-hidden="true" />
+                <div className="pointer-events-none absolute -right-16 -top-10 hidden opacity-45 sm:block">
+                    <BrandSeal />
+                </div>
                 <div className="relative max-w-2xl">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-soft">Built for ministry</p>
                     <h2 className="mt-5 font-display text-4xl leading-[1.08] sm:text-5xl">One workspace, one shared purpose.</h2>
                     <p className="mt-5 text-sm leading-8 text-ivory/70 sm:text-base">
-                        KINGDOM CONNECT helps your church serve faithfully with clear information and unhurried tools.
-                        Scripture reference: John 17:21.
+                        {brand.name} helps your church serve faithfully with clear information and unhurried tools.
+                        {brand.scriptureReference}: {brand.scriptureText}.
                     </p>
                     <div className="mt-8 flex flex-wrap gap-3">
                         <Link
@@ -33,7 +38,7 @@ export function Workspace() {
                             {token ? 'Open dashboard' : 'Sign in to your workspace'}
                         </Link>
                         <a
-                            href="https://reagansoftinnovation.com"
+                            href={brand.developerUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="rounded-[2px] border border-gold/40 px-5 py-2.5 text-sm font-semibold text-ivory transition-colors hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"

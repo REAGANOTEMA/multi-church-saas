@@ -18,7 +18,7 @@
                 <x-form-input name="church_name" label="Church name" :value="old('church_name')" required placeholder="Grace Ministries" />
                 <x-form-input name="legal_name" label="Legal name" :value="old('legal_name')" placeholder="Registered entity name" />
                 <x-form-input name="email" type="email" label="Church email" :value="old('email')" autocomplete="email" required placeholder="office@church.org" />
-                <x-form-input name="phone" label="Church phone" :value="old('phone')" autocomplete="tel" placeholder="0772514889" />
+                <x-form-input name="phone" label="Church phone" :value="old('phone')" autocomplete="tel" />
                 <x-form-input name="country" label="Country" :value="old('country', 'Uganda')" />
                 <x-form-input name="city" label="City" :value="old('city')" placeholder="Kampala" />
                 <x-form-select name="timezone" label="Timezone" :options="['Africa/Kampala' => 'Africa/Kampala', 'Africa/Nairobi' => 'Africa/Nairobi', 'UTC' => 'UTC']" :value="old('timezone', 'Africa/Kampala')" placeholder="Select timezone" />
@@ -27,10 +27,10 @@
         </section>
 
         <section class="rule-gold pt-8">
-            <p class="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">Administrator</p>
+            <p class="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">Primary administrator</p>
             <div class="grid gap-5 sm:grid-cols-2">
-                <x-form-input name="admin_name" label="Full name" :value="old('admin_name')" autocomplete="name" required placeholder="Admin name" />
-                <x-form-input name="admin_email" type="email" label="Admin email" :value="old('admin_email')" autocomplete="email" required placeholder="admin@church.org" />
+                <x-form-input name="admin_name" label="Your full name" :value="old('admin_name')" autocomplete="name" required placeholder="Full name" />
+                <x-form-input name="admin_email" type="email" label="Administrator email" :value="old('admin_email')" autocomplete="email" required placeholder="name@example.org" />
                 <x-form-input name="password" type="password" label="Password" autocomplete="new-password" required help="At least 10 characters." />
                 <x-form-input name="password_confirmation" type="password" label="Confirm password" autocomplete="new-password" required />
             </div>
@@ -53,7 +53,8 @@
     </form>
 
     <p class="mt-8 text-[10px] leading-5 text-ink/45">
-        KINGDOM CONNECT — A Reagansoft Innovation Limited Product —
-        <a href="https://reagansoftinnovation.com" target="_blank" rel="noopener noreferrer" class="text-navy underline decoration-gold/50 underline-offset-2 hover:text-gold">https://reagansoftinnovation.com</a>
+        {{ config('kingdom.name') }} — {{ config('kingdom.developer') }} —
+        <a href="{{ config('kingdom.developer_url') }}" target="_blank" rel="noopener noreferrer" class="text-navy underline decoration-gold/50 underline-offset-2 hover:text-gold">{{ config('kingdom.developer_url') }}</a> —
+        <a href="tel:{{ config('kingdom.developer_phone') }}" class="hover:text-gold">{{ config('kingdom.developer_phone') }}</a>
     </p>
 </x-auth-layout>

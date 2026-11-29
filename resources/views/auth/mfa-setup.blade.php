@@ -2,11 +2,6 @@
     $secret = (string) ($setup['secret'] ?? '');
     $uri = (string) ($setup['uri'] ?? '');
     $recoveryCodes = $setup['recovery_codes'] ?? [];
-    $cells = [];
-    $seed = $secret !== '' ? $secret : 'kingdom-connect';
-    for ($i = 0; $i < 441; $i++) {
-        $cells[] = (ord($seed[$i % strlen($seed)]) + ($i * 7)) % 5 < 2;
-    }
 @endphp
 
 <x-auth-layout title="Security setup">
@@ -18,20 +13,7 @@
         </p>
     </div>
 
-    <div class="mt-9 grid gap-8 sm:grid-cols-[auto_1fr] sm:items-start">
-        <div class="mx-auto w-fit rounded-[2px] border border-navy/12 bg-white p-4 folio-shadow">
-            <div class="relative size-44" role="img" aria-label="Placeholder for authenticator QR code">
-                <div class="grid size-full grid-cols-[repeat(21,minmax(0,1fr))] gap-0.5 bg-white p-1">
-                    @foreach ($cells as $filled)
-                        <span class="{{ $filled ? 'bg-navy' : 'bg-white' }}"></span>
-                    @endforeach
-                </div>
-                <span class="absolute left-1 top-1 size-6 border-4 border-navy bg-white"></span>
-                <span class="absolute right-1 top-1 size-6 border-4 border-navy bg-white"></span>
-                <span class="absolute bottom-1 left-1 size-6 border-4 border-navy bg-white"></span>
-            </div>
-        </div>
-
+    <div class="mt-9 rounded-[2px] border border-navy/12 bg-white p-6 folio-shadow sm:p-8">
         <div class="min-w-0">
             <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">1 · Scan or open the link</p>
             <p class="mt-2 text-sm leading-7 text-ink/65">Use your authenticator app to add this account. If you are on another device, open the setup link directly.</p>
@@ -87,7 +69,8 @@
     </div>
 
     <p class="mt-8 text-[10px] leading-5 text-ink/45">
-        KINGDOM CONNECT — A Reagansoft Innovation Limited Product —
-        <a href="https://reagansoftinnovation.com" target="_blank" rel="noopener noreferrer" class="text-navy underline decoration-gold/50 underline-offset-2 hover:text-gold">https://reagansoftinnovation.com</a>
+        {{ config('kingdom.name') }} — {{ config('kingdom.developer') }} —
+        <a href="{{ config('kingdom.developer_url') }}" target="_blank" rel="noopener noreferrer" class="text-navy underline decoration-gold/50 underline-offset-2 hover:text-gold">{{ config('kingdom.developer_url') }}</a> —
+        <a href="tel:{{ config('kingdom.developer_phone') }}" class="hover:text-gold">{{ config('kingdom.developer_phone') }}</a>
     </p>
 </x-auth-layout>

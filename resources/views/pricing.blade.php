@@ -73,11 +73,11 @@
         <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
                 <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-soft">Built by</p>
-                <p class="mt-2 font-display text-xl">REAGANSOFT INNOVATION LIMITED</p>
+                <p class="mt-2 font-display text-xl">{{ config('kingdom.developer') }}</p>
                 <p class="mt-2 text-sm text-ivory/60">
-                    <a class="hover:text-gold-soft" href="https://reagansoftinnovation.com" target="_blank" rel="noopener noreferrer">https://reagansoftinnovation.com</a>
+                    <a class="hover:text-gold-soft" href="{{ config('kingdom.developer_url') }}" target="_blank" rel="noopener noreferrer">{{ config('kingdom.developer_url') }}</a>
                     <span class="mx-2 text-ivory/25">|</span>
-                    <a class="hover:text-gold-soft" href="tel:0772514889">0772514889</a>
+                    <a class="hover:text-gold-soft" href="tel:{{ config('kingdom.developer_phone') }}">{{ config('kingdom.developer_phone') }}</a>
                 </p>
             </div>
             <x-button :href="route('register')" variant="gold">Begin free trial</x-button>

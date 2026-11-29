@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ApiError, apiRequest, extractMe, extractToken } from '../api';
+import { apiRequest, extractMe, extractToken } from '../api';
 import { useAuth } from '../auth';
+import { brand } from '../brand';
 import type { LoginResponse } from '../types';
 import { BrandMark } from '../components/BrandMark';
+import { BrandSeal } from '../components/BrandSeal';
 import { StatusNotice } from '../components/StatusNotice';
 
 export function Login() {
@@ -36,42 +38,44 @@ export function Login() {
             await signIn(accessToken, extractMe(payload) ?? undefined);
             navigate('/app/dashboard', { replace: true });
         } catch (reason) {
-            if (reason instanceof ApiError && reason.status === 404) {
-                setError('API sign-in is unavailable in this deployment. Use the existing Blade sign-in page instead.');
-            } else {
-                setError(reason instanceof Error ? reason.message : 'Sign in could not be completed.');
-            }
+            setError(reason instanceof Error ? reason.message : 'Sign in could not be completed. Check your details and try again.');
         } finally {
             setBusy(false);
         }
     };
 
     return (
-        <div className="min-h-screen bg-ivory">
-            <div className="grid min-h-screen lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
-                <section className="hero-canvas relative hidden flex-col justify-between overflow-hidden px-12 py-12 text-ivory lg:flex">
-                    <div className="pointer-events-none absolute -right-32 -top-32 size-[30rem] rounded-full border border-gold/15" aria-hidden="true" />
+        <div className="min-h-dvh bg-ivory">
+            <div className="grid min-h-dvh lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+                <section className="brand-cinema relative hidden flex-col justify-between overflow-hidden px-12 py-12 text-ivory lg:flex">
+                    <div className="brand-glow pointer-events-none absolute -right-24 -top-24 size-[30rem]" aria-hidden="true" />
+                    <div className="pointer-events-none absolute -right-12 bottom-10 opacity-45">
+                        <BrandSeal />
+                    </div>
                     <div className="relative">
                         <Link to="/app" className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
-                            <BrandMark tone="light" />
+                            <BrandMark tone="light" showRecognition />
                         </Link>
                     </div>
                     <div className="relative max-w-lg">
                         <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-soft">Welcome back</p>
                         <h1 className="mt-6 font-display text-5xl leading-[1.08]">Serve faithfully, with everything in its place.</h1>
                         <p className="mt-6 text-base leading-8 text-ivory/70">
-                            Sign in to continue your church&apos;s work with clarity and care. Reflection: Colossians 3:17.
+                            {brand.tagline} Sign in to continue your church&apos;s work with clarity and care.
+                        </p>
+                        <p className="rule-gold mt-8 pt-6 text-sm leading-7 text-ivory/60">
+                            {brand.scriptureReference} — {brand.scriptureText} ({brand.bibleTranslation})
                         </p>
                     </div>
                     <p className="relative text-[10px] leading-5 text-ivory/45">
-                        KINGDOM CONNECT — A Reagansoft Innovation Limited Product —{' '}
+                        {brand.name} — {brand.developer} —{' '}
                         <a
-                            href="https://reagansoftinnovation.com"
+                            href={brand.developerUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-gold-soft underline decoration-gold/40 underline-offset-2"
                         >
-                            https://reagansoftinnovation.com
+                            {brand.developerUrl}
                         </a>
                     </p>
                 </section>
@@ -157,10 +161,15 @@ export function Login() {
 
                         <div className="rule-gold mt-10 pt-7 text-sm leading-7 text-ink/60">
                             <p>
-                                The existing <a href="/login" className="font-semibold text-navy underline decoration-gold underline-offset-4 hover:text-gold">Blade sign-in</a> remains available while API sign-in is being enabled.
+                                The existing <a href="/login" className="font-semibold text-navy underline decoration-gold underline-offset-4 hover:text-gold">Blade sign-in</a> remains available if you prefer that flow.
                             </p>
                             <p className="mt-2">If your account uses two-factor authentication, the existing sign-in flow will request your code.</p>
                         </div>
+                        <p className="mt-8 text-center text-[10px] leading-5 text-ink/45 lg:hidden">
+                            {brand.name} · {brand.developer} ·{' '}
+                            <a href={brand.developerUrl} target="_blank" rel="noopener noreferrer" className="hover:text-gold">{brand.developerUrl}</a> ·{' '}
+                            <a href={`tel:${brand.developerPhone}`} className="hover:text-gold">{brand.developerPhone}</a>
+                        </p>
                     </div>
                 </main>
             </div>

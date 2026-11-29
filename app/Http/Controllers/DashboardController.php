@@ -9,7 +9,9 @@ use App\Services\ReportService;
 use App\Support\TenantContext;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class DashboardController extends Controller
@@ -78,7 +80,27 @@ class DashboardController extends Controller
             'vision' => ['nullable', 'string'],
             'mission' => ['nullable', 'string'],
             'history' => ['nullable', 'string'],
+            'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'banner' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
+
+        foreach (['logo' => 'logo_path', 'banner' => 'banner_path'] as $field => $column) {
+            if (! $request->hasFile($field)) {
+                continue;
+            }
+
+            $file = $request->file($field);
+            $extension = strtolower($file->extension());
+
+            if (! in_array($extension, ['jpg', 'jpeg', 'png', 'webp'], true)) {
+                continue;
+            }
+
+            File::ensureDirectoryExists(public_path('church-assets'));
+            $filename = $field.'_'.Str::random(20).'.'.$extension;
+            $file->move(public_path('church-assets'), $filename);
+            $data[$column] = 'church-assets/'.$filename;
+        }
 
         $church->update($data);
         $request->session()->put('church_id', $church->id);

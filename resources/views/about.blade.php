@@ -39,13 +39,13 @@
         <div class="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
                 <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-soft">Developer</p>
-                <h2 class="mt-3 font-display text-3xl">REAGANSOFT INNOVATION LIMITED</h2>
+                <h2 class="mt-3 font-display text-3xl">{{ config('kingdom.developer') }}</h2>
                 <p class="mt-4 max-w-2xl text-sm leading-7 text-ivory/70">
-                    KINGDOM CONNECT is designed, developed and supported by Reagansoft Innovation Limited. We build purposeful software for organisations where trust matters.
+                    {{ config('kingdom.name') }} is designed, developed and supported by {{ config('kingdom.developer') }}. We build purposeful software for organisations where trust matters.
                 </p>
                 <p class="mt-6 text-sm text-ivory/70">
-                    <a class="hover:text-gold-soft" href="https://reagansoftinnovation.com" target="_blank" rel="noopener noreferrer">https://reagansoftinnovation.com</a><br>
-                    <a class="hover:text-gold-soft" href="tel:0772514889">0772514889</a>
+                    <a class="hover:text-gold-soft" href="{{ config('kingdom.developer_url') }}" target="_blank" rel="noopener noreferrer">{{ config('kingdom.developer_url') }}</a><br>
+                    <a class="hover:text-gold-soft" href="tel:{{ config('kingdom.developer_phone') }}">{{ config('kingdom.developer_phone') }}</a>
                 </p>
             </div>
             <div class="flex flex-wrap gap-3">

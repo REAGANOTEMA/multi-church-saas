@@ -24,6 +24,9 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^(manifest\.webmanifest|sw\.js)$ public/$1 [L]
 
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(favicon\.ico|brand-horizontal\.png|og-image\.png)$ public/$1 [L]
+
     RewriteRule ^$ index.php [L]
 
     RewriteCond %{REQUEST_FILENAME} !-f

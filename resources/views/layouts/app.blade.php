@@ -13,34 +13,19 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B1F3A">
-    <title>{{ $title }} — KINGDOM CONNECT</title>
-
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
-
+    <x-brand-head :title="$title" />
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif
 </head>
-<body class="min-h-screen bg-ivory paper-grain">
+<body class="min-h-dvh bg-ivory paper-grain">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-navy focus:px-4 focus:py-2 focus:text-sm focus:text-ivory">Skip to content</a>
 
     <aside class="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-white/10 bg-navy lg:block">
         <div class="flex h-full flex-col">
             <div class="flex items-center gap-3 border-b border-white/10 px-5 py-5">
-                <span class="grid size-9 place-items-center rounded-[2px] bg-gold text-navy">
-                    <svg viewBox="0 0 32 32" class="size-5" fill="none" aria-hidden="true">
-                        <path d="M16 3.5c5.2 3.7 8.5 8.2 8.5 13.3A8.5 8.5 0 0 1 16 25.3a8.5 8.5 0 0 1-8.5-8.5C7.5 11.7 10.8 7.2 16 3.5Z" stroke="currentColor" stroke-width="1.4"/>
-                        <path d="M16 9.5v13M10.8 15.6h10.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                    </svg>
-                </span>
-                <span class="leading-tight">
-                    <span class="block font-display text-base text-ivory">KINGDOM CONNECT</span>
-                    <span class="block text-[9px] font-semibold uppercase tracking-[0.22em] text-gold-soft">Workspace</span>
-                </span>
+                <x-brand-mark tone="light" size="sm" />
+                <span class="text-[9px] font-semibold uppercase tracking-[0.22em] text-gold-soft">Workspace</span>
             </div>
 
             <div class="border-b border-white/10 px-5 py-4">
@@ -66,18 +51,10 @@
 
     <div id="sidebar-overlay" data-sidebar-overlay hidden class="fixed inset-0 z-40 bg-navy-deep/60 lg:hidden"></div>
 
-    <aside id="workspace-sidebar" data-sidebar-panel class="fixed inset-y-0 left-0 z-50 hidden w-72 border-r border-white/10 bg-navy lg:hidden">
+    <aside id="workspace-sidebar" data-sidebar-panel hidden class="fixed inset-y-0 left-0 z-50 w-72 border-r border-white/10 bg-navy lg:hidden">
         <div class="flex h-full flex-col">
             <div class="flex items-center justify-between border-b border-white/10 px-5 py-5">
-                <div class="flex items-center gap-3">
-                    <span class="grid size-9 place-items-center rounded-[2px] bg-gold text-navy">
-                        <svg viewBox="0 0 32 32" class="size-5" fill="none" aria-hidden="true">
-                            <path d="M16 3.5c5.2 3.7 8.5 8.2 8.5 13.3A8.5 8.5 0 0 1 16 25.3a8.5 8.5 0 0 1-8.5-8.5C7.5 11.7 10.8 7.2 16 3.5Z" stroke="currentColor" stroke-width="1.4"/>
-                            <path d="M16 9.5v13M10.8 15.6h10.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                        </svg>
-                    </span>
-                    <span class="font-display text-base text-ivory">KINGDOM CONNECT</span>
-                </div>
+                <x-brand-mark tone="light" size="sm" />
                 <button type="button" data-sidebar-close class="grid size-9 place-items-center rounded-[2px] text-ivory/70 hover:bg-white/10" aria-label="Close navigation menu">
                     <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg>
                 </button>
@@ -112,8 +89,8 @@
                         <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
                     </button>
                     <div class="min-w-0">
-                        <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">{{ $currentChurch?->name ?? 'KINGDOM CONNECT' }}</p>
-                        <h1 class="truncate font-display text-xl text-navy sm:text-2xl">{{ $title }}</h1>
+                        <p class="max-w-[10rem] truncate text-[10px] font-semibold uppercase tracking-[0.2em] text-gold sm:max-w-xs">{{ $currentChurch?->name ?? config('kingdom.name') }}</p>
+                        <h1 class="max-w-[12rem] truncate font-display text-xl text-navy sm:max-w-lg sm:text-2xl">{{ $title }}</h1>
                     </div>
                 </div>
 
@@ -141,7 +118,7 @@
             </div>
         </header>
 
-        <main id="main" class="mx-auto w-full max-w-7xl px-5 pb-16 pt-10 sm:px-8 lg:px-10">
+        <main id="main" class="mx-auto w-full max-w-7xl px-5 pb-28 pt-10 sm:px-8 lg:px-10 lg:pb-16">
             @if (session('status'))
                 <div class="mb-8"><x-alert type="success" :message="session('status')" /></div>
             @endif
@@ -165,53 +142,37 @@
             {{ $slot }}
         </main>
 
+        <nav aria-label="Primary mobile" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-navy/10 bg-ivory/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm lg:hidden">
+            @php
+                $mobileTabs = [
+                    ['route' => 'dashboard', 'label' => 'Home', 'pattern' => 'dashboard', 'path' => 'M4 10.5 12 4l8 6.5V20H4v-9.5Z'],
+                    ['route' => 'members.index', 'label' => 'Members', 'pattern' => 'members.*', 'permission' => 'members.view', 'path' => 'M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z'],
+                    ['route' => 'giving.index', 'label' => 'Giving', 'pattern' => 'giving.*', 'permission' => 'giving.view', 'path' => 'M12 3v18M16 7.5c0-1.7-1.8-2.8-4-2.8S8 5.8 8 7.5s1.8 2.6 4 3 4 1.3 4 3.1-1.8 3-4 3-4-1.2-4-3'],
+                    ['route' => 'sermons.index', 'label' => 'Sermons', 'pattern' => 'sermons.*', 'permission' => 'sermons.view', 'path' => 'M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4ZM9 8h6M9 12h6'],
+                ];
+            @endphp
+            @foreach ($mobileTabs as $tab)
+                @if (! isset($tab['permission']) || auth()->user()?->hasPermission($tab['permission']))
+                    @php($active = request()->routeIs($tab['pattern']))
+                    <a href="{{ route($tab['route']) }}" @if ($active) aria-current="page" @endif
+                       class="flex min-h-14 flex-col items-center justify-center gap-1 border-t-2 px-1 text-[10px] font-semibold {{ $active ? 'border-gold text-navy' : 'border-transparent text-ink/55' }}">
+                        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="{{ $tab['path'] }}" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                        {{ $tab['label'] }}
+                    </a>
+                @endif
+            @endforeach
+        </nav>
+
         <footer class="border-t border-navy/10 bg-white/60">
-            <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-xs text-ink/55 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
-                <p>&copy; {{ date('Y') }} REAGANSOFT INNOVATION LIMITED</p>
+            <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 pb-24 pt-6 text-xs text-ink/55 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10 lg:pb-6">
+                <p>&copy; {{ date('Y') }} {{ config('kingdom.developer') }}</p>
                 <p>
-                    <a class="hover:text-gold" href="https://reagansoftinnovation.com" target="_blank" rel="noopener noreferrer">reagansoftinnovation.com</a>
+                    <a class="hover:text-gold" href="{{ config('kingdom.developer_url') }}" target="_blank" rel="noopener noreferrer">{{ parse_url(config('kingdom.developer_url'), PHP_URL_HOST) }}</a>
                     <span class="mx-2 text-navy/20">|</span>
-                    <a class="hover:text-gold" href="tel:0772514889">0772514889</a>
+                    <a class="hover:text-gold" href="tel:{{ config('kingdom.developer_phone') }}">{{ config('kingdom.developer_phone') }}</a>
                 </p>
             </div>
         </footer>
     </div>
-
-    <script>
-        var sidebar = document.getElementById('workspace-sidebar');
-        var overlay = document.getElementById('sidebar-overlay');
-        var openButton = document.querySelector('[data-sidebar-open]');
-        var closeButton = document.querySelector('[data-sidebar-close]');
-
-        function setSidebar(open) {
-            if (!sidebar || !overlay || !openButton) return;
-            sidebar.classList.toggle('hidden', !open);
-            overlay.hidden = !open;
-            openButton.setAttribute('aria-expanded', String(open));
-        }
-
-        openButton?.addEventListener('click', function () { setSidebar(true); });
-        closeButton?.addEventListener('click', function () { setSidebar(false); });
-        overlay?.addEventListener('click', function () { setSidebar(false); });
-        sidebar?.querySelectorAll('a').forEach(function (link) {
-            link.addEventListener('click', function () { setSidebar(false); });
-        });
-
-        var notificationButton = document.querySelector('[data-notifications-toggle]');
-        var notificationPanel = document.getElementById('notifications-panel');
-        notificationButton?.addEventListener('click', function () {
-            if (!notificationPanel) return;
-            var open = !notificationPanel.hidden;
-            notificationPanel.hidden = open;
-            notificationButton.setAttribute('aria-expanded', String(!open));
-        });
-
-        document.addEventListener('keydown', function (event) {
-            if (event.key !== 'Escape') return;
-            setSidebar(false);
-            if (notificationPanel) notificationPanel.hidden = true;
-            notificationButton?.setAttribute('aria-expanded', 'false');
-        });
-    </script>
 </body>
 </html>

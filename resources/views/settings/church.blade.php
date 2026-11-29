@@ -1,5 +1,5 @@
 <x-app-layout title="Church profile">
-    <form method="POST" action="{{ route('settings.church.update') }}" class="space-y-8">
+    <form method="POST" action="{{ route('settings.church.update') }}" enctype="multipart/form-data" class="space-y-8">
         @csrf
         @method('PUT')
 
@@ -33,11 +33,21 @@
                 <x-form-input name="primary_color" type="color" label="Primary colour" :value="old('primary_color', $church?->primary_color ?: '#0B1F3A')" />
                 <x-form-input name="secondary_color" type="color" label="Secondary colour" :value="old('secondary_color', $church?->secondary_color ?: '#C9A227')" />
             </div>
+            <div class="mt-6 grid gap-5 sm:grid-cols-2">
+                <x-form-input name="logo" type="file" label="Church logo" accept="image/jpeg,image/png,image/webp" help="JPG, PNG or WebP, up to 2 MB." />
+                <x-form-input name="banner" type="file" label="Church banner" accept="image/jpeg,image/png,image/webp" help="JPG, PNG or WebP, up to 2 MB." />
+            </div>
             @if ($church)
                 <div class="mt-5 flex flex-wrap items-center gap-4 rounded-[2px] border border-navy/10 bg-parchment/40 p-4">
                     <span class="size-10 rounded-[2px] border border-white/40" style="background-color: {{ $church->primary_color ?: '#0B1F3A' }}"></span>
                     <span class="size-10 rounded-[2px] border border-white/40" style="background-color: {{ $church->secondary_color ?: '#C9A227' }}"></span>
-                    <p class="text-xs text-ink/55">Preview of your church colours. Save to apply them across your workspace.</p>
+                    @if ($logo = $church->logoUrl())
+                        <img class="size-14 rounded-[2px] border border-navy/10 bg-white object-contain p-1" src="{{ $logo }}" alt="Current church logo">
+                    @endif
+                    @if ($banner = $church->bannerUrl())
+                        <img class="h-14 w-28 rounded-[2px] border border-navy/10 object-cover" src="{{ $banner }}" alt="Current church banner">
+                    @endif
+                    <p class="text-xs text-ink/55">Preview of your church colours and images. Save to apply them across your workspace.</p>
                 </div>
             @endif
         </section>

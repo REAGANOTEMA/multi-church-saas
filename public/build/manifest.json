@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-Csqc7F1g.css",
+    "file": "assets/app-emEebbKj.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -15,7 +15,7 @@
     "isEntry": true
   },
   "resources/js/kingdom-connect/main.tsx": {
-    "file": "assets/main-B4SfInTf.js",
+    "file": "assets/main-CWETwD3b.js",
     "name": "main",
     "src": "resources/js/kingdom-connect/main.tsx",
     "isEntry": true
