@@ -22,6 +22,11 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [SecureHeaders::class, ResolveChurch::class]);
         $middleware->api(append: [SecureHeaders::class, ApiTokenAuth::class, ResolveChurch::class]);
         $middleware->throttleApi();
+
+        $proxies = env('TRUSTED_PROXIES');
+        if (is_string($proxies) && trim($proxies) !== '') {
+            $middleware->trustProxies(at: array_values(array_filter(array_map('trim', explode(',', $proxies)))));
+        }
         $middleware->alias([
             'tenant' => EnsureTenantAccess::class,
             'church' => ResolveChurch::class,

@@ -1,4 +1,12 @@
-<x-app-layout title="Order confirmed">
+@php
+    $paymentTone = match ($order->payment_status) {
+        'paid' => 'emerald',
+        'failed' => 'rose',
+        default => 'gold',
+    };
+@endphp
+
+<x-app-layout title="Order {{ $order->order_no }}">
     <div class="mx-auto max-w-3xl">
         <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -7,14 +15,23 @@
                 <p class="mt-2 text-sm text-ink/55">Placed {{ $order->created_at?->format('j F Y, H:i') ?? 'recently' }}</p>
             </div>
             <div class="flex flex-wrap gap-2">
-                <x-badge :tone="$order->payment_status === 'paid' ? 'emerald' : 'gold'">{{ ucfirst($order->payment_status ?? 'pending') }}</x-badge>
+                <x-badge :tone="$paymentTone">{{ ucfirst($order->payment_status ?? 'pending') }}</x-badge>
                 <x-badge :tone="$order->status === 'confirmed' ? 'emerald' : 'slate'">{{ ucfirst($order->status ?? 'pending') }}</x-badge>
             </div>
         </div>
 
         <x-card class="mt-7" :padded="false">
             <div class="border-b border-navy/10 px-5 py-4">
-                <p class="text-xs text-ink/55">Thank you, <span class="font-medium text-navy">{{ $order->customer_name }}</span>. A confirmation has been prepared for <span class="text-navy">{{ $order->customer_email }}</span>.</p>
+                <p class="text-xs text-ink/55">
+                    Thank you, <span class="font-medium text-navy">{{ $order->customer_name }}</span>.
+                    @if ($order->payment_status === 'paid')
+                        Your order is confirmed and a receipt is available for <span class="text-navy">{{ $order->customer_email }}</span>.
+                    @elseif ($order->payment_status === 'failed')
+                        Payment was not confirmed. No resources have been released for this order.
+                    @else
+                        We are waiting for the payment provider to confirm this order. Your access will update automatically when payment is confirmed.
+                    @endif
+                </p>
             </div>
             <x-table :columns="['Resource', 'Price', 'Quantity', 'Line total']" caption="Order items" dense>
                 @foreach ($order->items as $item)

@@ -14,7 +14,7 @@
         <article class="mt-7 rounded-[2px] border border-navy/12 bg-white/95 p-8 folio-shadow paper-grain sm:p-12">
             <div class="flex flex-wrap items-start justify-between gap-6 border-b border-navy/10 pb-8">
                 <div>
-                    <p class="font-display text-2xl text-navy">Reagansoft Church Cloud</p>
+                    <p class="font-display text-2xl text-navy">KINGDOM CONNECT</p>
                     <p class="mt-2 text-xs text-ink/55">Record of giving · {{ now()->format('j F Y') }}</p>
                 </div>
                 <div class="text-right">

@@ -2,7 +2,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\Subscription;
 use App\Support\TenantContext;
 use Closure;
 use Illuminate\Http\Request;
@@ -18,34 +17,29 @@ class EnsureSubscriptionActive
             return $next($request);
         }
 
-        $subscription = Subscription::where('church_id', $church->id)
-            ->latest()
-            ->first();
+        $reason = match (true) {
+            $church->status === 'suspended' => 'This church account is suspended. Please contact support.',
+            $church->status === 'pending' => 'Your church is awaiting verification. You can review your data while approval is pending.',
+            ! $church->activeSubscription() => 'Your subscription has expired. Renew to restore full access; your data remains available.',
+            default => null,
+        };
 
-        $restricted = $church->status === 'suspended'
-            || $church->status === 'pending'
-            || ! $subscription?->isUsable();
-
-        if (! $restricted) {
+        if ($reason === null) {
             return $next($request);
         }
 
-        $reason = match (true) {
-            $church->status === 'suspended' => 'This church account is suspended. Please contact support.',
-            $church->status === 'pending' => 'Your church is awaiting verification. You can review settings while approval is pending.',
-            default => 'Your subscription has expired. Renew to restore full access; your data remains available.',
-        };
-
-        $request->session()->put('workspace_restricted', $reason);
-
-        if (! $request->isMethodSafe()) {
-            if ($request->expectsJson()) {
-                return response()->json(['message' => $reason], 403);
-            }
-
-            return redirect()->route('subscribe')->with('error', $reason);
+        if ($request->hasSession()) {
+            $request->session()->put('workspace_restricted', $reason);
         }
 
-        return $next($request);
+        if ($request->isMethodSafe()) {
+            return $next($request);
+        }
+
+        if ($request->expectsJson()) {
+            return response()->json(['message' => $reason, 'code' => 'subscription_restricted'], 403);
+        }
+
+        return redirect()->route('subscribe')->with('error', $reason);
     }
 }

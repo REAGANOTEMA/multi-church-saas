@@ -32,7 +32,11 @@ class Church extends Model
 
     public function activeSubscription(): ?Subscription
     {
-        return $this->subscriptions()->whereIn('status', ['trial', 'active', 'grace'])->latest('id')->first();
+        return $this->subscriptions()
+            ->whereIn('status', ['trial', 'active', 'grace'])
+            ->latest('id')
+            ->get()
+            ->first(fn (Subscription $subscription): bool => $subscription->isUsable());
     }
 
     public function users()

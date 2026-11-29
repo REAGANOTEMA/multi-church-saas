@@ -51,4 +51,9 @@
             <a href="{{ route('login') }}" class="font-semibold text-navy underline decoration-gold underline-offset-4 hover:text-gold">Sign in</a>
         </p>
     </form>
+
+    <p class="mt-8 text-[10px] leading-5 text-ink/45">
+        KINGDOM CONNECT — A Reagansoft Innovation Limited Product —
+        <a href="https://reagansoftinnovation.com" target="_blank" rel="noopener noreferrer" class="text-navy underline decoration-gold/50 underline-offset-2 hover:text-gold">https://reagansoftinnovation.com</a>
+    </p>
 </x-auth-layout>

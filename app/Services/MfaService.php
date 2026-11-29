@@ -9,7 +9,7 @@ use RuntimeException;
 
 class MfaService
 {
-    protected string $issuer = 'Reagansoft Church Cloud';
+    protected string $issuer = 'KINGDOM CONNECT';
 
     public function enable(User $user): array
     {

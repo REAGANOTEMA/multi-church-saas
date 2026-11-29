@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\ChartOfAccount;
 use App\Models\Church;
 use App\Models\Role;
+use App\Support\TenantContext;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Support\Facades\DB;
 
@@ -31,38 +32,40 @@ class ChurchSetupService
 
     public function setup(Church $church): void
     {
-        DB::transaction(function () use ($church): void {
-            foreach (self::ACCOUNTS as [$code, $name, $type]) {
-                ChartOfAccount::firstOrCreate(
-                    ['church_id' => $church->id, 'code' => $code],
-                    ['name' => $name, 'account_type' => $type, 'is_active' => true],
-                );
-            }
-
-            foreach (array_keys(RolePermissionSeeder::ROLES) as $slug) {
-                if ($slug === 'super_admin') {
-                    continue;
+        app(TenantContext::class)->forChurch($church, function () use ($church): void {
+            DB::transaction(function () use ($church): void {
+                foreach (self::ACCOUNTS as [$code, $name, $type]) {
+                    ChartOfAccount::firstOrCreate(
+                        ['church_id' => $church->id, 'code' => $code],
+                        ['name' => $name, 'account_type' => $type, 'is_active' => true],
+                    );
                 }
 
-                $template = Role::where('slug', $slug)->whereNull('church_id')->first();
-                if (! $template) {
-                    continue;
-                }
+                foreach (array_keys(RolePermissionSeeder::ROLES) as $slug) {
+                    if ($slug === 'super_admin') {
+                        continue;
+                    }
 
-                $role = Role::firstOrCreate(
-                    ['church_id' => $church->id, 'slug' => $slug],
-                    ['name' => $template->name, 'is_system' => true],
-                );
+                    $template = Role::where('slug', $slug)->whereNull('church_id')->first();
+                    if (! $template) {
+                        continue;
+                    }
 
-                $permissionIds = DB::table('role_permissions')->where('role_id', $template->id)->pluck('permission_id');
-                DB::table('role_permissions')->where('role_id', $role->id)->delete();
-                foreach ($permissionIds as $permissionId) {
-                    DB::table('role_permissions')->insertOrIgnore([
-                        'role_id' => $role->id,
-                        'permission_id' => $permissionId,
-                    ]);
+                    $role = Role::firstOrCreate(
+                        ['church_id' => $church->id, 'slug' => $slug],
+                        ['name' => $template->name, 'is_system' => true],
+                    );
+
+                    $permissionIds = DB::table('role_permissions')->where('role_id', $template->id)->pluck('permission_id');
+                    DB::table('role_permissions')->where('role_id', $role->id)->delete();
+                    foreach ($permissionIds as $permissionId) {
+                        DB::table('role_permissions')->insertOrIgnore([
+                            'role_id' => $role->id,
+                            'permission_id' => $permissionId,
+                        ]);
+                    }
                 }
-            }
+            });
         });
     }
 }

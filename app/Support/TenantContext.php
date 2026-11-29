@@ -42,6 +42,53 @@ class TenantContext
         $this->bypass = false;
     }
 
+    public function trustedId(): ?int
+    {
+        if ($this->bypass) {
+            return null;
+        }
+
+        if ($this->church?->id) {
+            return (int) $this->church->id;
+        }
+
+        $user = Auth::user();
+        if ($user && ! $user->isSuperAdmin() && $user->church_id) {
+            return (int) $user->church_id;
+        }
+
+        return null;
+    }
+
+    public function forChurch(Church $church, callable $callback): mixed
+    {
+        $previousChurch = $this->church;
+        $previousBypass = $this->bypass;
+
+        $this->church = $church;
+        $this->bypass = false;
+
+        try {
+            return $callback();
+        } finally {
+            $this->church = $previousChurch;
+            $this->bypass = $previousBypass;
+        }
+    }
+
+    public function withBypass(callable $callback): mixed
+    {
+        $previousBypass = $this->bypass;
+
+        $this->bypass = true;
+
+        try {
+            return $callback();
+        } finally {
+            $this->bypass = $previousBypass;
+        }
+    }
+
     public function isPlatformAdmin(): bool
     {
         return Auth::user()?->isSuperAdmin() === true;

@@ -1,0 +1,23 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-CpbfxTx6.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-3DD3Rts2.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/kingdom-connect/main.tsx": {
+    "file": "assets/main-B4SfInTf.js",
+    "name": "main",
+    "src": "resources/js/kingdom-connect/main.tsx",
+    "isEntry": true
+  }
+}

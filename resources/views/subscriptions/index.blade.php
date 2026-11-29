@@ -5,7 +5,7 @@
     $invoices = $invoices ?? collect();
     $transactions = $transactions ?? collect();
     $providers = collect(config('kingdom.payment_providers', []))
-        ->reject(fn ($label, $key) => $key === 'test' && ! config('payments.allow_test'));
+        ->reject(fn ($label, $key) => $key === 'test' && ! config('services.payments.allow_test'));
 @endphp
 
 <x-app-layout title="Subscription">

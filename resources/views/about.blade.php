@@ -4,7 +4,7 @@
             <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">Our story</p>
             <h1 class="mt-5 font-display text-5xl leading-[1.06] tracking-tight text-navy sm:text-6xl">Built for the quiet work of faithfulness.</h1>
             <p class="mt-7 max-w-2xl text-base leading-8 text-ink/70">
-                Reagansoft Church Cloud began with a simple observation: church leaders were doing sacred work with scattered tools. Membership in one notebook, giving in another, sermons on a phone, prayer requests in a chat thread.
+                KINGDOM CONNECT began with a simple observation: church leaders were doing sacred work with scattered tools. Membership in one notebook, giving in another, sermons on a phone, prayer requests in a chat thread.
             </p>
             <p class="mt-5 max-w-2xl text-base leading-8 text-ink/70">
                 We set out to make one considered home for that work — orderly enough for finance teams, gentle enough for pastoral care, and clear enough for a volunteer on their first Sunday.
@@ -41,7 +41,7 @@
                 <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-soft">Developer</p>
                 <h2 class="mt-3 font-display text-3xl">REAGANSOFT INNOVATION LIMITED</h2>
                 <p class="mt-4 max-w-2xl text-sm leading-7 text-ivory/70">
-                    Church Cloud is designed, developed and supported by Reagansoft Innovation Limited. We build purposeful software for organisations where trust matters.
+                    KINGDOM CONNECT is designed, developed and supported by Reagansoft Innovation Limited. We build purposeful software for organisations where trust matters.
                 </p>
                 <p class="mt-6 text-sm text-ivory/70">
                     <a class="hover:text-gold-soft" href="https://reagansoftinnovation.com" target="_blank" rel="noopener noreferrer">https://reagansoftinnovation.com</a><br>

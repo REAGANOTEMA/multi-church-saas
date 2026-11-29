@@ -4,7 +4,7 @@ namespace App\Models\Concerns;
 
 use App\Support\TenantContext;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
 
 trait BelongsToChurch
 {
@@ -16,27 +16,45 @@ trait BelongsToChurch
                 return;
             }
 
-            $church = $context->current();
-            if ($church) {
-                $builder->where($builder->getModel()->qualifyColumn('church_id'), $church->id);
+            $churchId = $context->trustedId();
+            if (! $churchId) {
+                $builder->whereRaw('1=0');
+
                 return;
             }
 
-            $user = Auth::user();
-            if ($user) {
-                if ($user->isSuperAdmin()) {
-                    return;
-                }
-                if ($user->church_id) {
-                    $builder->where($builder->getModel()->qualifyColumn('church_id'), $user->church_id);
-                }
-            }
+            $builder->where($builder->getModel()->qualifyColumn('church_id'), $churchId);
         });
 
         static::creating(function ($model): void {
             $context = app(TenantContext::class);
-            if (! $model->church_id && $context->id()) {
-                $model->church_id = $context->id();
+            if ($context->bypassing()) {
+                return;
+            }
+
+            $churchId = $context->trustedId();
+            $modelChurchId = $model->church_id;
+
+            if ($modelChurchId && ! $churchId) {
+                throw ValidationException::withMessages([
+                    'church_id' => 'A trusted church context is required.',
+                ]);
+            }
+
+            if ($modelChurchId && (int) $modelChurchId !== $churchId) {
+                throw ValidationException::withMessages([
+                    'church_id' => 'The church does not match the active church context.',
+                ]);
+            }
+
+            if (! $modelChurchId && ! $churchId) {
+                throw ValidationException::withMessages([
+                    'church_id' => 'A trusted church context is required.',
+                ]);
+            }
+
+            if (! $modelChurchId) {
+                $model->church_id = $churchId;
             }
         });
     }

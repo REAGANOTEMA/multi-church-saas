@@ -24,6 +24,10 @@ class WebhookPaymentGateway implements PaymentGateway
             throw new RuntimeException('No active payment integration is configured for '.$provider.'. Configure it in church settings or choose manual giving.');
         }
 
+        if (app()->environment('production') && $integration->test_mode && ! config('services.payments.allow_test')) {
+            throw new RuntimeException('Test-mode payment integrations are disabled in production.');
+        }
+
         return [
             'status' => 'pending',
             'reference' => strtoupper($provider).'-'.now()->format('Ymd').'-'.Str::upper(Str::random(10)),
@@ -55,6 +59,8 @@ class WebhookPaymentGateway implements PaymentGateway
             return false;
         }
 
-        return hash_equals(hash_hmac('sha256', $payload, $secret), $signature);
+        $signature = preg_replace('/^sha256=/i', '', $signature) ?? '';
+
+        return hash_equals(hash_hmac('sha256', $payload, (string) $secret), $signature);
     }
 }

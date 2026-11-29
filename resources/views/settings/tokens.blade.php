@@ -36,7 +36,7 @@
                 </div>
             @else
                 <div class="mt-6">
-                    <x-empty-state title="No API tokens yet" description="Create a token when you need to connect Church Cloud to another trusted tool.">
+                    <x-empty-state title="No API tokens yet" description="Create a token when you need to connect KINGDOM CONNECT to another trusted tool.">
                         <x-slot:action><span class="text-xs text-ink/50">Use the form to create your first token.</span></x-slot:action>
                     </x-empty-state>
                 </div>

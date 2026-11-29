@@ -1,6 +1,8 @@
 @php
     $plans = $plans ?? collect();
     $current = $current ?? null;
+    $pending = $pending ?? null;
+    $pendingInvoice = $pendingInvoice ?? null;
 @endphp
 
 <x-app-layout title="Subscription">
@@ -10,25 +12,39 @@
             <h2 class="mt-1 font-display text-3xl text-navy">Your subscription</h2>
         </div>
         <x-badge :tone="$current && $current->isUsable() ? 'emerald' : 'gold'">
-            {{ $current ? ucfirst($current->status) : 'No active plan' }}
+            {{ $current ? ucfirst($current->status) : ($pending ? 'Payment pending' : 'No active plan') }}
         </x-badge>
     </div>
 
-    <x-card class="mt-7" title="Current plan" eyebrow="Workspace access" description="Your ministry modules are available while this subscription is active.">
+    <x-card class="mt-7" title="Current plan" eyebrow="Workspace access" description="Your ministry modules remain available while this subscription is usable, including any grace period.">
         @if ($current)
             <dl class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Plan</dt><dd class="mt-1 font-display text-xl text-navy">{{ $current->plan?->name ?? '—' }}</dd></div>
                 <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Cycle</dt><dd class="mt-1 capitalize text-navy">{{ $current->billing_cycle }}</dd></div>
                 <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Started</dt><dd class="mt-1 text-navy">{{ $current->starts_at?->format('j M Y') ?? '—' }}</dd></div>
                 <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Ends</dt><dd class="mt-1 text-navy">{{ $current->ends_at?->format('j M Y') ?? '—' }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Grace until</dt><dd class="mt-1 text-navy">{{ $current->grace_until?->format('j M Y') ?? '—' }}</dd></div>
             </dl>
         @else
-            <x-empty-state compact title="No active subscription" description="Choose one of the plans below to unlock all ministry modules for your church." />
+            <x-empty-state compact title="No active subscription" description="Choose one of the plans below to generate an invoice. Your plan activates after payment is confirmed." />
         @endif
     </x-card>
 
+    @if ($pending)
+        <x-card class="mt-6" title="Payment pending" eyebrow="Invoice" description="Your current workspace access is unchanged until this payment is confirmed.">
+            <dl class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Plan</dt><dd class="mt-1 font-display text-xl text-navy">{{ $pending->plan?->name ?? '—' }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Cycle</dt><dd class="mt-1 capitalize text-navy">{{ $pending->billing_cycle }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Invoice</dt><dd class="mt-1 font-mono text-xs text-navy">{{ $pendingInvoice?->invoice_no ?? '—' }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Amount</dt><dd class="mt-1 text-navy">{{ $pendingInvoice?->currency ?? 'UGX' }} {{ number_format((float) ($pendingInvoice?->amount ?? 0), 0) }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Due</dt><dd class="mt-1 text-navy">{{ $pendingInvoice?->due_at?->format('j M Y') ?? '—' }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Status</dt><dd class="mt-1 text-navy">{{ $pendingInvoice?->status ?? 'pending' }}</dd></div>
+            </dl>
+        </x-card>
+    @endif
+
     <section class="mt-10">
-        <x-section-heading eyebrow="Choose a plan" title="Move to the plan that fits your ministry." description="Your selection takes effect immediately and generates an invoice for your records." />
+        <x-section-heading eyebrow="Choose a plan" title="Move to the plan that fits your ministry." description="Your selection generates a pending invoice. The plan activates only after payment is confirmed." />
 
         @if ($plans->count())
             <form method="POST" action="{{ route('subscribe.store') }}" class="mt-7 space-y-6">
@@ -57,7 +73,7 @@
 
                 <div class="grid gap-6 rounded-[2px] border border-navy/10 bg-white/80 p-6 sm:grid-cols-[minmax(0,20rem)_auto] sm:items-end">
                     <x-form-select name="billing_cycle" label="Billing cycle" :options="['monthly' => 'Monthly', 'quarterly' => 'Quarterly', 'annual' => 'Annual']" :value="old('billing_cycle', 'monthly')" required />
-                    <x-button type="submit">Activate subscription</x-button>
+                    <x-button type="submit">Choose plan</x-button>
                 </div>
             </form>
         @else

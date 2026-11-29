@@ -9,20 +9,26 @@
         @csrf
         <x-form-input name="email" type="email" label="Email address" :value="old('email')" autocomplete="email" required placeholder="you@church.org" />
         <x-form-input name="password" type="password" label="Password" autocomplete="current-password" required placeholder="Your password" />
-        <div class="flex flex-wrap items-center justify-between gap-4">
-            <x-form-input name="remember" type="checkbox" label="Keep me signed in" :value="old('remember', false)" />
-        </div>
+        <x-form-input name="remember" type="checkbox" label="Keep me signed in" :value="old('remember', false)" />
+        <p class="-mt-2 text-right text-xs">
+            <a href="{{ route('password.request') }}" class="font-semibold text-navy underline decoration-gold underline-offset-4 hover:text-gold">Forgot your password?</a>
+        </p>
 
         <x-button type="submit" :full="true" size="lg">Sign in</x-button>
     </form>
 
     <div class="rule-gold mt-10 pt-7">
         <p class="text-sm text-ink/65">
-            New to Church Cloud?
+            New to KINGDOM CONNECT?
             <a href="{{ route('register') }}" class="font-semibold text-navy underline decoration-gold underline-offset-4 hover:text-gold">Create a church workspace</a>
         </p>
         <p class="mt-3 text-xs text-ink/50">
             Two-factor authentication is supported. If your account uses it, we will ask for your code after sign in.
         </p>
     </div>
+
+    <p class="mt-8 text-[10px] leading-5 text-ink/45">
+        KINGDOM CONNECT — A Reagansoft Innovation Limited Product —
+        <a href="https://reagansoftinnovation.com" target="_blank" rel="noopener noreferrer" class="text-navy underline decoration-gold/50 underline-offset-2 hover:text-gold">https://reagansoftinnovation.com</a>
+    </p>
 </x-auth-layout>

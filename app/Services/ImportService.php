@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Member;
 use App\Models\User;
+use App\Support\TenantContext;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -11,6 +12,9 @@ class ImportService
 {
     public function importMembers(string $path, bool $dryRun = false): array
     {
+        $churchId = app(TenantContext::class)->trustedId();
+        abort_unless($churchId, 403);
+
         $handle = fopen($path, 'r');
         if (! $handle) {
             return ['imported' => 0, 'errors' => ['Unable to open file.']];
@@ -47,13 +51,22 @@ class ImportService
                     continue;
                 }
 
-                $email = $values['email'] ?? null;
-                $user = $email ? User::where('email', $email)->first() : null;
+                $email = trim((string) ($values['email'] ?? ''));
+                $user = $email !== ''
+                    ? User::where('email', $email)->where('church_id', $churchId)->first()
+                    : null;
+
                 if (! $user) {
+                    if ($email === '' || User::withTrashed()->where('email', $email)->exists()) {
+                        do {
+                            $email = 'member-'.Str::lower(Str::random(12)).'@church.local';
+                        } while (User::withTrashed()->where('email', $email)->exists());
+                    }
+
                     $user = User::create([
-                        'church_id' => app(\App\Support\TenantContext::class)->id(),
+                        'church_id' => $churchId,
                         'name' => trim($values['first_name'].' '.$values['last_name']),
-                        'email' => $email ?: 'member-'.Str::lower(Str::random(12)).'@church.local',
+                        'email' => $email,
                         'phone' => $values['phone'] ?? null,
                         'password' => Str::password(24),
                         'status' => 'active',
@@ -61,7 +74,7 @@ class ImportService
                 }
 
                 Member::create([
-                    'church_id' => app(\App\Support\TenantContext::class)->id(),
+                    'church_id' => $churchId,
                     'user_id' => $user->id,
                     'member_no' => $values['member_no'] ?? null,
                     'first_name' => $values['first_name'],

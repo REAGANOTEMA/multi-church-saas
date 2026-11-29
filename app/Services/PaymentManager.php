@@ -8,6 +8,7 @@ use App\Models\GivingRecord;
 use App\Models\Order;
 use App\Models\Payment;
 use App\Models\PaymentTransaction;
+use App\Models\Product;
 use App\Models\Project;
 use App\Models\Subscription;
 use App\Models\SubscriptionInvoice;
@@ -46,7 +47,7 @@ class PaymentManager
         return $this->process($data, 'pay');
     }
 
-    public function confirmWebhook(array $payload): bool
+    public function confirmWebhook(array $payload, ?int $trustedChurchId = null): bool
     {
         $rawPayload = $this->webhookRawPayload($payload);
         $provider = (string) ($payload['provider'] ?? Arr::get($payload, 'data.provider') ?? '');
@@ -56,13 +57,13 @@ class PaymentManager
             return false;
         }
 
-        $churchId = $this->webhookChurchId($payload, $provider);
+        $churchId = $this->webhookChurchId($payload, $provider, $trustedChurchId);
         if (! $churchId) {
             return false;
         }
 
-        $gateway = new WebhookPaymentGateway();
         $signature = $this->webhookSignature($payload);
+        $gateway = new WebhookPaymentGateway();
 
         if (! $gateway->verifySignature($provider, $rawPayload, $signature, $churchId)) {
             Log::warning('Payment webhook signature verification failed.', [
@@ -96,7 +97,7 @@ class PaymentManager
         }
 
         if (! $inserted) {
-            return $event->status === 'processed';
+            return in_array($event->status, ['received', 'processed'], true);
         }
 
         if (! $this->webhookIndicatesSuccess($payload)) {
@@ -105,21 +106,12 @@ class PaymentManager
             return false;
         }
 
-        $testMode = $this->webhookIsTest($payload);
-        $allowTest = $this->testPaymentsAllowed();
         $transaction = $this->matchWebhookTransaction($payload, $churchId, $provider);
+        $testMode = $this->webhookIsTest($payload) || Arr::get($transaction?->metadata ?? [], 'mode') === 'test';
+        $allowTest = $this->testPaymentsAllowed();
 
         if ($testMode && ! $allowTest) {
             $this->markWebhookEvent((int) $event->id, 'failed', 'Test payments are disabled.');
-            if ($transaction && $transaction->status === 'pending') {
-                $this->failTransaction($transaction, 'Test payments are disabled.', [
-                    'webhook_event_id' => $eventId,
-                    'webhook_provider' => $provider,
-                    'mode' => 'test',
-                    'test_mode' => true,
-                    'test_mode_allowed' => false,
-                ]);
-            }
 
             return false;
         }
@@ -148,10 +140,10 @@ class PaymentManager
             'webhook_provider' => $provider,
             'gateway_status' => 'success',
             'confirmed_by_webhook' => true,
+            'mode' => $testMode ? 'test' : (Arr::get($metadata, 'mode') ?: 'live'),
         ]);
 
         if ($testMode) {
-            $metadata['mode'] = 'test';
             $metadata['test_mode'] = true;
             $metadata['test_mode_allowed'] = $allowTest;
             Log::warning('Test-mode payment confirmed by verified webhook.', [
@@ -162,7 +154,8 @@ class PaymentManager
             ]);
         }
 
-        $reference = (string) ($payload['reference'] ?? Arr::get($payload, 'data.reference') ?? $transaction->reference ?? '');
+        $reference = (string) ($payload['reference'] ?? Arr::get($payload, 'data.reference')
+            ?? Arr::get($payload, 'metadata.reference') ?? $transaction->reference ?? '');
 
         DB::transaction(function () use ($transaction, $reference, $metadata, $event): void {
             $transaction->update([
@@ -187,19 +180,12 @@ class PaymentManager
             throw ValidationException::withMessages(['church' => 'No church context resolved for this payment.']);
         }
 
-        $idempotencyKey = (string) ($data['idempotency_key'] ?? Str::uuid()->toString());
-        $existing = PaymentTransaction::withoutGlobalScope('church')
-            ->where('church_id', $churchId)
-            ->where('idempotency_key', $idempotencyKey)
-            ->first();
-
-        if ($existing && $existing->status !== 'pending') {
-            return $this->result($existing);
-        }
-
-        $metadata = $existing?->metadata ?? [];
-        $metadata['operation'] = $operation;
-        $metadata['payment_method'] = $data['payment_method'] ?? ($metadata['payment_method'] ?? 'card');
+        $idempotencyKey = Str::uuid()->toString();
+        $metadata = [
+            'operation' => $operation,
+            'payment_method' => $data['payment_method'] ?? 'card',
+            'idempotency_key' => $idempotencyKey,
+        ];
 
         foreach (['order_id', 'invoice_id', 'subscription_id', 'cart_id'] as $key) {
             if (array_key_exists($key, $data)) {
@@ -217,15 +203,10 @@ class PaymentManager
             'processed_at' => null,
         ];
 
-        if ($existing) {
-            $existing->update($attributes);
-            $transaction = $existing;
-        } else {
-            $transaction = PaymentTransaction::create(array_merge($attributes, [
-                'church_id' => $churchId,
-                'idempotency_key' => $idempotencyKey,
-            ]));
-        }
+        $transaction = PaymentTransaction::create(array_merge($attributes, [
+            'church_id' => $churchId,
+            'idempotency_key' => $idempotencyKey,
+        ]));
 
         $payload = [
             'church_id' => $churchId,
@@ -255,7 +236,7 @@ class PaymentManager
                 'reference' => $response['reference'] ?? $transaction->reference,
                 'status' => $status,
                 'metadata' => $resolvedMetadata,
-                'processed_at' => now(),
+                'processed_at' => $status === 'pending' ? null : now(),
             ]);
 
             if ($status === 'completed') {
@@ -289,6 +270,12 @@ class PaymentManager
                 'church_id' => $transaction->church_id,
                 'provider' => $provider,
             ]);
+        }
+
+        if (in_array($gatewayStatus, ['pending', 'pending_confirmation', 'awaiting_payment', 'processing', 'initiated'], true)) {
+            $metadata['awaiting_provider_confirmation'] = true;
+
+            return ['pending', $metadata];
         }
 
         if (! $successful) {
@@ -401,18 +388,31 @@ class PaymentManager
 
         foreach ($order->items as $item) {
             $product = $item->product;
-            if (! $product || ! $product->isDigital()) {
+            if (! $product) {
                 continue;
             }
 
-            DigitalEntitlement::withoutGlobalScope('church')->firstOrCreate([
-                'church_id' => $transaction->church_id,
-                'user_id' => $order->user_id,
-                'product_id' => $item->product_id,
-                'order_id' => $order->id,
-            ], [
-                'access_token' => Str::random(40),
-            ]);
+            if ($product->isDigital()) {
+                DigitalEntitlement::withoutGlobalScope('church')->firstOrCreate([
+                    'church_id' => $transaction->church_id,
+                    'user_id' => $order->user_id,
+                    'product_id' => $item->product_id,
+                    'order_id' => $order->id,
+                ], [
+                    'access_token' => Str::random(40),
+                ]);
+
+                continue;
+            }
+
+            if ($product->stock !== null) {
+                Product::withoutGlobalScope('church')
+                    ->whereKey($product->id)
+                    ->where('church_id', $transaction->church_id)
+                    ->whereNotNull('stock')
+                    ->where('stock', '>=', $item->quantity)
+                    ->decrement('stock', $item->quantity);
+            }
         }
 
         $cartId = Arr::get($metadata, 'cart_id');
@@ -455,8 +455,8 @@ class PaymentManager
         ]);
 
         $subscription = Subscription::where('church_id', $transaction->church_id)->find($invoice->subscription_id);
-        if ($subscription && $subscription->status === 'pending') {
-            $subscription->update(['status' => 'active']);
+        if ($subscription && in_array($subscription->status, ['pending', 'grace'], true)) {
+            app(SubscriptionService::class)->activate($subscription, $transaction->reference);
         }
 
         return null;
@@ -468,15 +468,16 @@ class PaymentManager
             'transaction' => $transaction,
             'giving' => $giving ?? $transaction->givingRecord,
             'successful' => $transaction->status === 'completed',
+            'pending' => $transaction->status === 'pending',
             'status' => $transaction->status,
             'data' => $transaction->metadata ?? [],
         ];
     }
 
-    protected function resolveChurchId(array $data): ?int
+    protected function resolveChurchId(array $data, ?int $trustedChurchId = null): ?int
     {
         $contextId = app(TenantContext::class)->id();
-        $candidates = [$data['church_id'] ?? null, $contextId, Auth::user()?->church_id];
+        $candidates = [$trustedChurchId, $contextId, Auth::user()?->church_id];
 
         foreach ($candidates as $candidate) {
             if (is_numeric($candidate) && (int) $candidate > 0) {
@@ -489,7 +490,7 @@ class PaymentManager
 
     protected function testPaymentsAllowed(): bool
     {
-        return (bool) config('payments.allow_test');
+        return (bool) config('services.payments.allow_test', false);
     }
 
     protected function receiptNumber(int $churchId): string
@@ -531,18 +532,10 @@ class PaymentManager
         return null;
     }
 
-    protected function webhookChurchId(array $payload, string $provider): ?int
+    protected function webhookChurchId(array $payload, string $provider, ?int $trustedChurchId = null): ?int
     {
-        $candidates = [
-            $payload['church_id'] ?? null,
-            Arr::get($payload, 'data.church_id'),
-            Arr::get($payload, 'metadata.church_id'),
-        ];
-
-        foreach ($candidates as $candidate) {
-            if (is_numeric($candidate) && (int) $candidate > 0) {
-                return (int) $candidate;
-            }
+        if ($trustedChurchId !== null && $trustedChurchId > 0) {
+            return $trustedChurchId;
         }
 
         return $this->matchWebhookTransaction($payload, null, $provider)?->church_id;
@@ -550,14 +543,15 @@ class PaymentManager
 
     protected function matchWebhookTransaction(array $payload, ?int $churchId, string $provider): ?PaymentTransaction
     {
-        $query = PaymentTransaction::withoutGlobalScope('church')->where('provider', $provider);
+        $query = PaymentTransaction::withoutGlobalScope('church')
+            ->whereRaw('LOWER(provider) = ?', [Str::lower($provider)]);
         if ($churchId) {
             $query->where('church_id', $churchId);
         }
 
         $identifiers = [
             'id' => $payload['transaction_id'] ?? Arr::get($payload, 'data.transaction_id') ?? Arr::get($payload, 'metadata.transaction_id'),
-            'reference' => $payload['reference'] ?? Arr::get($payload, 'data.reference') ?? Arr::get($payload, 'metadata.reference'),
+            'reference' => $payload['reference'] ?? Arr::get($payload, 'data.reference') ?? Arr::get($payload, 'metadata.reference') ?? Arr::get($payload, 'data.tx_ref'),
             'idempotency_key' => $payload['idempotency_key'] ?? Arr::get($payload, 'data.idempotency_key') ?? Arr::get($payload, 'metadata.idempotency_key'),
         ];
 

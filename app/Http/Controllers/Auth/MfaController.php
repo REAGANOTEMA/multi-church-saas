@@ -46,15 +46,23 @@ class MfaController extends Controller
     public function showSetup(MfaService $mfa)
     {
         $user = Auth::user();
-        if (! $user->two_factor_secret || ! $user->two_factor_confirmed_at) {
+
+        if (! $user->two_factor_secret) {
             $setup = $mfa->enable($user);
-        } else {
-            $setup = [
-                'secret' => Crypt::decryptString($user->two_factor_secret),
-                'uri' => $mfa->provisioningUri($user, Crypt::decryptString($user->two_factor_secret)),
-                'recovery_codes' => json_decode(Crypt::decryptString($user->two_factor_recovery_codes ?? ''), true) ?: [],
-            ];
+
+            return view('auth.mfa-setup', compact('setup'));
         }
+
+        $secret = Crypt::decryptString($user->two_factor_secret);
+        $recoveryCodes = $user->two_factor_recovery_codes
+            ? json_decode(Crypt::decryptString($user->two_factor_recovery_codes), true) ?: []
+            : [];
+
+        $setup = [
+            'secret' => $secret,
+            'uri' => $mfa->provisioningUri($user, $secret),
+            'recovery_codes' => $recoveryCodes,
+        ];
 
         return view('auth.mfa-setup', compact('setup'));
     }

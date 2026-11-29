@@ -3,7 +3,7 @@
         <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">Legal & safeguarding</p>
         <h1 class="mt-5 font-display text-5xl leading-[1.06] tracking-tight text-navy sm:text-6xl">Trust, in writing.</h1>
         <p class="mt-6 text-base leading-8 text-ink/70">
-            These notes explain how Reagansoft Church Cloud handles church information and how we think about the safety of children and vulnerable people. Last updated {{ date('F Y') }}.
+            These notes explain how KINGDOM CONNECT handles church information and how we think about the safety of children and vulnerable people. Last updated {{ date('F Y') }}.
         </p>
     </section>
 
@@ -25,7 +25,7 @@
             <section id="terms" class="rule-gold pt-10">
                 <h2 class="font-display text-3xl text-navy">Terms of use</h2>
                 <div class="mt-5 space-y-4 text-sm leading-7 text-ink/70">
-                    <p>Church Cloud is provided as a subscription service with a fourteen-day trial. Plans, billing cycles and limits are shown before you subscribe.</p>
+                    <p>KINGDOM CONNECT is provided as a subscription service with a fourteen-day trial. Plans, billing cycles and limits are shown before you subscribe.</p>
                     <p>You are responsible for the accuracy of records entered into your workspace, for the conduct of your users, and for maintaining appropriate consent before publishing personal information.</p>
                     <p>Access tokens, user accounts and API credentials must be kept confidential. Notify us promptly if you believe any credential has been compromised.</p>
                 </div>

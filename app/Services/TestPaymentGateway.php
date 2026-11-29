@@ -16,11 +16,13 @@ class TestPaymentGateway implements PaymentGateway
         return [
             'status' => 'success',
             'reference' => 'TEST-'.strtoupper(Str::random(12)),
-            'provider' => $payload['provider'] ?? 'test',
+            'provider' => app()->environment('production') ? 'test' : ($payload['provider'] ?? 'test'),
             'amount' => $payload['amount'],
             'currency' => $payload['currency'] ?? 'UGX',
             'metadata' => [
                 'mode' => 'test',
+                'test_mode' => true,
+                'test_mode_allowed' => true,
                 'idempotency_key' => $payload['idempotency_key'] ?? null,
             ],
         ];

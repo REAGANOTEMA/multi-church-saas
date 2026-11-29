@@ -9,6 +9,11 @@ class ApiTokenService
 {
     public function create(User $user, string $name, array $abilities = ['*'], ?\DateTimeInterface $expiresAt = null): array
     {
+        $abilities = array_values(array_unique(array_filter(array_map('strval', $abilities), fn ($ability) => $ability !== '')));
+        if (! $abilities) {
+            $abilities = ['*'];
+        }
+
         $token = bin2hex(random_bytes(32));
 
         $record = ApiToken::create([

@@ -49,8 +49,10 @@ class FinanceController extends Controller
         $search = $request->string('search')->toString();
 
         $accounts = ChartOfAccount::where('church_id', $churchId)
-            ->when($search, fn ($query) => $query->where('code', 'like', "%{$search}%")
-                ->orWhere('name', 'like', "%{$search}%"))
+            ->when($search, fn ($query) => $query->where(function ($query) use ($search): void {
+                $query->where('code', 'like', "%{$search}%")
+                    ->orWhere('name', 'like', "%{$search}%");
+            }))
             ->orderBy('code')
             ->paginate(30)
             ->withQueryString();

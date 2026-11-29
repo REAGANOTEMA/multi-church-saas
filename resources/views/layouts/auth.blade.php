@@ -6,7 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0B1F3A">
-    <title>{{ $title }} — Reagansoft Church Cloud</title>
+    <title>{{ $title }} — KINGDOM CONNECT</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
@@ -23,7 +23,7 @@
             <div class="pointer-events-none absolute -right-32 -top-32 size-[30rem] rounded-full border border-gold/15" aria-hidden="true"></div>
             <div class="pointer-events-none absolute -right-16 -top-16 size-[22rem] rounded-full border border-gold/10" aria-hidden="true"></div>
 
-            <a href="{{ route('home') }}" class="relative flex items-center gap-3" aria-label="Back to Reagansoft Church Cloud home">
+            <a href="{{ route('home') }}" class="relative flex items-center gap-3" aria-label="Back to KINGDOM CONNECT home">
                 <span class="grid size-10 place-items-center rounded-[2px] bg-gold text-navy">
                     <svg viewBox="0 0 32 32" class="size-6" fill="none" aria-hidden="true">
                         <path d="M16 3.5c5.2 3.7 8.5 8.2 8.5 13.3A8.5 8.5 0 0 1 16 25.3a8.5 8.5 0 0 1-8.5-8.5C7.5 11.7 10.8 7.2 16 3.5Z" stroke="currentColor" stroke-width="1.4"/>
@@ -31,7 +31,7 @@
                     </svg>
                 </span>
                 <span class="leading-tight">
-                    <span class="block font-display text-lg">Church Cloud</span>
+                    <span class="block font-display text-lg">KINGDOM CONNECT</span>
                     <span class="block text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-soft">Reagansoft</span>
                 </span>
             </a>
@@ -45,7 +45,7 @@
                     Membership, stewardship, sermons and pastoral care — held together in one considered workspace for your whole church.
                 </p>
                 <div class="rule-gold mt-10 pt-8 text-sm leading-7 text-ivory/60">
-                    “Shepherds the flock with care, and keeps every record with integrity.”
+                    “And whatever you do, in word or deed, do everything in the name of the Lord Jesus, giving thanks to God the Father through him.” — Colossians 3:17 (ESV)
                 </div>
             </div>
 
@@ -68,7 +68,7 @@
                             <path d="M16 9.5v13M10.8 15.6h10.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
                         </svg>
                     </span>
-                    <span class="font-display text-base text-navy">Church Cloud</span>
+                    <span class="font-display text-base text-navy">KINGDOM CONNECT</span>
                 </a>
                 <a href="{{ route('home') }}" class="hidden text-sm text-ink/60 hover:text-navy lg:inline">Back to website</a>
             </div>

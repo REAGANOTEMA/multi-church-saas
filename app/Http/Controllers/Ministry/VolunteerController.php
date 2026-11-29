@@ -1,4 +1,4 @@
-﻿<?php
+?php
 
 namespace App\Http\Controllers\Ministry;
 
@@ -10,7 +10,6 @@ use App\Models\VolunteerAssignment;
 use App\Models\VolunteerProfile;
 use App\Support\TenantContext;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\Rule;
 
 class VolunteerController extends Controller

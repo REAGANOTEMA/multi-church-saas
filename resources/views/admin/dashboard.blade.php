@@ -13,7 +13,7 @@
             <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">Platform admin</p>
             <h2 class="mt-2 font-display text-3xl text-navy sm:text-4xl">The whole platform, at a glance.</h2>
         </div>
-        <x-badge tone="navy">{{ config('app.name', 'Church Cloud') }}</x-badge>
+        <x-badge tone="navy">{{ config('app.name', 'KINGDOM CONNECT') }}</x-badge>
     </div>
 
     <section class="mt-9 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

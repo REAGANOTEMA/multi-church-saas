@@ -9,6 +9,7 @@ use App\Models\Member;
 use App\Models\Plan;
 use App\Models\Subscription;
 use App\Models\User;
+use App\Support\TenantContext;
 use Illuminate\Support\Facades\DB;
 
 use Illuminate\Support\Str;
@@ -46,53 +47,57 @@ class ChurchRegistrationService
                 'timezone' => $data['timezone'] ?? 'Africa/Kampala',
             ]);
 
-            Member::create([
-                'church_id' => $church->id,
-                'user_id' => $owner->id,
-                'first_name' => $this->firstName($data['admin_name']),
-                'last_name' => $this->lastName($data['admin_name']),
-                'email' => $owner->email,
-                'phone' => $owner->phone,
-                'membership_status' => 'active',
-                'joined_at' => now()->toDateString(),
-                'consent_profile' => true,
-            ]);
-
-            Branch::create([
-                'church_id' => $church->id,
-                'name' => 'Main Campus',
-                'address' => $data['address'] ?? null,
-                'phone' => $data['phone'] ?? null,
-                'is_main' => true,
-            ]);
-
-            app(ChurchSetupService::class)->setup($church);
-            $owner->assignRole('senior_pastor');
-            $owner->assignRole('church_admin');
-
-            $subscription = null;
-            if ($plan) {
-                $subscription = Subscription::create([
+            $subscription = app(TenantContext::class)->forChurch($church, function () use ($church, $owner, $data, $actor, $plan, $slug): ?Subscription {
+                Member::create([
                     'church_id' => $church->id,
-                    'plan_id' => $plan->id,
-                    'billing_cycle' => 'monthly',
-                    'status' => 'trial',
-                    'starts_at' => now(),
-                    'ends_at' => now()->addDays(14),
-                    'grace_until' => now()->addDays(17),
-                    'created_by' => $actor?->id ?? $owner->id,
+                    'user_id' => $owner->id,
+                    'first_name' => $this->firstName($data['admin_name']),
+                    'last_name' => $this->lastName($data['admin_name']),
+                    'email' => $owner->email,
+                    'phone' => $owner->phone,
+                    'membership_status' => 'active',
+                    'joined_at' => now()->toDateString(),
+                    'consent_profile' => true,
                 ]);
-            }
 
-            AuditLog::create([
-                'church_id' => $church->id,
-                'user_id' => $actor?->id ?? $owner->id,
-                'action' => 'church.registered',
-                'subject_type' => Church::class,
-                'subject_id' => $church->id,
-                'after_state' => json_encode(['slug' => $slug, 'plan' => $plan?->slug]),
-                'created_at' => now(),
-            ]);
+                Branch::create([
+                    'church_id' => $church->id,
+                    'name' => 'Main Campus',
+                    'address' => $data['address'] ?? null,
+                    'phone' => $data['phone'] ?? null,
+                    'is_main' => true,
+                ]);
+
+                app(ChurchSetupService::class)->setup($church);
+                $owner->assignRole('senior_pastor');
+                $owner->assignRole('church_admin');
+
+                $created = null;
+                if ($plan) {
+                    $created = Subscription::create([
+                        'church_id' => $church->id,
+                        'plan_id' => $plan->id,
+                        'billing_cycle' => 'monthly',
+                        'status' => 'trial',
+                        'starts_at' => now(),
+                        'ends_at' => now()->addDays(14),
+                        'grace_until' => now()->addDays(17),
+                        'created_by' => $actor?->id ?? $owner->id,
+                    ]);
+                }
+
+                AuditLog::create([
+                    'church_id' => $church->id,
+                    'user_id' => $actor?->id ?? $owner->id,
+                    'action' => 'church.registered',
+                    'subject_type' => Church::class,
+                    'subject_id' => $church->id,
+                    'after_state' => json_encode(['slug' => $slug, 'plan' => $plan?->slug]),
+                    'created_at' => now(),
+                ]);
+
+                return $created;
+            });
 
             return ['church' => $church, 'user' => $owner, 'subscription' => $subscription];
         });

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="KINGDOM CONNECT">
+    <rect width="512" height="512" rx="64" fill="#061629"/>
+    <rect x="40" y="40" width="432" height="432" rx="40" fill="none" stroke="#c9a227" stroke-opacity="0.55" stroke-width="5"/>
+    <path d="M256 100c74 53 120 117 120 187a120 120 0 0 1-240 0c0-70 46-134 120-187Z" fill="none" stroke="#c9a227" stroke-width="13" stroke-linejoin="round"/>
+    <path d="M256 176v160M186 256h140" fill="none" stroke="#f8f5ee" stroke-width="16" stroke-linecap="round"/>
+</svg>

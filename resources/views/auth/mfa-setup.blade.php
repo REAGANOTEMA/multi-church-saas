@@ -3,7 +3,7 @@
     $uri = (string) ($setup['uri'] ?? '');
     $recoveryCodes = $setup['recovery_codes'] ?? [];
     $cells = [];
-    $seed = $secret !== '' ? $secret : 'reagansoft-church-cloud';
+    $seed = $secret !== '' ? $secret : 'kingdom-connect';
     for ($i = 0; $i < 441; $i++) {
         $cells[] = (ord($seed[$i % strlen($seed)]) + ($i * 7)) % 5 < 2;
     }
@@ -76,12 +76,18 @@
         <x-button type="submit" :full="true">Enable two-factor authentication</x-button>
     </form>
 
-    <div class="rule-gold mt-9 flex flex-wrap items-center justify-between gap-4 pt-7">
-        <p class="text-xs text-ink/55">Already enabled? You can turn it off at any time.</p>
-        <form method="POST" action="{{ route('mfa.disable') }}">
+    <div class="rule-gold mt-9 pt-7">
+        <p class="text-xs text-ink/55">Already enabled? You can turn it off at any time by confirming your password.</p>
+        <form method="POST" action="{{ route('mfa.disable') }}" class="mt-5 max-w-sm space-y-3">
             @csrf
             @method('DELETE')
+            <x-form-input name="password" type="password" label="Current password" autocomplete="current-password" required help="Required to disable two-factor authentication." />
             <x-button type="submit" variant="danger" size="sm">Disable two-factor</x-button>
         </form>
     </div>
+
+    <p class="mt-8 text-[10px] leading-5 text-ink/45">
+        KINGDOM CONNECT — A Reagansoft Innovation Limited Product —
+        <a href="https://reagansoftinnovation.com" target="_blank" rel="noopener noreferrer" class="text-navy underline decoration-gold/50 underline-offset-2 hover:text-gold">https://reagansoftinnovation.com</a>
+    </p>
 </x-auth-layout>

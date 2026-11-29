@@ -29,7 +29,10 @@ class PlatformController extends Controller
 
         return view('admin.churches', [
             'churches' => Church::with('activeSubscription.plan')
-                ->when($search, fn ($query) => $query->where('name', 'like', "%{$search}%")->orWhere('email', 'like', "%{$search}%"))
+                ->when($search, fn ($query) => $query->where(function ($query) use ($search): void {
+                    $query->where('name', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%");
+                }))
                 ->latest()
                 ->paginate(20),
             'search' => $search,

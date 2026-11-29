@@ -112,17 +112,20 @@
     <section class="mt-28 overflow-hidden rounded-[2px] bg-navy px-8 py-14 text-ivory sm:px-14">
         <div class="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
             <div>
-                <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-soft">From a ministry leader</p>
-                <blockquote class="mt-6 font-display text-2xl leading-relaxed sm:text-3xl">
-                    “We stopped hunting for records on Sunday morning. Everything we need is in one place, and it still feels like our church — not a software project.”
-                </blockquote>
-                <p class="mt-7 text-sm text-ivory/60">Church administrator · Kampala, Uganda</p>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-soft">One Body</p>
+                <h2 class="mt-6 font-display text-3xl leading-tight sm:text-4xl">Technology should serve fellowship, not replace it.</h2>
+                <p class="mt-7 text-base leading-8 text-ivory/70">
+                    KINGDOM CONNECT keeps membership, giving, sermons, prayer and pastoral care together in one considered workspace, so your church can spend less time searching and more time serving.
+                </p>
+                <p class="rule-gold mt-9 pt-7 text-sm leading-7 text-ivory/60">
+                    “For just as the body is one and has many members, and all the members of the body, though many, are one body, so it is with Christ.” — 1 Corinthians 12:12 (ESV)
+                </p>
             </div>
             <div class="rule-gold grid grid-cols-2 gap-x-8 gap-y-10 pt-10">
-                <div><p class="font-display text-4xl text-gold-soft">1,200+</p><p class="mt-2 text-xs uppercase tracking-[0.14em] text-ivory/55">Members served</p></div>
-                <div><p class="font-display text-4xl text-gold-soft">98%</p><p class="mt-2 text-xs uppercase tracking-[0.14em] text-ivory/55">Receipts on time</p></div>
-                <div><p class="font-display text-4xl text-gold-soft">9</p><p class="mt-2 text-xs uppercase tracking-[0.14em] text-ivory/55">Connected modules</p></div>
                 <div><p class="font-display text-4xl text-gold-soft">14</p><p class="mt-2 text-xs uppercase tracking-[0.14em] text-ivory/55">Days to try</p></div>
+                <div><p class="font-display text-4xl text-gold-soft">4</p><p class="mt-2 text-xs uppercase tracking-[0.14em] text-ivory/55">Subscription plans</p></div>
+                <div><p class="font-display text-4xl text-gold-soft">3</p><p class="mt-2 text-xs uppercase tracking-[0.14em] text-ivory/55">Billing cycles</p></div>
+                <div><p class="font-display text-4xl text-gold-soft">1</p><p class="mt-2 text-xs uppercase tracking-[0.14em] text-ivory/55">Connected workspace</p></div>
             </div>
         </div>
     </section>

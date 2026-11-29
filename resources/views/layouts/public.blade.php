@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0B1F3A">
     <meta name="description" content="A calm, connected workspace for church administration, giving, discipleship and communication.">
-    <title>{{ $title ? $title.' — ' : '' }}Reagansoft Church Cloud</title>
+    <title>{{ $title ? $title.' — ' : '' }}KINGDOM CONNECT</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
@@ -21,7 +21,7 @@
 
     <header class="border-b border-navy/10 bg-ivory/95">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 sm:px-8 lg:px-10">
-            <a href="{{ route('home') }}" class="group flex items-center gap-3" aria-label="Reagansoft Church Cloud home">
+            <a href="{{ route('home') }}" class="group flex items-center gap-3" aria-label="KINGDOM CONNECT home">
                 <span class="grid size-10 place-items-center rounded-[2px] bg-navy text-gold shadow-sm transition-colors group-hover:bg-navy-soft">
                     <svg viewBox="0 0 32 32" class="size-6" fill="none" aria-hidden="true">
                         <path d="M16 3.5c5.2 3.7 8.5 8.2 8.5 13.3A8.5 8.5 0 0 1 16 25.3a8.5 8.5 0 0 1-8.5-8.5C7.5 11.7 10.8 7.2 16 3.5Z" stroke="currentColor" stroke-width="1.2"/>
@@ -29,7 +29,7 @@
                     </svg>
                 </span>
                 <span class="leading-tight">
-                    <span class="block font-display text-lg text-navy">Church Cloud</span>
+                    <span class="block font-display text-lg text-navy">KINGDOM CONNECT</span>
                     <span class="block text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">Reagansoft</span>
                 </span>
             </a>
@@ -112,7 +112,7 @@
         <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10">
             <div class="grid gap-10 md:grid-cols-12">
                 <div class="md:col-span-5">
-                    <p class="font-display text-2xl">Church Cloud</p>
+                    <p class="font-display text-2xl">KINGDOM CONNECT</p>
                     <p class="mt-3 max-w-sm text-sm leading-7 text-ivory/65">
                         One quiet place for membership, stewardship, sermons and pastoral care — built for ministries of every size.
                     </p>

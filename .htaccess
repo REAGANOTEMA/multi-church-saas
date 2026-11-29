@@ -1,0 +1,32 @@
+<IfModule mod_negotiation.c>
+    Options -MultiViews -Indexes
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    RewriteRule ^(bootstrap|config|database|resources|storage|tests|vendor)/ - [F,L]
+    RewriteRule ^app/.*\.(php|json|lock)$ - [F,L]
+    RewriteRule ^(\.env|composer\.(json|lock)|artisan|package(-lock)?\.json|website\.sql|system\.sql)$ - [F,L]
+
+    RewriteCond %{REQUEST_URI} /public/ [NC]
+    RewriteRule .* - [L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(build|icons)/(.+)$ public/$1/$2 [L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(manifest\.webmanifest|sw\.js)$ public/$1 [L]
+
+    RewriteRule ^$ index.php [L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L]
+</IfModule>

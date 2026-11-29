@@ -16,7 +16,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0B1F3A">
-    <title>{{ $title }} — Reagansoft Church Cloud</title>
+    <title>{{ $title }} — KINGDOM CONNECT</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
@@ -38,7 +38,7 @@
                     </svg>
                 </span>
                 <span class="leading-tight">
-                    <span class="block font-display text-base text-ivory">Church Cloud</span>
+                    <span class="block font-display text-base text-ivory">KINGDOM CONNECT</span>
                     <span class="block text-[9px] font-semibold uppercase tracking-[0.22em] text-gold-soft">Workspace</span>
                 </span>
             </div>
@@ -76,7 +76,7 @@
                             <path d="M16 9.5v13M10.8 15.6h10.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
                         </svg>
                     </span>
-                    <span class="font-display text-base text-ivory">Church Cloud</span>
+                    <span class="font-display text-base text-ivory">KINGDOM CONNECT</span>
                 </div>
                 <button type="button" data-sidebar-close class="grid size-9 place-items-center rounded-[2px] text-ivory/70 hover:bg-white/10" aria-label="Close navigation menu">
                     <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg>
@@ -112,7 +112,7 @@
                         <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
                     </button>
                     <div class="min-w-0">
-                        <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">{{ $currentChurch?->name ?? 'Reagansoft Church Cloud' }}</p>
+                        <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">{{ $currentChurch?->name ?? 'KINGDOM CONNECT' }}</p>
                         <h1 class="truncate font-display text-xl text-navy sm:text-2xl">{{ $title }}</h1>
                     </div>
                 </div>

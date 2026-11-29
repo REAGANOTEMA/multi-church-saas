@@ -12,7 +12,7 @@ class ApiToken extends Model
 
     protected function casts(): array
     {
-        return ['expires_at' => 'datetime', 'revoked_at' => 'datetime'];
+        return ['expires_at' => 'datetime', 'revoked_at' => 'datetime', 'abilities' => 'array'];
     }
 
     public function user()

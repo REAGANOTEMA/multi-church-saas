@@ -14,6 +14,7 @@ use App\Http\Controllers\Tenant\MemberController;
 use App\Http\Controllers\Tenant\ProjectController;
 use App\Http\Controllers\Tenant\SermonController;
 use App\Http\Controllers\Tenant\SubscriptionController;
+use App\Http\Controllers\WebhookController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home')->middleware('throttle:60,1');
@@ -23,6 +24,8 @@ Route::get('/about', [HomeController::class, 'about'])->name('about');
 Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
 Route::post('/contact', [HomeController::class, 'contactSubmit'])->name('contact.submit')->middleware('throttle:contact');
 Route::get('/legal', [HomeController::class, 'legal'])->name('legal');
+Route::view('/app/{path?}', 'spa')->where('path', '.*')->name('spa');
+Route::post('/webhooks/{provider}', [WebhookController::class, 'handle'])->name('webhooks.handle');
 
 Route::get('/login', [LoginController::class, 'showLogin'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])->name('login.submit')->middleware('throttle:login');
@@ -51,7 +54,7 @@ Route::middleware('auth')->group(function (): void {
     Route::delete('/security/mfa', [MfaController::class, 'disable'])->name('mfa.disable');
 
     Route::get('/subscribe', [SubscriptionController::class, 'index'])->name('subscribe');
-    Route::post('/subscribe', [SubscriptionController::class, 'store'])->name('subscribe.store');
+    Route::post('/subscribe', [SubscriptionController::class, 'store'])->name('subscribe.store')->middleware('permission:subscriptions.manage');
 
     Route::prefix('admin')->name('admin.')->middleware('role:super_admin')->group(function (): void {
         Route::get('/', [PlatformController::class, 'dashboard'])->name('dashboard');

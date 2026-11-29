@@ -31,6 +31,8 @@ return [
     'payments' => [
         'allow_test' => env('PAYMENT_ALLOW_TEST', false),
         'webhook_secret' => env('PAYMENT_WEBHOOK_SECRET'),
+        'order_tax_rate' => env('PAYMENT_ORDER_TAX_RATE', 0),
+        'grace_days' => env('PAYMENT_GRACE_DAYS', 3),
     ],
 
     'slack' => [

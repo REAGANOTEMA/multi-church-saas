@@ -18,9 +18,11 @@ class MemberController extends Controller
 
         return view('tenant.members.index', [
             'members' => Member::with('user')
-                ->when($search, fn ($query) => $query->where('first_name', 'like', "%{$search}%")
-                    ->orWhere('last_name', 'like', "%{$search}%")
-                    ->orWhere('phone', 'like', "%{$search}%"))
+                ->when($search, fn ($query) => $query->where(function ($query) use ($search): void {
+                    $query->where('first_name', 'like', "%{$search}%")
+                        ->orWhere('last_name', 'like', "%{$search}%")
+                        ->orWhere('phone', 'like', "%{$search}%");
+                }))
                 ->latest()
                 ->paginate(20),
             'search' => $search,
