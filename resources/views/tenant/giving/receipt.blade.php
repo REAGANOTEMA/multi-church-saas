@@ -32,15 +32,15 @@
                 </div>
                 <div class="text-right">
                     <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">Receipt number</p>
-                    <p class="mt-1 font-mono text-sm text-navy">{{ $record->receipt_no ?? '—' }}</p>
+                    <p class="mt-1 font-mono text-sm text-navy">{{ $record->receipt_no ?? '-' }}</p>
                 </div>
             </div>
 
             <dl class="mt-9 grid gap-6 sm:grid-cols-2">
-                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Donor</dt><dd class="mt-1 text-sm font-medium text-navy">{{ $record->is_anonymous ? 'Anonymous' : ($record->donor_name ?? $record->member?->fullName() ?? '—') }}</dd></div>
-                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Category</dt><dd class="mt-1 text-sm capitalize text-navy">{{ $record->category ?? '—' }}{{ $record->subcategory ? ' · '.$record->subcategory : '' }}</dd></div>
-                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Date given</dt><dd class="mt-1 text-sm text-navy">{{ $record->given_at?->format('j F Y, H:i') ?? '—' }}</dd></div>
-                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Method</dt><dd class="mt-1 text-sm capitalize text-navy">{{ str_replace('_', ' ', $record->payment_method ?? '—') }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Donor</dt><dd class="mt-1 text-sm font-medium text-navy">{{ $record->is_anonymous ? 'Anonymous' : ($record->donor_name ?? $record->member?->fullName() ?? '-') }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Category</dt><dd class="mt-1 text-sm capitalize text-navy">{{ $record->category ?? '-' }}{{ $record->subcategory ? ' · '.$record->subcategory : '' }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Date given</dt><dd class="mt-1 text-sm text-navy">{{ $record->given_at?->format('j F Y, H:i') ?? '-' }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Method</dt><dd class="mt-1 text-sm capitalize text-navy">{{ str_replace('_', ' ', $record->payment_method ?? '-') }}</dd></div>
                 <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Project</dt><dd class="mt-1 text-sm text-navy">{{ $record->project?->title ?? 'General giving' }}</dd></div>
                 <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Status</dt><dd class="mt-1"><x-badge :tone="$record->status === 'completed' ? 'emerald' : 'gold'">{{ ucfirst($record->status ?? 'pending') }}</x-badge></dd></div>
             </dl>

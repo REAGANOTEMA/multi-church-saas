@@ -95,7 +95,7 @@
                 <div class="space-y-4 text-sm">
                     <div class="flex items-center justify-between gap-4">
                         <span class="text-ink/55">Plan</span>
-                        <span class="font-semibold text-navy">{{ $subscription->plan?->name ?? '—' }}</span>
+                        <span class="font-semibold text-navy">{{ $subscription->plan?->name ?? '-' }}</span>
                     </div>
                     <div class="flex items-center justify-between gap-4">
                         <span class="text-ink/55">Status</span>
@@ -107,7 +107,7 @@
                     </div>
                     <div class="flex items-center justify-between gap-4">
                         <span class="text-ink/55">Ends</span>
-                        <span class="text-navy">{{ $subscription->ends_at?->format('j M Y') ?? '—' }}</span>
+                        <span class="text-navy">{{ $subscription->ends_at?->format('j M Y') ?? '-' }}</span>
                     </div>
                 </div>
             @else

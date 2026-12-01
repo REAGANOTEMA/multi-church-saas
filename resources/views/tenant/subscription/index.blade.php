@@ -19,11 +19,11 @@
     <x-card class="mt-7" title="Current plan" eyebrow="Workspace access" description="Your ministry modules remain available while this subscription is usable, including any grace period.">
         @if ($current)
             <dl class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Plan</dt><dd class="mt-1 font-display text-xl text-navy">{{ $current->plan?->name ?? '—' }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Plan</dt><dd class="mt-1 font-display text-xl text-navy">{{ $current->plan?->name ?? 'â€”' }}</dd></div>
                 <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Cycle</dt><dd class="mt-1 capitalize text-navy">{{ $current->billing_cycle }}</dd></div>
-                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Started</dt><dd class="mt-1 text-navy">{{ $current->starts_at?->format('j M Y') ?? '—' }}</dd></div>
-                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Ends</dt><dd class="mt-1 text-navy">{{ $current->ends_at?->format('j M Y') ?? '—' }}</dd></div>
-                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Grace until</dt><dd class="mt-1 text-navy">{{ $current->grace_until?->format('j M Y') ?? '—' }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Started</dt><dd class="mt-1 text-navy">{{ $current->starts_at?->format('j M Y') ?? 'â€”' }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Ends</dt><dd class="mt-1 text-navy">{{ $current->ends_at?->format('j M Y') ?? 'â€”' }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Grace until</dt><dd class="mt-1 text-navy">{{ $current->grace_until?->format('j M Y') ?? 'â€”' }}</dd></div>
             </dl>
         @else
             <x-empty-state compact title="No active subscription" description="Choose one of the plans below to generate an invoice. Your plan activates after payment is confirmed." />
@@ -33,11 +33,11 @@
     @if ($pending)
         <x-card class="mt-6" title="Payment pending" eyebrow="Invoice" description="Your current workspace access is unchanged until this payment is confirmed.">
             <dl class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Plan</dt><dd class="mt-1 font-display text-xl text-navy">{{ $pending->plan?->name ?? '—' }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Plan</dt><dd class="mt-1 font-display text-xl text-navy">{{ $pending->plan?->name ?? 'â€”' }}</dd></div>
                 <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Cycle</dt><dd class="mt-1 capitalize text-navy">{{ $pending->billing_cycle }}</dd></div>
-                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Invoice</dt><dd class="mt-1 font-mono text-xs text-navy">{{ $pendingInvoice?->invoice_no ?? '—' }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Invoice</dt><dd class="mt-1 font-mono text-xs text-navy">{{ $pendingInvoice?->invoice_no ?? 'â€”' }}</dd></div>
                 <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Amount</dt><dd class="mt-1 text-navy">{{ $pendingInvoice?->currency ?? 'UGX' }} {{ number_format((float) ($pendingInvoice?->amount ?? 0), 0) }}</dd></div>
-                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Due</dt><dd class="mt-1 text-navy">{{ $pendingInvoice?->due_at?->format('j M Y') ?? '—' }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Due</dt><dd class="mt-1 text-navy">{{ $pendingInvoice?->due_at?->format('j M Y') ?? 'â€”' }}</dd></div>
                 <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Status</dt><dd class="mt-1 text-navy">{{ $pendingInvoice?->status ?? 'pending' }}</dd></div>
             </dl>
         </x-card>

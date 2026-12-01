@@ -56,7 +56,7 @@
             <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">Built with care</p>
             <h2 class="mt-3 font-display text-3xl text-navy">A platform your whole church can grow into.</h2>
             <p class="mt-3 max-w-2xl text-sm leading-7 text-ink/65">
-                Child-safety boundaries, role-based access and explicit consent are treated as foundations — not afterthoughts.
+                Child-safety boundaries, role-based access and explicit consent are treated as foundations - not afterthoughts.
             </p>
         </div>
         <div class="flex flex-wrap gap-3">

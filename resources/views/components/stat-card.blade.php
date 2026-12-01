@@ -1,6 +1,6 @@
 @props([
     'label' => '',
-    'value' => '—',
+    'value' => '-',
     'hint' => null,
     'tone' => 'navy',
 ])

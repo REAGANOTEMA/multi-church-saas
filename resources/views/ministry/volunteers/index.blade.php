@@ -35,7 +35,7 @@
                                 <span class="mt-0.5 block text-xs text-ink/50">{{ $assignment->event?->title ?? 'No event' }}</span>
                             </td>
                             <td class="px-3 py-4 text-ink/60">
-                                <span class="block">{{ $assignment->assigned_at?->format('j M Y, H:i') ?? '—' }}</span>
+                                <span class="block">{{ $assignment->assigned_at?->format('j M Y, H:i') ?? '-' }}</span>
                                 <span class="mt-0.5 block text-xs text-ink/50">{{ number_format((float) $assignment->hours, 2) }} hrs</span>
                             </td>
                             <td class="px-3 py-4"><x-badge :tone="$assignment->status === 'confirmed' || $assignment->status === 'completed' ? 'emerald' : ($assignment->status === 'cancelled' ? 'rose' : 'slate')">{{ ucfirst($assignment->status) }}</x-badge></td>
@@ -93,7 +93,7 @@
                 <x-form-input name="role" label="Service role" :value="old('role')" required />
                 <div class="grid gap-5 sm:grid-cols-2">
                     <x-form-select name="ministry_id" label="Ministry" :options="$ministries->pluck('name', 'id')->all()" :value="old('ministry_id')" placeholder="Optional" />
-                    <x-form-select name="event_id" label="Event" :options="$events->mapWithKeys(fn ($e) => [$e->id => $e->title . ($e->starts_at ? ' — '.$e->starts_at->format('j M') : '')])->all()" :value="old('event_id')" placeholder="Optional" />
+                    <x-form-select name="event_id" label="Event" :options="$events->mapWithKeys(fn ($e) => [$e->id => $e->title . ($e->starts_at ? ' - '.$e->starts_at->format('j M') : '')])->all()" :value="old('event_id')" placeholder="Optional" />
                 </div>
                 <div class="grid gap-5 sm:grid-cols-2">
                     <x-form-input name="assigned_at" type="datetime-local" label="Assigned at" :value="old('assigned_at', now()->format('Y-m-d\TH:i'))" />

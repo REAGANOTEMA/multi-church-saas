@@ -27,7 +27,7 @@
                             </td>
                             <td class="px-3 py-4 text-ink/65">
                                 <span class="block">{{ $registration->event?->title ?? 'Event' }}</span>
-                                <span class="mt-0.5 block text-xs text-ink/50">{{ $registration->event?->starts_at?->format('j M Y, H:i') ?? '—' }}</span>
+                                <span class="mt-0.5 block text-xs text-ink/50">{{ $registration->event?->starts_at?->format('j M Y, H:i') ?? '-' }}</span>
                             </td>
                             <td class="px-3 py-4"><x-badge :tone="$registration->status === 'confirmed' ? 'emerald' : ($registration->status === 'cancelled' ? 'rose' : 'slate')">{{ ucfirst($registration->status) }}</x-badge></td>
                             <td class="px-3 py-4"><x-badge :tone="$registration->payment_status === 'paid' ? 'emerald' : ($registration->payment_status === 'pending' ? 'gold' : 'slate')">{{ str_replace('_', ' ', ucfirst($registration->payment_status)) }}</x-badge></td>
@@ -61,7 +61,7 @@
         <x-card title="Add registration" eyebrow="New registration">
             <form method="POST" action="{{ route('ministry.registrations.store') }}" class="space-y-5">
                 @csrf
-                <x-form-select name="event_id" label="Event" :options="$events->mapWithKeys(fn ($e) => [$e->id => $e->title . ($e->starts_at ? ' — '.$e->starts_at->format('j M') : '')])->all()" :value="old('event_id')" required />
+                <x-form-select name="event_id" label="Event" :options="$events->mapWithKeys(fn ($e) => [$e->id => $e->title . ($e->starts_at ? ' - '.$e->starts_at->format('j M') : '')])->all()" :value="old('event_id')" required />
                 <x-form-select name="member_id" label="Member (optional)" :options="$members->mapWithKeys(fn ($m) => [$m->id => $m->fullName() . ($m->member_no ? ' ('.$m->member_no.')' : '')])->all()" :value="old('member_id')" placeholder="Guest / not a member" />
                 <x-form-input name="name" label="Registrant name" :value="old('name')" required />
                 <div class="grid gap-5 sm:grid-cols-2">

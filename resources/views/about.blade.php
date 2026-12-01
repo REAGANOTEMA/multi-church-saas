@@ -7,7 +7,7 @@
                 KINGDOM CONNECT began with a simple observation: church leaders were doing sacred work with scattered tools. Membership in one notebook, giving in another, sermons on a phone, prayer requests in a chat thread.
             </p>
             <p class="mt-5 max-w-2xl text-base leading-8 text-ink/70">
-                We set out to make one considered home for that work — orderly enough for finance teams, gentle enough for pastoral care, and clear enough for a volunteer on their first Sunday.
+                We set out to make one considered home for that work - orderly enough for finance teams, gentle enough for pastoral care, and clear enough for a volunteer on their first Sunday.
             </p>
         </div>
 

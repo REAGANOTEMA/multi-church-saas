@@ -3,7 +3,7 @@
         <div class="flex items-center gap-5">
             <div class="grid size-16 shrink-0 place-items-center rounded-[2px] bg-navy text-center text-ivory">
                 <div>
-                    <p class="font-display text-2xl leading-none text-gold-soft">{{ $event->starts_at?->format('d') ?? '—' }}</p>
+                    <p class="font-display text-2xl leading-none text-gold-soft">{{ $event->starts_at?->format('d') ?? '-' }}</p>
                     <p class="mt-1 text-[9px] uppercase tracking-[0.14em] text-ivory/60">{{ $event->starts_at?->format('M') ?? '' }}</p>
                 </div>
             </div>

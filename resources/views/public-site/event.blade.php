@@ -1,4 +1,4 @@
-<x-public-layout :title="$event->title.' — '.$church->name">
+<x-public-layout :title="$event->title.' - '.$church->name">
     <article>
         <header class="brand-cinema relative isolate -mx-5 overflow-hidden px-5 py-14 text-ivory sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10 lg:py-18">
             @if ($banner = $church->bannerUrl())

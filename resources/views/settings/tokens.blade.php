@@ -19,7 +19,7 @@
                                     <x-badge :tone="$token->revoked_at ? 'rose' : 'emerald'">{{ $token->revoked_at ? 'Revoked' : 'Active' }}</x-badge>
                                 </div>
                                 <p class="mt-2 text-xs text-ink/55">
-                                    Created {{ $token->created_at?->format('j M Y') ?? '—' }}
+                                    Created {{ $token->created_at?->format('j M Y') ?? '-' }}
                                     <span class="mx-2 text-navy/20">·</span>
                                     Expires {{ $token->expires_at?->format('j M Y') ?? 'never' }}
                                 </p>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-    <x-brand-head title="Church Workspace" description="{{ config('kingdom.name') }} — a reverent church workspace for membership, stewardship, teaching and pastoral care." />
+    <x-brand-head title="Church Workspace" description="{{ config('kingdom.name') }} - a reverent church workspace for membership, stewardship, teaching and pastoral care." />
     <script>
         window.KINGDOM_CONFIG = {{ \Illuminate\Support\Js::from([
             'name' => config('kingdom.name'),

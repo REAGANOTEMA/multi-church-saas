@@ -29,8 +29,8 @@
         </div>
         <div class="mt-6 h-3 w-full bg-parchment"><div class="h-full bg-emerald" style="width: {{ $progress }}%"></div></div>
         <div class="mt-4 flex flex-wrap justify-between gap-3 text-xs text-ink/55">
-            <span>Started {{ $project->starts_at?->format('j M Y') ?? '—' }}</span>
-            <span>Target date {{ $project->ends_at?->format('j M Y') ?? '—' }}</span>
+            <span>Started {{ $project->starts_at?->format('j M Y') ?? '-' }}</span>
+            <span>Target date {{ $project->ends_at?->format('j M Y') ?? '-' }}</span>
         </div>
     </x-card>
 

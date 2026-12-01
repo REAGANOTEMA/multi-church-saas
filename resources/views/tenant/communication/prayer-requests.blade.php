@@ -20,7 +20,7 @@
                             <div class="flex flex-wrap items-start justify-between gap-3">
                                 <div>
                                     <h3 class="font-display text-lg text-navy">{{ $request->is_confidential ? 'Confidential request' : $request->title }}</h3>
-                                    <p class="mt-1 text-xs text-ink/50">{{ $request->created_at?->format('j M Y, H:i') ?? '—' }}</p>
+                                    <p class="mt-1 text-xs text-ink/50">{{ $request->created_at?->format('j M Y, H:i') ?? '-' }}</p>
                                 </div>
                                 <x-badge :tone="$request->status === 'responded' ? 'emerald' : 'gold'">{{ ucfirst($request->status ?? 'open') }}</x-badge>
                             </div>

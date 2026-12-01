@@ -20,9 +20,9 @@
                             <a href="{{ route('events.show', $event) }}" class="font-medium text-navy hover:text-gold">{{ $event->title }}</a>
                             <span class="mt-0.5 block text-xs text-ink/50">{{ $event->is_online ? 'Online' : ($event->location ?: 'Location not set') }}</span>
                         </td>
-                        <td class="px-3 py-4 text-ink/65">{{ $event->starts_at?->format('j M Y, H:i') ?? '—' }}</td>
-                        <td class="px-3 py-4 text-ink/60">{{ $event->location ?? '—' }}</td>
-                        <td class="px-3 py-4 capitalize text-ink/60">{{ $event->category ?? '—' }}</td>
+                        <td class="px-3 py-4 text-ink/65">{{ $event->starts_at?->format('j M Y, H:i') ?? '-' }}</td>
+                        <td class="px-3 py-4 text-ink/60">{{ $event->location ?? '-' }}</td>
+                        <td class="px-3 py-4 capitalize text-ink/60">{{ $event->category ?? '-' }}</td>
                         <td class="px-3 py-4"><x-badge :tone="$event->status === 'scheduled' ? 'emerald' : 'slate'">{{ ucfirst($event->status ?? 'scheduled') }}</x-badge></td>
                         <td class="px-3 py-4">
                             <div class="flex flex-wrap gap-3 text-xs">

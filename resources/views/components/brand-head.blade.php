@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="{{ config('kingdom.name') }}">
-<title>{{ $title ? $title.' — '.config('kingdom.name') : config('kingdom.name') }}</title>
+<title>{{ $title ? $title.' - '.config('kingdom.name') : config('kingdom.name') }}</title>
 
 <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('icons/favicon-16.png') }}">

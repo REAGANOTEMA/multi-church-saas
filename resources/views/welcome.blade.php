@@ -32,7 +32,7 @@
                         {{ config('kingdom.tagline') }}
                     </h1>
                     <p class="mt-7 max-w-xl text-base leading-8 text-ivory/70">
-                        A calm, connected workspace for membership, stewardship, teaching and pastoral care — designed for churches of every size.
+                        A calm, connected workspace for membership, stewardship, teaching and pastoral care - designed for churches of every size.
                     </p>
                     <div class="mt-10 flex flex-wrap items-center gap-4">
                         @if (Route::has('register'))
@@ -43,7 +43,7 @@
                         @endif
                     </div>
                     <p class="rule-gold mt-14 max-w-xl pt-6 text-sm leading-7 text-ivory/60">
-                        {{ config('kingdom.scriptures.unity.0') }} — {{ config('kingdom.scriptures.unity.1') }} ({{ config('kingdom.bible_translation') }})
+                        {{ config('kingdom.scriptures.unity.0') }} - {{ config('kingdom.scriptures.unity.1') }} ({{ config('kingdom.bible_translation') }})
                     </p>
                 </div>
                 <div class="hidden self-center rounded-[2px] border border-gold/20 bg-navy/60 p-8 shadow-folio lg:block">

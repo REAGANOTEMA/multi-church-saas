@@ -56,7 +56,7 @@ async function handleNavigation(request) {
         if (shell) return shell;
 
         return new Response(
-            '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KINGDOM CONNECT — Offline</title></head><body style="font-family:Georgia,serif;background:#f8f5ee;color:#0b1f3a;padding:3rem"><h1>KINGDOM CONNECT</h1><p>The workspace is offline. Please reconnect to continue.</p></body></html>',
+            '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KINGDOM CONNECT - Offline</title></head><body style="font-family:Georgia,serif;background:#f8f5ee;color:#0b1f3a;padding:3rem"><h1>KINGDOM CONNECT</h1><p>The workspace is offline. Please reconnect to continue.</p></body></html>',
             { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
         );
     }

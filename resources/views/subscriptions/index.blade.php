@@ -30,10 +30,10 @@
     <x-card class="mt-7" title="Current plan" eyebrow="Workspace access" description="Billing status is read from subscription and invoice records.">
         @if ($current)
             <dl class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Plan</dt><dd class="mt-1 font-display text-xl text-navy">{{ $current->plan?->name ?? '—' }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Plan</dt><dd class="mt-1 font-display text-xl text-navy">{{ $current->plan?->name ?? '-' }}</dd></div>
                 <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Cycle</dt><dd class="mt-1 capitalize text-navy">{{ $current->billing_cycle }}</dd></div>
-                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Started</dt><dd class="mt-1 text-navy">{{ $current->starts_at?->format('j M Y') ?? '—' }}</dd></div>
-                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Ends</dt><dd class="mt-1 text-navy">{{ $current->ends_at?->format('j M Y') ?? '—' }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Started</dt><dd class="mt-1 text-navy">{{ $current->starts_at?->format('j M Y') ?? '-' }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Ends</dt><dd class="mt-1 text-navy">{{ $current->ends_at?->format('j M Y') ?? '-' }}</dd></div>
             </dl>
         @else
             <x-empty-state compact title="No active subscription" description="Choose a plan below to create a real subscription and invoice." />
@@ -86,7 +86,7 @@
                                 <div>
                                     <p class="font-mono text-xs text-ink/50">{{ $invoice->invoice_no }}</p>
                                     <p class="mt-1 font-display text-xl text-navy">{{ $invoice->currency }} {{ number_format((float) $invoice->amount, 2) }}</p>
-                                    <p class="mt-1 text-xs text-ink/55">{{ $invoice->subscription?->plan?->name ?? 'Plan unavailable' }} · {{ $invoice->subscription?->billing_cycle ?? '—' }}</p>
+                                    <p class="mt-1 text-xs text-ink/55">{{ $invoice->subscription?->plan?->name ?? 'Plan unavailable' }} · {{ $invoice->subscription?->billing_cycle ?? '-' }}</p>
                                 </div>
                                 <x-badge :tone="$invoice->status === 'paid' ? 'emerald' : ($invoice->status === 'cancelled' ? 'slate' : 'gold')">{{ ucfirst($invoice->status ?? 'pending') }}</x-badge>
                             </div>
@@ -121,11 +121,11 @@
                 <x-table :columns="['Reference', 'Amount', 'Provider', 'Status', 'Processed']" caption="Subscription payment transactions" dense>
                     @foreach ($transactions as $transaction)
                         <tr class="hover:bg-parchment/30">
-                            <td class="px-3 py-3 font-mono text-xs text-ink/60">{{ $transaction->reference ?: '—' }}</td>
+                            <td class="px-3 py-3 font-mono text-xs text-ink/60">{{ $transaction->reference ?: '-' }}</td>
                             <td class="px-3 py-3 text-ink/70">{{ $transaction->currency }} {{ number_format((float) $transaction->amount, 2) }}</td>
                             <td class="px-3 py-3 text-ink/60">{{ $transaction->provider }}</td>
                             <td class="px-3 py-3"><x-badge :tone="$transaction->status === 'completed' ? 'emerald' : ($transaction->status === 'failed' ? 'rose' : 'gold')">{{ ucfirst($transaction->status) }}</x-badge></td>
-                            <td class="px-3 py-3 text-ink/60">{{ $transaction->processed_at?->format('j M Y, H:i') ?? '—' }}</td>
+                            <td class="px-3 py-3 text-ink/60">{{ $transaction->processed_at?->format('j M Y, H:i') ?? '-' }}</td>
                         </tr>
                     @endforeach
                 </x-table>

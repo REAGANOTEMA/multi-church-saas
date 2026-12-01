@@ -17,7 +17,7 @@
         <form method="POST" action="{{ route('appointments.store') }}" class="grid gap-5 md:grid-cols-2">
             @csrf
             <x-form-select name="member_id" label="Member" :options="$members->mapWithKeys(fn ($m) => [$m->id => $m->fullName() . ($m->member_no ? ' ('.$m->member_no.')' : '')])->all()" :value="old('member_id')" required />
-            <x-form-select name="pastor_id" label="Pastor" :options="$pastors->mapWithKeys(fn ($p) => [$p->id => ($p->user?->name ?? 'Pastor') . ($p->title ? ' — '.$p->title : '')])->all()" :value="old('pastor_id')" required />
+            <x-form-select name="pastor_id" label="Pastor" :options="$pastors->mapWithKeys(fn ($p) => [$p->id => ($p->user?->name ?? 'Pastor') . ($p->title ? ' - '.$p->title : '')])->all()" :value="old('pastor_id')" required />
             <x-form-input name="type" label="Type" :value="old('type', 'counselling')" required />
             <x-form-input name="title" label="Title" :value="old('title')" />
             <x-form-input name="requested_at" type="datetime-local" label="Requested at" :value="old('requested_at')" />

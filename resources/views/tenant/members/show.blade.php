@@ -1,17 +1,17 @@
 @php
     $details = [
-        'Email' => $member->email ?? '—',
-        'Phone' => $member->phone ?? '—',
-        'Gender' => $member->gender ? ucfirst($member->gender) : '—',
-        'Date of birth' => $member->date_of_birth?->format('j M Y') ?? '—',
-        'Address' => $member->address ?? '—',
-        'City' => $member->city ?? '—',
-        'Occupation' => $member->occupation ?? '—',
-        'Employer' => $member->employer ?? '—',
-        'Marital status' => $member->marital_status ? ucfirst($member->marital_status) : '—',
-        'Baptism date' => $member->baptism_date?->format('j M Y') ?? '—',
-        'Joined at' => $member->joined_at?->format('j M Y') ?? '—',
-        'Member number' => $member->member_no ?? '—',
+        'Email' => $member->email ?? '-',
+        'Phone' => $member->phone ?? '-',
+        'Gender' => $member->gender ? ucfirst($member->gender) : '-',
+        'Date of birth' => $member->date_of_birth?->format('j M Y') ?? '-',
+        'Address' => $member->address ?? '-',
+        'City' => $member->city ?? '-',
+        'Occupation' => $member->occupation ?? '-',
+        'Employer' => $member->employer ?? '-',
+        'Marital status' => $member->marital_status ? ucfirst($member->marital_status) : '-',
+        'Baptism date' => $member->baptism_date?->format('j M Y') ?? '-',
+        'Joined at' => $member->joined_at?->format('j M Y') ?? '-',
+        'Member number' => $member->member_no ?? '-',
     ];
 @endphp
 

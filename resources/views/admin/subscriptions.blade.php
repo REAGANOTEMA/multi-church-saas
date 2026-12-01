@@ -27,8 +27,8 @@
                                 {{ ucfirst($subscription->status) }}
                             </x-badge>
                         </td>
-                        <td class="px-3 py-4 text-ink/60">{{ $subscription->starts_at?->format('j M Y') ?? '—' }}</td>
-                        <td class="px-3 py-4 text-ink/60">{{ $subscription->ends_at?->format('j M Y') ?? '—' }}</td>
+                        <td class="px-3 py-4 text-ink/60">{{ $subscription->starts_at?->format('j M Y') ?? '-' }}</td>
+                        <td class="px-3 py-4 text-ink/60">{{ $subscription->ends_at?->format('j M Y') ?? '-' }}</td>
                     </tr>
                 @endforeach
             </x-table>

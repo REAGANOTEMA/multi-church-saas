@@ -27,10 +27,10 @@
                     A quieter place to do sacred work.
                 </h2>
                 <p class="mt-7 text-base leading-8 text-ivory/70">
-                    Membership, stewardship, sermons and pastoral care — held together in one considered workspace for your whole church.
+                    Membership, stewardship, sermons and pastoral care - held together in one considered workspace for your whole church.
                 </p>
                 <div class="rule-gold mt-10 pt-8 text-sm leading-7 text-ivory/60">
-                    {{ config('kingdom.scriptures.colossians.0') }} — {{ config('kingdom.scriptures.colossians.1') }} ({{ config('kingdom.bible_translation') }})
+                    {{ config('kingdom.scriptures.colossians.0') }} - {{ config('kingdom.scriptures.colossians.1') }} ({{ config('kingdom.bible_translation') }})
                 </div>
             </div>
 

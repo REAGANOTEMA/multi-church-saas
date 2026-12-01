@@ -37,11 +37,11 @@
                         <tr class="hover:bg-parchment/30">
                             <td class="px-3 py-4">
                                 <span class="block font-medium text-navy">{{ $record->is_anonymous ? 'Anonymous' : ($record->donor_name ?? $record->member?->fullName() ?? 'Unknown donor') }}</span>
-                                <span class="mt-0.5 block font-mono text-xs text-ink/50">{{ $record->receipt_no ?? '—' }}</span>
+                                <span class="mt-0.5 block font-mono text-xs text-ink/50">{{ $record->receipt_no ?? '-' }}</span>
                             </td>
-                            <td class="px-3 py-4 capitalize text-ink/65">{{ $record->category ?? '—' }}</td>
+                            <td class="px-3 py-4 capitalize text-ink/65">{{ $record->category ?? '-' }}</td>
                             <td class="px-3 py-4 font-medium text-navy">{{ $record->currency ?? 'UGX' }} {{ number_format((float) $record->amount, 0) }}</td>
-                            <td class="px-3 py-4 text-ink/60">{{ $record->given_at?->format('j M Y') ?? '—' }}</td>
+                            <td class="px-3 py-4 text-ink/60">{{ $record->given_at?->format('j M Y') ?? '-' }}</td>
                             <td class="px-3 py-4">
                                 <x-badge :tone="$record->status === 'completed' ? 'emerald' : 'gold'">{{ ucfirst($record->status ?? 'pending') }}</x-badge>
                             </td>

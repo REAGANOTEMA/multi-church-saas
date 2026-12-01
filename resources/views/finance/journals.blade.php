@@ -29,7 +29,7 @@
                         @foreach ($entry->lines as $line)
                             <tr class="hover:bg-parchment/30">
                                 <td class="px-3 py-3 font-medium text-navy">{{ $accountNames[$line->account_id] ?? 'Account '.$line->account_id }}</td>
-                                <td class="px-3 py-3 text-ink/60">{{ $line->memo ?: '—' }}</td>
+                                <td class="px-3 py-3 text-ink/60">{{ $line->memo ?: '-' }}</td>
                                 <td class="px-3 py-3 text-ink/70">{{ number_format((float) $line->debit, 2) }}</td>
                                 <td class="px-3 py-3 text-ink/70">{{ number_format((float) $line->credit, 2) }}</td>
                             </tr>

@@ -21,3 +21,9 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+login-credentials.*
+*.pem
+*.key
+*.p12
+/storage/app/private
+/public/build/manifest.json.bak

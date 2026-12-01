@@ -3,7 +3,7 @@
         <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">Plans & billing</p>
         <h1 class="mt-5 font-display text-5xl leading-[1.06] tracking-tight text-navy sm:text-6xl">Simple plans for steady growth.</h1>
         <p class="mt-6 text-base leading-8 text-ink/70">
-            Every plan begins with a 14-day trial of the full workspace. Choose monthly, quarterly or annual billing — no hidden setup fees, no pressure.
+            Every plan begins with a 14-day trial of the full workspace. Choose monthly, quarterly or annual billing - no hidden setup fees, no pressure.
         </p>
     </section>
 

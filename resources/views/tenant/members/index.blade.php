@@ -30,16 +30,16 @@
                     <tr class="hover:bg-parchment/30">
                         <td class="px-3 py-4">
                             <a href="{{ route('members.show', $member) }}" class="font-medium text-navy hover:text-gold">{{ $member->fullName() }}</a>
-                            <span class="mt-0.5 block text-xs text-ink/50">{{ $member->member_no ?? '—' }}</span>
+                            <span class="mt-0.5 block text-xs text-ink/50">{{ $member->member_no ?? '-' }}</span>
                         </td>
                         <td class="px-3 py-4 text-ink/65">
-                            <span class="block">{{ $member->email ?? '—' }}</span>
+                            <span class="block">{{ $member->email ?? '-' }}</span>
                             <span class="block text-xs text-ink/50">{{ $member->phone ?? '' }}</span>
                         </td>
                         <td class="px-3 py-4">
                             <x-badge :tone="($member->membership_status ?? '') === 'active' ? 'emerald' : 'slate'">{{ ucfirst($member->membership_status ?? 'unknown') }}</x-badge>
                         </td>
-                        <td class="px-3 py-4 text-ink/60">{{ $member->joined_at?->format('j M Y') ?? '—' }}</td>
+                        <td class="px-3 py-4 text-ink/60">{{ $member->joined_at?->format('j M Y') ?? '-' }}</td>
                         <td class="px-3 py-4">
                             <div class="flex flex-wrap gap-3 text-xs">
                                 <a class="font-semibold text-navy hover:text-gold" href="{{ route('members.show', $member) }}">View</a>

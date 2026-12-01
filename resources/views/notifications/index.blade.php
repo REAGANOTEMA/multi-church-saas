@@ -40,7 +40,7 @@
                                 <p class="mt-2 text-sm leading-6 text-ink/65">{{ $notification->body }}</p>
                             @endif
                             <p class="mt-2 text-xs text-ink/50">
-                                {{ $notification->created_at?->format('j M Y, H:i') ?? '—' }}
+                                {{ $notification->created_at?->format('j M Y, H:i') ?? '-' }}
                                 <span class="mx-2 text-ink/25">·</span>
                                 {{ str_replace('_', ' ', $notification->type) }}
                             </p>

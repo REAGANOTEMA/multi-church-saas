@@ -35,7 +35,7 @@
                             <td class="px-3 py-4">
                                 <x-badge :tone="match ($church->status) { 'active' => 'emerald', 'pending' => 'gold', 'suspended' => 'rose', default => 'slate' }">{{ ucfirst($church->status ?? 'unknown') }}</x-badge>
                             </td>
-                            <td class="px-3 py-4 text-ink/60">{{ $church->created_at?->format('j M Y') ?? '—' }}</td>
+                            <td class="px-3 py-4 text-ink/60">{{ $church->created_at?->format('j M Y') ?? '-' }}</td>
                         </tr>
                     @endforeach
                 </x-table>

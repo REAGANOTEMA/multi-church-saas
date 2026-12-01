@@ -27,8 +27,8 @@
                     <tr class="hover:bg-parchment/30">
                         <td class="px-3 py-3 font-mono text-xs text-ink/60">{{ $account->code }}</td>
                         <td class="px-3 py-3 font-medium text-navy">{{ $account->name }}</td>
-                        <td class="px-3 py-3 capitalize text-ink/60">{{ str_replace('_', ' ', $account->account_type ?? '—') }}</td>
-                        <td class="px-3 py-3 text-ink/60">{{ $account->parent_id ?? '—' }}</td>
+                        <td class="px-3 py-3 capitalize text-ink/60">{{ str_replace('_', ' ', $account->account_type ?? '-') }}</td>
+                        <td class="px-3 py-3 text-ink/60">{{ $account->parent_id ?? '-' }}</td>
                         <td class="px-3 py-3"><x-badge :tone="$account->is_active ? 'emerald' : 'slate'">{{ $account->is_active ? 'Active' : 'Inactive' }}</x-badge></td>
                     </tr>
                 @endforeach

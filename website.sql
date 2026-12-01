@@ -904,3 +904,385 @@ CREATE TABLE IF NOT EXISTS guardian_consents (
     CONSTRAINT guardian_consents_child_fk FOREIGN KEY (child_member_id) REFERENCES members(id) ON DELETE CASCADE,
     CONSTRAINT guardian_consents_guardian_fk FOREIGN KEY (guardian_member_id) REFERENCES members(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Kingdom Connect additive church-domain tables (fellowship, pastoral, finance, devices)
+
+CREATE TABLE IF NOT EXISTS follow_ups (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    church_id BIGINT UNSIGNED NOT NULL,
+    member_id BIGINT UNSIGNED NULL,
+    visitor_id BIGINT UNSIGNED NULL,
+    assigned_to BIGINT UNSIGNED NULL,
+    type VARCHAR(100) NOT NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'open',
+    due_at TIMESTAMP NULL,
+    completed_at TIMESTAMP NULL,
+    notes TEXT NULL,
+    created_by BIGINT UNSIGNED NULL,
+    deleted_at TIMESTAMP NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    KEY follow_ups_church_index (church_id),
+    KEY follow_ups_status_index (status),
+    KEY follow_ups_due_index (due_at),
+    CONSTRAINT follow_ups_church_fk FOREIGN KEY (church_id) REFERENCES churches(id) ON DELETE CASCADE,
+    CONSTRAINT follow_ups_member_fk FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE SET NULL,
+    CONSTRAINT follow_ups_visitor_fk FOREIGN KEY (visitor_id) REFERENCES visitors(id) ON DELETE SET NULL,
+    CONSTRAINT follow_ups_assigned_fk FOREIGN KEY (assigned_to) REFERENCES users(id) ON DELETE SET NULL,
+    CONSTRAINT follow_ups_created_by_fk FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS pastoral_cases (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    church_id BIGINT UNSIGNED NOT NULL,
+    member_id BIGINT UNSIGNED NULL,
+    pastor_id BIGINT UNSIGNED NULL,
+    title VARCHAR(191) NOT NULL,
+    case_type VARCHAR(100) NOT NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'open',
+    priority VARCHAR(20) NOT NULL DEFAULT 'normal',
+    opened_at TIMESTAMP NULL,
+    closed_at TIMESTAMP NULL,
+    summary TEXT NULL,
+    private_notes TEXT NULL,
+    created_by BIGINT UNSIGNED NULL,
+    deleted_at TIMESTAMP NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    KEY pastoral_cases_church_index (church_id),
+    KEY pastoral_cases_status_index (status),
+    CONSTRAINT pastoral_cases_church_fk FOREIGN KEY (church_id) REFERENCES churches(id) ON DELETE CASCADE,
+    CONSTRAINT pastoral_cases_member_fk FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE SET NULL,
+    CONSTRAINT pastoral_cases_pastor_fk FOREIGN KEY (pastor_id) REFERENCES pastors(id) ON DELETE SET NULL,
+    CONSTRAINT pastoral_cases_created_by_fk FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS service_roles (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    church_id BIGINT UNSIGNED NOT NULL,
+    name VARCHAR(191) NOT NULL,
+    description TEXT NULL,
+    ministry_id BIGINT UNSIGNED NULL,
+    is_active TINYINT(1) NOT NULL DEFAULT 1,
+    deleted_at TIMESTAMP NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    KEY service_roles_church_index (church_id),
+    CONSTRAINT service_roles_church_fk FOREIGN KEY (church_id) REFERENCES churches(id) ON DELETE CASCADE,
+    CONSTRAINT service_roles_ministry_fk FOREIGN KEY (ministry_id) REFERENCES ministries(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS spiritual_profiles (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    church_id BIGINT UNSIGNED NOT NULL,
+    member_id BIGINT UNSIGNED NOT NULL,
+    salvation_date DATE NULL,
+    baptism_status VARCHAR(30) NULL,
+    discipleship_stage VARCHAR(100) NULL,
+    spiritual_gifts JSON NULL,
+    ministry_interests JSON NULL,
+    care_notes TEXT NULL,
+    last_reviewed_at TIMESTAMP NULL,
+    reviewed_by BIGINT UNSIGNED NULL,
+    deleted_at TIMESTAMP NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    UNIQUE KEY spiritual_profiles_church_member_unique (church_id, member_id),
+    CONSTRAINT spiritual_profiles_church_fk FOREIGN KEY (church_id) REFERENCES churches(id) ON DELETE CASCADE,
+    CONSTRAINT spiritual_profiles_member_fk FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE,
+    CONSTRAINT spiritual_profiles_reviewer_fk FOREIGN KEY (reviewed_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS volunteer_shifts (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    church_id BIGINT UNSIGNED NOT NULL,
+    volunteer_id BIGINT UNSIGNED NULL,
+    service_role_id BIGINT UNSIGNED NULL,
+    event_id BIGINT UNSIGNED NULL,
+    ministry_id BIGINT UNSIGNED NULL,
+    shift_date DATE NOT NULL,
+    start_time TIME NULL,
+    end_time TIME NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'assigned',
+    notes TEXT NULL,
+    assigned_by BIGINT UNSIGNED NULL,
+    deleted_at TIMESTAMP NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    KEY volunteer_shifts_church_index (church_id),
+    KEY volunteer_shifts_date_index (shift_date),
+    CONSTRAINT volunteer_shifts_church_fk FOREIGN KEY (church_id) REFERENCES churches(id) ON DELETE CASCADE,
+    CONSTRAINT volunteer_shifts_volunteer_fk FOREIGN KEY (volunteer_id) REFERENCES volunteer_profiles(id) ON DELETE SET NULL,
+    CONSTRAINT volunteer_shifts_role_fk FOREIGN KEY (service_role_id) REFERENCES service_roles(id) ON DELETE SET NULL,
+    CONSTRAINT volunteer_shifts_event_fk FOREIGN KEY (event_id) REFERENCES events(id) ON DELETE SET NULL,
+    CONSTRAINT volunteer_shifts_ministry_fk FOREIGN KEY (ministry_id) REFERENCES ministries(id) ON DELETE SET NULL,
+    CONSTRAINT volunteer_shifts_assigned_by_fk FOREIGN KEY (assigned_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS posts (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    church_id BIGINT UNSIGNED NOT NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    type VARCHAR(40) NOT NULL DEFAULT 'encouragement',
+    title VARCHAR(191) NULL,
+    body LONGTEXT NOT NULL,
+    scripture_reference VARCHAR(191) NULL,
+    media_path VARCHAR(255) NULL,
+    media_caption VARCHAR(255) NULL,
+    visibility VARCHAR(20) NOT NULL DEFAULT 'church',
+    status VARCHAR(20) NOT NULL DEFAULT 'published',
+    published_at TIMESTAMP NULL,
+    pinned_at TIMESTAMP NULL,
+    deleted_at TIMESTAMP NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    KEY posts_church_status_index (church_id, status, published_at),
+    CONSTRAINT posts_church_fk FOREIGN KEY (church_id) REFERENCES churches(id) ON DELETE CASCADE,
+    CONSTRAINT posts_user_fk FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS post_comments (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    church_id BIGINT UNSIGNED NOT NULL,
+    post_id BIGINT UNSIGNED NOT NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    parent_id BIGINT UNSIGNED NULL,
+    body LONGTEXT NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'published',
+    edited_at TIMESTAMP NULL,
+    deleted_at TIMESTAMP NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    KEY post_comments_post_index (post_id, status),
+    CONSTRAINT post_comments_church_fk FOREIGN KEY (church_id) REFERENCES churches(id) ON DELETE CASCADE,
+    CONSTRAINT post_comments_post_fk FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE,
+    CONSTRAINT post_comments_user_fk FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT post_comments_parent_fk FOREIGN KEY (parent_id) REFERENCES post_comments(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS post_reactions (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    church_id BIGINT UNSIGNED NOT NULL,
+    post_id BIGINT UNSIGNED NOT NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    reaction VARCHAR(30) NOT NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    UNIQUE KEY post_reactions_post_user_unique (post_id, user_id),
+    CONSTRAINT post_reactions_church_fk FOREIGN KEY (church_id) REFERENCES churches(id) ON DELETE CASCADE,
+    CONSTRAINT post_reactions_post_fk FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE,
+    CONSTRAINT post_reactions_user_fk FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS post_bookmarks (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    church_id BIGINT UNSIGNED NOT NULL,
+    post_id BIGINT UNSIGNED NOT NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    UNIQUE KEY post_bookmarks_post_user_unique (post_id, user_id),
+    CONSTRAINT post_bookmarks_church_fk FOREIGN KEY (church_id) REFERENCES churches(id) ON DELETE CASCADE,
+    CONSTRAINT post_bookmarks_post_fk FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE,
+    CONSTRAINT post_bookmarks_user_fk FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS post_reports (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    church_id BIGINT UNSIGNED NOT NULL,
+    post_id BIGINT UNSIGNED NULL,
+    comment_id BIGINT UNSIGNED NULL,
+    reporter_id BIGINT UNSIGNED NOT NULL,
+    reason VARCHAR(100) NOT NULL,
+    details TEXT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'open',
+    reviewed_by BIGINT UNSIGNED NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    KEY post_reports_church_index (church_id),
+    CONSTRAINT post_reports_church_fk FOREIGN KEY (church_id) REFERENCES churches(id) ON DELETE CASCADE,
+    CONSTRAINT post_reports_post_fk FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE,
+    CONSTRAINT post_reports_comment_fk FOREIGN KEY (comment_id) REFERENCES post_comments(id) ON DELETE CASCADE,
+    CONSTRAINT post_reports_reporter_fk FOREIGN KEY (reporter_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT post_reports_reviewer_fk FOREIGN KEY (reviewed_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS testimonies (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    church_id BIGINT UNSIGNED NOT NULL,
+    member_id BIGINT UNSIGNED NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    title VARCHAR(191) NOT NULL,
+    body LONGTEXT NOT NULL,
+    scripture_reference VARCHAR(191) NULL,
+    is_public TINYINT(1) NOT NULL DEFAULT 0,
+    status VARCHAR(20) NOT NULL DEFAULT 'pending',
+    approved_by BIGINT UNSIGNED NULL,
+    approved_at TIMESTAMP NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    KEY testimonies_church_status_index (church_id, status),
+    CONSTRAINT testimonies_church_fk FOREIGN KEY (church_id) REFERENCES churches(id) ON DELETE CASCADE,
+    CONSTRAINT testimonies_member_fk FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE SET NULL,
+    CONSTRAINT testimonies_user_fk FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT testimonies_approver_fk FOREIGN KEY (approved_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS prayer_participations (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    church_id BIGINT UNSIGNED NOT NULL,
+    prayer_request_id BIGINT UNSIGNED NOT NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    UNIQUE KEY prayer_participations_unique (prayer_request_id, user_id),
+    CONSTRAINT prayer_participations_church_fk FOREIGN KEY (church_id) REFERENCES churches(id) ON DELETE CASCADE,
+    CONSTRAINT prayer_participations_request_fk FOREIGN KEY (prayer_request_id) REFERENCES prayer_requests(id) ON DELETE CASCADE,
+    CONSTRAINT prayer_participations_user_fk FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS bible_reading_progress (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    church_id BIGINT UNSIGNED NOT NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    plan_id BIGINT UNSIGNED NULL,
+    day_number SMALLINT UNSIGNED NULL,
+    completed_on DATE NOT NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    UNIQUE KEY bible_reading_progress_unique (user_id, plan_id, day_number),
+    CONSTRAINT bible_reading_progress_church_fk FOREIGN KEY (church_id) REFERENCES churches(id) ON DELETE CASCADE,
+    CONSTRAINT bible_reading_progress_user_fk FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT bible_reading_progress_plan_fk FOREIGN KEY (plan_id) REFERENCES reading_plans(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS sermon_comments (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    church_id BIGINT UNSIGNED NOT NULL,
+    sermon_id BIGINT UNSIGNED NOT NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    parent_id BIGINT UNSIGNED NULL,
+    body LONGTEXT NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'published',
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    KEY sermon_comments_sermon_index (sermon_id),
+    CONSTRAINT sermon_comments_church_fk FOREIGN KEY (church_id) REFERENCES churches(id) ON DELETE CASCADE,
+    CONSTRAINT sermon_comments_sermon_fk FOREIGN KEY (sermon_id) REFERENCES sermons(id) ON DELETE CASCADE,
+    CONSTRAINT sermon_comments_user_fk FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT sermon_comments_parent_fk FOREIGN KEY (parent_id) REFERENCES sermon_comments(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS payment_webhook_events (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    church_id BIGINT UNSIGNED NULL,
+    provider VARCHAR(50) NOT NULL,
+    event_id VARCHAR(191) NOT NULL,
+    payload_hash VARCHAR(64) NOT NULL,
+    signature_valid TINYINT(1) NOT NULL DEFAULT 0,
+    status VARCHAR(20) NOT NULL DEFAULT 'received',
+    error TEXT NULL,
+    processed_at TIMESTAMP NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    UNIQUE KEY payment_webhook_events_provider_event_unique (provider, event_id),
+    CONSTRAINT payment_webhook_events_church_fk FOREIGN KEY (church_id) REFERENCES churches(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS refunds (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    church_id BIGINT UNSIGNED NOT NULL,
+    payment_transaction_id BIGINT UNSIGNED NOT NULL,
+    amount DECIMAL(14,2) NOT NULL,
+    currency VARCHAR(10) NOT NULL DEFAULT 'UGX',
+    reason VARCHAR(191) NULL,
+    provider_reference VARCHAR(191) NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'pending',
+    processed_by BIGINT UNSIGNED NULL,
+    processed_at TIMESTAMP NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    KEY refunds_church_index (church_id),
+    CONSTRAINT refunds_church_fk FOREIGN KEY (church_id) REFERENCES churches(id) ON DELETE CASCADE,
+    CONSTRAINT refunds_payment_tx_fk FOREIGN KEY (payment_transaction_id) REFERENCES payment_transactions(id) ON DELETE CASCADE,
+    CONSTRAINT refunds_processor_fk FOREIGN KEY (processed_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS bank_transactions (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    church_id BIGINT UNSIGNED NOT NULL,
+    account_id BIGINT UNSIGNED NULL,
+    transaction_date DATE NOT NULL,
+    description VARCHAR(191) NOT NULL,
+    amount DECIMAL(14,2) NOT NULL,
+    direction VARCHAR(10) NOT NULL DEFAULT 'in',
+    reference VARCHAR(191) NULL,
+    reconciled_at TIMESTAMP NULL,
+    created_by BIGINT UNSIGNED NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    KEY bank_transactions_church_date_index (church_id, transaction_date),
+    CONSTRAINT bank_transactions_church_fk FOREIGN KEY (church_id) REFERENCES churches(id) ON DELETE CASCADE,
+    CONSTRAINT bank_transactions_account_fk FOREIGN KEY (account_id) REFERENCES chart_of_accounts(id) ON DELETE SET NULL,
+    CONSTRAINT bank_transactions_created_by_fk FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS pledge_payments (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    church_id BIGINT UNSIGNED NOT NULL,
+    pledge_id BIGINT UNSIGNED NOT NULL,
+    giving_record_id BIGINT UNSIGNED NULL,
+    amount DECIMAL(14,2) NOT NULL,
+    paid_at TIMESTAMP NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    KEY pledge_payments_church_index (church_id),
+    CONSTRAINT pledge_payments_church_fk FOREIGN KEY (church_id) REFERENCES churches(id) ON DELETE CASCADE,
+    CONSTRAINT pledge_payments_pledge_fk FOREIGN KEY (pledge_id) REFERENCES pledges(id) ON DELETE CASCADE,
+    CONSTRAINT pledge_payments_giving_fk FOREIGN KEY (giving_record_id) REFERENCES giving_records(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS recurring_giving_runs (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    church_id BIGINT UNSIGNED NOT NULL,
+    recurring_giving_id BIGINT UNSIGNED NOT NULL,
+    due_at DATE NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'pending',
+    provider_reference VARCHAR(191) NULL,
+    processed_at TIMESTAMP NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    UNIQUE KEY recurring_giving_runs_unique (recurring_giving_id, due_at),
+    CONSTRAINT recurring_giving_runs_church_fk FOREIGN KEY (church_id) REFERENCES churches(id) ON DELETE CASCADE,
+    CONSTRAINT recurring_giving_runs_recurring_fk FOREIGN KEY (recurring_giving_id) REFERENCES recurring_givings(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS device_tokens (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    church_id BIGINT UNSIGNED NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    token VARCHAR(512) NOT NULL,
+    platform VARCHAR(30) NOT NULL DEFAULT 'web',
+    is_active TINYINT(1) NOT NULL DEFAULT 1,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    UNIQUE KEY device_tokens_token_unique (token),
+    KEY device_tokens_user_index (user_id),
+    CONSTRAINT device_tokens_church_fk FOREIGN KEY (church_id) REFERENCES churches(id) ON DELETE SET NULL,
+    CONSTRAINT device_tokens_user_fk FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS member_documents (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    church_id BIGINT UNSIGNED NOT NULL,
+    member_id BIGINT UNSIGNED NOT NULL,
+    title VARCHAR(191) NOT NULL,
+    path VARCHAR(255) NOT NULL,
+    uploaded_by BIGINT UNSIGNED NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    KEY member_documents_church_index (church_id),
+    CONSTRAINT member_documents_church_fk FOREIGN KEY (church_id) REFERENCES churches(id) ON DELETE CASCADE,
+    CONSTRAINT member_documents_member_fk FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE,
+    CONSTRAINT member_documents_uploader_fk FOREIGN KEY (uploaded_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

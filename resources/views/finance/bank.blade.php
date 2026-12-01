@@ -25,12 +25,12 @@
             <x-table :columns="['Date', 'Description', 'Account', 'Amount', 'Direction', 'Reference', 'Reconciled']" caption="Bank transactions" dense>
                 @foreach ($transactions as $transaction)
                     <tr class="hover:bg-parchment/30">
-                        <td class="px-3 py-3 text-ink/70">{{ $transaction->transaction_date ? \Illuminate\Support\Carbon::parse($transaction->transaction_date)->format('j M Y') : '—' }}</td>
+                        <td class="px-3 py-3 text-ink/70">{{ $transaction->transaction_date ? \Illuminate\Support\Carbon::parse($transaction->transaction_date)->format('j M Y') : '-' }}</td>
                         <td class="px-3 py-3 font-medium text-navy">{{ $transaction->description }}</td>
-                        <td class="px-3 py-3 text-ink/60">{{ $transaction->account_id ? ($accounts[$transaction->account_id] ?? 'Account '.$transaction->account_id) : '—' }}</td>
+                        <td class="px-3 py-3 text-ink/60">{{ $transaction->account_id ? ($accounts[$transaction->account_id] ?? 'Account '.$transaction->account_id) : '-' }}</td>
                         <td class="px-3 py-3 text-ink/70">{{ number_format((float) $transaction->amount, 2) }}</td>
                         <td class="px-3 py-3 capitalize text-ink/60">{{ $transaction->direction }}</td>
-                        <td class="px-3 py-3 font-mono text-xs text-ink/50">{{ $transaction->reference ?: '—' }}</td>
+                        <td class="px-3 py-3 font-mono text-xs text-ink/50">{{ $transaction->reference ?: '-' }}</td>
                         <td class="px-3 py-3"><x-badge :tone="$transaction->reconciled_at ? 'emerald' : 'gold'">{{ $transaction->reconciled_at ? 'Reconciled' : 'Pending' }}</x-badge></td>
                     </tr>
                 @endforeach

@@ -29,10 +29,10 @@
                         <tr class="hover:bg-parchment/30">
                             <td class="px-3 py-4">
                                 <p class="font-medium text-navy">{{ $person }}</p>
-                                <p class="mt-0.5 text-xs text-ink/50">{{ $record->member?->member_no ?? ($record->visitor_id ? 'Visitor' : '—') }}</p>
+                                <p class="mt-0.5 text-xs text-ink/50">{{ $record->member?->member_no ?? ($record->visitor_id ? 'Visitor' : '-') }}</p>
                             </td>
                             <td class="px-3 py-4 text-ink/65">{{ $eventTitle }}</td>
-                            <td class="px-3 py-4 text-ink/60">{{ $record->checked_in_at?->format('j M Y, H:i') ?? '—' }}</td>
+                            <td class="px-3 py-4 text-ink/60">{{ $record->checked_in_at?->format('j M Y, H:i') ?? '-' }}</td>
                             <td class="px-3 py-4"><x-badge tone="slate">{{ strtoupper($record->method ?? 'manual') }}</x-badge></td>
                         </tr>
                     @endforeach
@@ -46,7 +46,7 @@
         <x-card title="Record attendance" eyebrow="New check-in">
             <form method="POST" action="{{ route('attendance.store') }}" class="space-y-5">
                 @csrf
-                <x-form-select name="event_id" label="Event" :options="$eventOptions->mapWithKeys(fn ($e) => [$e->id => $e->title . ($e->starts_at ? ' — '.$e->starts_at->format('j M') : '')])->all()" :value="old('event_id')" placeholder="Optional" />
+                <x-form-select name="event_id" label="Event" :options="$eventOptions->mapWithKeys(fn ($e) => [$e->id => $e->title . ($e->starts_at ? ' - '.$e->starts_at->format('j M') : '')])->all()" :value="old('event_id')" placeholder="Optional" />
                 <x-form-select name="member_id" label="Member" :options="$memberOptions->mapWithKeys(fn ($m) => [$m->id => $m->fullName() . ($m->member_no ? ' ('.$m->member_no.')' : '')])->all()" :value="old('member_id')" placeholder="Select member" />
                 <x-form-select name="visitor_id" label="Visitor" :options="$visitorOptions->pluck('name','id')->all()" :value="old('visitor_id')" placeholder="Or select visitor" />
                 <x-form-input name="service_type" label="Service type" :value="old('service_type')" placeholder="Sunday service, prayer meeting..." />

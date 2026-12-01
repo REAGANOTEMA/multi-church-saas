@@ -9,7 +9,7 @@
                     <span class="text-gold-soft">Care with intention.</span>
                 </h1>
                 <p class="mt-7 max-w-xl text-base leading-8 text-ivory/70">
-                    A calm, connected workspace for membership, giving, sermons, events and pastoral communication — designed for the way ministries actually serve people.
+                    A calm, connected workspace for membership, giving, sermons, events and pastoral communication - designed for the way ministries actually serve people.
                 </p>
                 <div class="mt-9 flex flex-wrap items-center gap-3">
                     <x-button :href="route('register')" size="lg">Begin your 14-day trial</x-button>
@@ -51,7 +51,7 @@
     </section>
 
     <section class="mt-28">
-        <x-section-heading eyebrow="The foundation" title="A church office that feels unhurried." description="Nine considered modules replace scattered spreadsheets, chat threads and shoebox receipts — without adding noise to your day." />
+        <x-section-heading eyebrow="The foundation" title="A church office that feels unhurried." description="Nine considered modules replace scattered spreadsheets, chat threads and shoebox receipts - without adding noise to your day." />
 
         <div class="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-3">
             @foreach ([
@@ -96,7 +96,7 @@
                     {{ config('kingdom.name') }} keeps membership, giving, sermons, prayer and pastoral care together in one considered workspace, so your church can spend less time searching and more time serving.
                 </p>
                 <p class="rule-gold mt-9 pt-7 text-sm leading-7 text-ivory/60">
-                    {{ config('kingdom.scriptures.body.0') }} — {{ config('kingdom.scriptures.body.1') }} ({{ config('kingdom.bible_translation') }})
+                    {{ config('kingdom.scriptures.body.0') }} - {{ config('kingdom.scriptures.body.1') }} ({{ config('kingdom.bible_translation') }})
                 </p>
             </div>
             <div class="rule-gold grid grid-cols-1 gap-8 pt-10 sm:grid-cols-2">

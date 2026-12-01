@@ -53,9 +53,9 @@
         <x-card class="mt-6" title="Payment details" eyebrow="Receipt">
             <dl class="grid gap-4 sm:grid-cols-2">
                 <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Provider</dt><dd class="mt-1 capitalize text-navy">{{ $order->provider ?? 'test' }}</dd></div>
-                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Reference</dt><dd class="mt-1 font-mono text-xs text-navy">{{ $order->reference ?? '—' }}</dd></div>
-                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Paid at</dt><dd class="mt-1 text-navy">{{ $order->paid_at?->format('j M Y, H:i') ?? '—' }}</dd></div>
-                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Phone</dt><dd class="mt-1 text-navy">{{ $order->customer_phone ?? '—' }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Reference</dt><dd class="mt-1 font-mono text-xs text-navy">{{ $order->reference ?? '-' }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Paid at</dt><dd class="mt-1 text-navy">{{ $order->paid_at?->format('j M Y, H:i') ?? '-' }}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-[0.16em] text-ink/50">Phone</dt><dd class="mt-1 text-navy">{{ $order->customer_phone ?? '-' }}</dd></div>
             </dl>
             <div class="mt-6 flex flex-wrap gap-3 border-t border-navy/10 pt-5">
                 <x-button :href="route('bookstore.index')" variant="secondary">Back to bookstore</x-button>

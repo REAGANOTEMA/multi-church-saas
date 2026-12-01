@@ -8,6 +8,8 @@ class BibleReadingProgress extends TenantModel
 {
     use HasFactory;
 
+    protected $table = 'bible_reading_progress';
+
     protected $fillable = ['church_id', 'user_id', 'plan_id', 'day_number', 'completed_on'];
 
     protected function casts(): array

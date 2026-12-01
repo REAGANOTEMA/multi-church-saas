@@ -26,7 +26,7 @@
                         <td class="px-3 py-4 text-ink/65">{{ $appointment->pastor?->user?->name ?? 'Pastor' }}</td>
                         <td class="px-3 py-4 text-ink/65">{{ ucfirst(str_replace('_', ' ', $appointment->type)) }}</td>
                         <td class="px-3 py-4 text-ink/60">
-                            <span class="block">{{ $appointment->scheduled_at?->format('j M Y, H:i') ?? '—' }}</span>
+                            <span class="block">{{ $appointment->scheduled_at?->format('j M Y, H:i') ?? '-' }}</span>
                             <span class="mt-0.5 block text-xs text-ink/50">{{ $appointment->duration_minutes }} min</span>
                         </td>
                         <td class="px-3 py-4"><x-badge :tone="$appointment->status === 'completed' || $appointment->status === 'confirmed' ? 'emerald' : ($appointment->status === 'cancelled' ? 'rose' : 'gold')">{{ ucfirst($appointment->status) }}</x-badge></td>

@@ -1,4 +1,4 @@
-<x-public-layout :title="$identity['name'].' — Church directory'">
+<x-public-layout :title="$identity['name'].' - Church directory'">
     <section class="brand-cinema relative isolate -mx-5 overflow-hidden px-5 py-14 text-ivory sm:-mx-8 sm:px-8 sm:py-16 lg:-mx-10 lg:px-10 lg:py-24">
         <x-brand-seal size="lg" class="pointer-events-none absolute -right-10 -top-12 opacity-40 sm:size-56" />
         <div class="relative mx-auto max-w-6xl">

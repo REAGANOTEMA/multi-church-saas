@@ -28,10 +28,10 @@
             <x-card title="Details" eyebrow="Record">
                 <dl class="space-y-4 text-sm">
                     <div class="flex justify-between gap-4"><dt class="text-ink/55">Status</dt><dd><x-badge :tone="$sermon->status === 'published' ? 'emerald' : 'slate'">{{ ucfirst($sermon->status ?? 'draft') }}</x-badge></dd></div>
-                    <div class="flex justify-between gap-4"><dt class="text-ink/55">Format</dt><dd class="capitalize text-navy">{{ $sermon->format ?? '—' }}</dd></div>
-                    <div class="flex justify-between gap-4"><dt class="text-ink/55">Category</dt><dd class="capitalize text-navy">{{ $sermon->category ?? '—' }}</dd></div>
-                    <div class="flex justify-between gap-4"><dt class="text-ink/55">Duration</dt><dd class="text-navy">{{ $sermon->duration_minutes ? $sermon->duration_minutes.' min' : '—' }}</dd></div>
-                    <div class="flex justify-between gap-4"><dt class="text-ink/55">Published</dt><dd class="text-navy">{{ $sermon->published_at?->format('j M Y') ?? '—' }}</dd></div>
+                    <div class="flex justify-between gap-4"><dt class="text-ink/55">Format</dt><dd class="capitalize text-navy">{{ $sermon->format ?? '-' }}</dd></div>
+                    <div class="flex justify-between gap-4"><dt class="text-ink/55">Category</dt><dd class="capitalize text-navy">{{ $sermon->category ?? '-' }}</dd></div>
+                    <div class="flex justify-between gap-4"><dt class="text-ink/55">Duration</dt><dd class="text-navy">{{ $sermon->duration_minutes ? $sermon->duration_minutes.' min' : '-' }}</dd></div>
+                    <div class="flex justify-between gap-4"><dt class="text-ink/55">Published</dt><dd class="text-navy">{{ $sermon->published_at?->format('j M Y') ?? '-' }}</dd></div>
                     <div class="flex justify-between gap-4"><dt class="text-ink/55">Views</dt><dd class="text-navy">{{ number_format($sermon->views ?? 0) }}</dd></div>
                 </dl>
             </x-card>

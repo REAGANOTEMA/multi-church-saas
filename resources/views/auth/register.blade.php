@@ -1,5 +1,5 @@
 @php
-    $planOptions = ($plans ?? collect())->mapWithKeys(fn ($plan) => [$plan->slug => $plan->name.' — '.$plan->currency.' '.number_format((float) $plan->monthly_price, 0).' / month'])->all();
+    $planOptions = ($plans ?? collect())->mapWithKeys(fn ($plan) => [$plan->slug => $plan->name.' - '.$plan->currency.' '.number_format((float) $plan->monthly_price, 0).' / month'])->all();
 @endphp
 
 <x-auth-layout title="Create your workspace">
@@ -22,7 +22,7 @@
                 <x-form-input name="country" label="Country" :value="old('country', 'Uganda')" />
                 <x-form-input name="city" label="City" :value="old('city')" placeholder="Kampala" />
                 <x-form-select name="timezone" label="Timezone" :options="['Africa/Kampala' => 'Africa/Kampala', 'Africa/Nairobi' => 'Africa/Nairobi', 'UTC' => 'UTC']" :value="old('timezone', 'Africa/Kampala')" placeholder="Select timezone" />
-                <x-form-select name="currency" label="Currency" :options="['UGX' => 'UGX — Ugandan Shilling', 'KES' => 'KES — Kenyan Shilling', 'USD' => 'USD — US Dollar']" :value="old('currency', 'UGX')" placeholder="Select currency" />
+                <x-form-select name="currency" label="Currency" :options="['UGX' => 'UGX - Ugandan Shilling', 'KES' => 'KES - Kenyan Shilling', 'USD' => 'USD - US Dollar']" :value="old('currency', 'UGX')" placeholder="Select currency" />
             </div>
         </section>
 
@@ -53,8 +53,8 @@
     </form>
 
     <p class="mt-8 text-[10px] leading-5 text-ink/45">
-        {{ config('kingdom.name') }} — {{ config('kingdom.developer') }} —
-        <a href="{{ config('kingdom.developer_url') }}" target="_blank" rel="noopener noreferrer" class="text-navy underline decoration-gold/50 underline-offset-2 hover:text-gold">{{ config('kingdom.developer_url') }}</a> —
+        {{ config('kingdom.name') }} - {{ config('kingdom.developer') }} -
+        <a href="{{ config('kingdom.developer_url') }}" target="_blank" rel="noopener noreferrer" class="text-navy underline decoration-gold/50 underline-offset-2 hover:text-gold">{{ config('kingdom.developer_url') }}</a> -
         <a href="tel:{{ config('kingdom.developer_phone') }}" class="hover:text-gold">{{ config('kingdom.developer_phone') }}</a>
     </p>
 </x-auth-layout>

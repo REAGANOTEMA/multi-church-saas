@@ -20,12 +20,12 @@
                             <a href="{{ route('sermons.show', $sermon) }}" class="font-medium text-navy hover:text-gold">{{ $sermon->title }}</a>
                             <span class="mt-0.5 block text-xs text-ink/50">{{ $sermon->category ? ucfirst($sermon->category) : 'Uncategorised' }}</span>
                         </td>
-                        <td class="px-3 py-4 text-ink/65">{{ $sermon->scripture_reference ?? '—' }}</td>
-                        <td class="px-3 py-4 capitalize text-ink/60">{{ $sermon->format ?? '—' }}</td>
+                        <td class="px-3 py-4 text-ink/65">{{ $sermon->scripture_reference ?? '-' }}</td>
+                        <td class="px-3 py-4 capitalize text-ink/60">{{ $sermon->format ?? '-' }}</td>
                         <td class="px-3 py-4">
                             <x-badge :tone="$sermon->status === 'published' ? 'emerald' : 'slate'">{{ ucfirst($sermon->status ?? 'draft') }}</x-badge>
                         </td>
-                        <td class="px-3 py-4 text-ink/60">{{ $sermon->published_at?->format('j M Y') ?? '—' }}</td>
+                        <td class="px-3 py-4 text-ink/60">{{ $sermon->published_at?->format('j M Y') ?? '-' }}</td>
                         <td class="px-3 py-4">
                             <div class="flex flex-wrap gap-3 text-xs">
                                 <a class="font-semibold text-navy hover:text-gold" href="{{ route('sermons.show', $sermon) }}">View</a>

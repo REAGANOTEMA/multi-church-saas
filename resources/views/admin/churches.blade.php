@@ -30,14 +30,14 @@
                     <tr class="hover:bg-parchment/30">
                         <td class="px-3 py-4">
                             <span class="block font-medium text-navy">{{ $church->name }}</span>
-                            <span class="mt-0.5 block text-xs text-ink/50">{{ $church->city ?: '—' }}{{ $church->country ? ', '.$church->country : '' }}</span>
+                            <span class="mt-0.5 block text-xs text-ink/50">{{ $church->city ?: '-' }}{{ $church->country ? ', '.$church->country : '' }}</span>
                         </td>
                         <td class="px-3 py-4 text-ink/65">{{ $church->email }}</td>
                         <td class="px-3 py-4">
                             <x-badge :tone="match ($church->status) { 'active' => 'emerald', 'pending' => 'gold', 'suspended' => 'rose', default => 'slate' }">{{ ucfirst($church->status ?? 'unknown') }}</x-badge>
                         </td>
                         <td class="px-3 py-4 text-ink/65">{{ $church->activeSubscription?->plan?->name ?? 'No active plan' }}</td>
-                        <td class="px-3 py-4 text-ink/60">{{ $church->created_at?->format('j M Y') ?? '—' }}</td>
+                        <td class="px-3 py-4 text-ink/60">{{ $church->created_at?->format('j M Y') ?? '-' }}</td>
                         <td class="px-3 py-4">
                             <div class="flex flex-wrap gap-2">
                                 @if ($church->status !== 'active')

@@ -24,10 +24,10 @@
                 @foreach ($refunds as $refund)
                     <tr class="hover:bg-parchment/30">
                         <td class="px-3 py-3 font-mono text-xs text-ink/60">{{ $refund->transaction_reference ?: 'Transaction '.$refund->id }}</td>
-                        <td class="px-3 py-3 capitalize text-ink/60">{{ $refund->transaction_type ?? '—' }}</td>
+                        <td class="px-3 py-3 capitalize text-ink/60">{{ $refund->transaction_type ?? '-' }}</td>
                         <td class="px-3 py-3 font-medium text-navy">{{ $refund->currency ?? 'UGX' }} {{ number_format((float) $refund->amount, 2) }}</td>
-                        <td class="px-3 py-3 text-ink/60">{{ $refund->reason ?: '—' }}</td>
-                        <td class="px-3 py-3 font-mono text-xs text-ink/50">{{ $refund->provider_reference ?: '—' }}</td>
+                        <td class="px-3 py-3 text-ink/60">{{ $refund->reason ?: '-' }}</td>
+                        <td class="px-3 py-3 font-mono text-xs text-ink/50">{{ $refund->provider_reference ?: '-' }}</td>
                         <td class="px-3 py-3"><x-badge :tone="$refund->status === 'completed' ? 'emerald' : ($refund->status === 'failed' ? 'rose' : 'gold')">{{ ucfirst($refund->status ?? 'pending') }}</x-badge></td>
                     </tr>
                 @endforeach

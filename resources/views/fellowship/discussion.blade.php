@@ -41,8 +41,8 @@
         <x-card title="About this message" eyebrow="Record">
             <dl class="space-y-4 text-sm">
                 <div class="flex justify-between gap-4"><dt class="text-ink/55">Status</dt><dd class="text-navy">{{ ucfirst($sermon->status ?? 'draft') }}</dd></div>
-                <div class="flex justify-between gap-4"><dt class="text-ink/55">Format</dt><dd class="capitalize text-navy">{{ $sermon->format ?? '—' }}</dd></div>
-                <div class="flex justify-between gap-4"><dt class="text-ink/55">Published</dt><dd class="text-navy">{{ $sermon->published_at?->format('j M Y') ?? '—' }}</dd></div>
+                <div class="flex justify-between gap-4"><dt class="text-ink/55">Format</dt><dd class="capitalize text-navy">{{ $sermon->format ?? '-' }}</dd></div>
+                <div class="flex justify-between gap-4"><dt class="text-ink/55">Published</dt><dd class="text-navy">{{ $sermon->published_at?->format('j M Y') ?? '-' }}</dd></div>
             </dl>
         </x-card>
     </div>

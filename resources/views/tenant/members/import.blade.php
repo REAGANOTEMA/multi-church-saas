@@ -4,7 +4,7 @@
             <form method="POST" action="{{ route('members.import') }}" enctype="multipart/form-data" class="space-y-6">
                 @csrf
                 <x-form-input name="file" type="file" label="CSV file" :value="null" accept=".csv,.txt,text/csv,text/plain" required help="CSV or TXT, maximum 2 MB. The first row should contain column headings." />
-                <x-form-input name="dry_run" type="checkbox" label="Dry run — validate without importing" :value="old('dry_run', true)" />
+                <x-form-input name="dry_run" type="checkbox" label="Dry run - validate without importing" :value="old('dry_run', true)" />
                 <div class="flex flex-wrap items-center justify-end gap-3 border-t border-navy/10 pt-6">
                     <x-button :href="route('members.index')" variant="secondary">Cancel</x-button>
                     <x-button type="submit">Run import</x-button>

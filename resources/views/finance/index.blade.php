@@ -39,7 +39,7 @@
                     @foreach ($pledges as $pledge)
                         <tr class="hover:bg-parchment/30">
                             <td class="px-3 py-3 font-medium text-navy">{{ $pledge->member?->fullName() ?? 'Member unavailable' }}</td>
-                            <td class="px-3 py-3 capitalize text-ink/60">{{ $pledge->category ?? '—' }}</td>
+                            <td class="px-3 py-3 capitalize text-ink/60">{{ $pledge->category ?? '-' }}</td>
                             <td class="px-3 py-3 text-ink/70">{{ $currency }} {{ number_format((float) $pledge->amount, 0) }}</td>
                             <td class="px-3 py-3 text-navy">{{ $currency }} {{ number_format((float) $pledge->balance, 0) }}</td>
                             <td class="px-3 py-3"><x-badge :tone="$pledge->status === 'fulfilled' ? 'emerald' : 'gold'">{{ ucfirst($pledge->status ?? 'outstanding') }}</x-badge></td>
@@ -57,8 +57,8 @@
                     <x-table :columns="['Due', 'Category', 'Amount', 'Status']" caption="Recurring giving runs" dense>
                         @foreach ($recurringRuns as $run)
                             <tr class="hover:bg-parchment/30">
-                                <td class="px-3 py-3 text-ink/70">{{ $run->due_at ? \Illuminate\Support\Carbon::parse($run->due_at)->format('j M Y') : '—' }}</td>
-                                <td class="px-3 py-3 capitalize text-navy">{{ $run->category ?? '—' }}</td>
+                                <td class="px-3 py-3 text-ink/70">{{ $run->due_at ? \Illuminate\Support\Carbon::parse($run->due_at)->format('j M Y') : '-' }}</td>
+                                <td class="px-3 py-3 capitalize text-navy">{{ $run->category ?? '-' }}</td>
                                 <td class="px-3 py-3 text-ink/70">{{ $run->currency ?? 'UGX' }} {{ number_format((float) $run->amount, 0) }}</td>
                                 <td class="px-3 py-3"><x-badge :tone="$run->status === 'completed' ? 'emerald' : 'gold'">{{ ucfirst($run->status ?? 'pending') }}</x-badge></td>
                             </tr>

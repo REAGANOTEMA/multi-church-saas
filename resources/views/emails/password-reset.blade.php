@@ -44,7 +44,7 @@
                                 <a href="tel:{{ config('kingdom.developer_phone') }}" style="color:#e2c96f;">{{ config('kingdom.developer_phone') }}</a>
                             </p>
                             <p style="margin:10px 0 0;font-size:12px;line-height:1.7;color:#f8f5ee;">
-                                {{ config('kingdom.scriptures.colossians.0') }} — {{ config('kingdom.scriptures.colossians.1') }} ({{ config('kingdom.bible_translation') }})
+                                {{ config('kingdom.scriptures.colossians.0') }} - {{ config('kingdom.scriptures.colossians.1') }} ({{ config('kingdom.bible_translation') }})
                             </p>
                         </td>
                     </tr>

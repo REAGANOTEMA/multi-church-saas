@@ -9,7 +9,7 @@
         <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">Account security</p>
         <h1 class="mt-4 font-display text-4xl leading-tight text-navy sm:text-5xl">Protect your workspace.</h1>
         <p class="mt-4 text-sm leading-7 text-ink/65">
-            Add an authenticator app to your account. Keep your recovery codes somewhere safe — each one works once.
+            Add an authenticator app to your account. Keep your recovery codes somewhere safe - each one works once.
         </p>
     </div>
 
@@ -69,8 +69,8 @@
     </div>
 
     <p class="mt-8 text-[10px] leading-5 text-ink/45">
-        {{ config('kingdom.name') }} — {{ config('kingdom.developer') }} —
-        <a href="{{ config('kingdom.developer_url') }}" target="_blank" rel="noopener noreferrer" class="text-navy underline decoration-gold/50 underline-offset-2 hover:text-gold">{{ config('kingdom.developer_url') }}</a> —
+        {{ config('kingdom.name') }} - {{ config('kingdom.developer') }} -
+        <a href="{{ config('kingdom.developer_url') }}" target="_blank" rel="noopener noreferrer" class="text-navy underline decoration-gold/50 underline-offset-2 hover:text-gold">{{ config('kingdom.developer_url') }}</a> -
         <a href="tel:{{ config('kingdom.developer_phone') }}" class="hover:text-gold">{{ config('kingdom.developer_phone') }}</a>
     </p>
 </x-auth-layout>

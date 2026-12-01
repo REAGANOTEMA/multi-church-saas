@@ -52,8 +52,8 @@
                                 <tr class="hover:bg-parchment/30">
                                     <td class="px-3 py-4 text-navy">{{ $profile->member?->fullName() ?? 'Member #'.$profile->member_id }}</td>
                                     <td class="px-3 py-4 text-ink/65">{{ ucfirst(str_replace('_', ' ', $profile->discipleship_stage ?: 'not set')) }}</td>
-                                    <td class="px-3 py-4 text-ink/60">{{ is_array($profile->spiritual_gifts) ? implode(', ', $profile->spiritual_gifts) : ($profile->spiritual_gifts ?: '—') }}</td>
-                                    <td class="px-3 py-4 text-ink/60">{{ $profile->last_reviewed_at?->format('j M Y') ?? '—' }}</td>
+                                    <td class="px-3 py-4 text-ink/60">{{ is_array($profile->spiritual_gifts) ? implode(', ', $profile->spiritual_gifts) : ($profile->spiritual_gifts ?: '-') }}</td>
+                                    <td class="px-3 py-4 text-ink/60">{{ $profile->last_reviewed_at?->format('j M Y') ?? '-' }}</td>
                                     <td class="px-3 py-4 text-xs leading-5 text-ink/60">{{ \Illuminate\Support\Str::limit($profile->care_notes ?? 'No notes', 120) }}</td>
                                 </tr>
                             @endforeach
@@ -72,7 +72,7 @@
                                 <td class="px-3 py-4 text-navy">{{ $followUp->member?->fullName() ?? ($followUp->visitor?->name ?? 'Follow up #'.$followUp->id) }}</td>
                                 <td class="px-3 py-4 text-ink/65">{{ ucfirst(str_replace('_', ' ', $followUp->type)) }}</td>
                                 <td class="px-3 py-4 text-ink/65">{{ $followUp->assignee?->name ?? 'Unassigned' }}</td>
-                                <td class="px-3 py-4 text-ink/60">{{ $followUp->due_at?->format('j M Y') ?? '—' }}</td>
+                                <td class="px-3 py-4 text-ink/60">{{ $followUp->due_at?->format('j M Y') ?? '-' }}</td>
                                 <td class="px-3 py-4"><x-badge :tone="$followUp->status === 'completed' ? 'emerald' : ($followUp->status === 'cancelled' ? 'rose' : 'gold')">{{ ucfirst(str_replace('_', ' ', $followUp->status)) }}</x-badge></td>
                                 <td class="px-3 py-4">
                                     <form method="POST" action="{{ route('pastoral.follow-ups.update', $followUp->id) }}" class="space-y-2">
