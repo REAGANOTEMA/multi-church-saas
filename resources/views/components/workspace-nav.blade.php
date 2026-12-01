@@ -1,4 +1,4 @@
-@php
+﻿@php
     $workspaceLinks = [
         ['route' => 'dashboard', 'label' => 'Dashboard', 'patterns' => ['dashboard'], 'paths' => ['M4 10.5 12 4l8 6.5V20H4v-9.5Z', 'M9.5 20v-6h5v6']],
         ['route' => 'members.index', 'label' => 'Members', 'patterns' => ['members.*'], 'permission' => 'members.view', 'paths' => ['M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19', 'M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z', 'M17 8h4M19 6v4']],
@@ -22,6 +22,7 @@
         ['route' => 'announcements.index', 'label' => 'Announcements', 'patterns' => ['announcements.*'], 'paths' => ['M4 6h16v11H8l-4 3V6Z', 'M8 10h8M8 13h5']],
         ['route' => 'prayer-requests.index', 'label' => 'Prayer requests', 'patterns' => ['prayer-requests.*'], 'paths' => ['M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z']],
         ['route' => 'notifications.index', 'label' => 'Notifications', 'patterns' => ['notifications.*'], 'paths' => ['M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9', 'M10 21h4']],
+        ['route' => 'support.index', 'label' => 'Support', 'patterns' => ['support.*'], 'paths' => ['M4 5h16v11H8l-4 3V5Z', 'M8 9h8M8 12h6']],
     ];
 
     $manageLinks = [
@@ -38,6 +39,9 @@
         ['route' => 'admin.plans', 'label' => 'Plans', 'patterns' => ['admin.plans'], 'paths' => ['M5 4h14v16H5V4Z', 'M9 8h6M9 12h6M9 16h3']],
         ['route' => 'admin.subscriptions', 'label' => 'Subscriptions', 'patterns' => ['admin.subscriptions'], 'paths' => ['M3 7h18v10H3V7Z', 'M3 12h18', 'M7 17v2M17 17v2']],
         ['route' => 'admin.users', 'label' => 'Users & passwords', 'patterns' => ['admin.users*'], 'paths' => ['M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19', 'M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z', 'M17 8h4M19 6v4']],
+        ['route' => 'admin.announcements', 'label' => 'Announcements', 'patterns' => ['admin.announcements*'], 'paths' => ['M4 6h16v11H8l-4 3V6Z', 'M8 10h8M8 13h5']],
+        ['route' => 'admin.support', 'label' => 'Support tickets', 'patterns' => ['admin.support*'], 'paths' => ['M4 5h16v14H4V5Z', 'M8 9h8M8 13h5']],
+        ['route' => 'admin.audit-logs', 'label' => 'Audit logs', 'patterns' => ['admin.audit-logs*'], 'paths' => ['M5 4h14v16H5V4Z', 'M8 8h8M8 12h8M8 16h5']],
     ];
 
     $visibleLinks = function (array $links): array {
@@ -83,3 +87,5 @@
         </div>
     @endif
 </nav>
+
+

@@ -32,4 +32,9 @@ return [
         'card' => 'Visa / Mastercard',
         'manual' => 'Manual confirmation',
     ],
+    'embed' => [
+        'enabled' => env('KINGDOM_EMBED_ENABLED', true),
+        'frame_ancestors' => env('KINGDOM_EMBED_FRAME_ANCESTORS', '*'),
+        'token_ttl_minutes' => (int) env('KINGDOM_EMBED_TOKEN_TTL', 30),
+    ],
 ];

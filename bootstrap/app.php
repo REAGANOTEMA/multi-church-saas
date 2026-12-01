@@ -34,7 +34,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => EnsureRole::class,
             'permission' => EnsurePermission::class,
         ]);
-        $middleware->validateCsrfTokens(except: ['api/*', 'webhooks/*']);
+        $middleware->validateCsrfTokens(except: ['api/*', 'webhooks/*', 'embed/*/submit/*']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

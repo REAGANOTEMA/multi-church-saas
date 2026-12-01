@@ -12,11 +12,22 @@ class SecureHeaders
     {
         $response = $next($request);
 
+        $isEmbed = $request->routeIs('embed.*') || $request->is('embed/*');
+        $frameAncestors = $isEmbed ? $this->embedFrameAncestors() : "'self'";
+
         $response->headers->set('X-Content-Type-Options', 'nosniff');
-        $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
+        if ($isEmbed) {
+            $response->headers->remove('X-Frame-Options');
+        } else {
+            $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
+        }
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
-        $response->headers->set('Cross-Origin-Opener-Policy', 'same-origin');
+        if (! $isEmbed) {
+            $response->headers->set('Cross-Origin-Opener-Policy', 'same-origin');
+        } else {
+            $response->headers->remove('Cross-Origin-Opener-Policy');
+        }
         $response->headers->set('Content-Security-Policy', implode('; ', [
             "default-src 'self'",
             "script-src 'self' https://www.youtube.com https://www.youtube-nocookie.com",
@@ -28,7 +39,7 @@ class SecureHeaders
             "object-src 'none'",
             "base-uri 'self'",
             "form-action 'self'",
-            "frame-ancestors 'self'",
+            "frame-ancestors {$frameAncestors}",
         ]));
 
         if ($request->secure()) {
@@ -36,5 +47,27 @@ class SecureHeaders
         }
 
         return $response;
+    }
+
+    protected function embedFrameAncestors(): string
+    {
+        $configured = trim((string) config('kingdom.embed.frame_ancestors', '*'));
+        if ($configured === '' || $configured === '*') {
+            return '*';
+        }
+
+        $origins = preg_split('/[\s,]+/', $configured, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        $safe = [];
+        foreach ($origins as $origin) {
+            if ($origin === "'self'" || $origin === 'self') {
+                $safe[] = "'self'";
+                continue;
+            }
+            if (preg_match('/^https?:\/\/[A-Za-z0-9.\-:]+$/', $origin)) {
+                $safe[] = $origin;
+            }
+        }
+
+        return $safe ? implode(' ', array_values(array_unique($safe))) : '*';
     }
 }

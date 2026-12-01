@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 use App\Http\Controllers\Admin\PlatformController;
 use App\Http\Controllers\Auth\LoginController;
@@ -34,6 +34,8 @@ use App\Http\Controllers\Tenant\ProjectController;
 use App\Http\Controllers\Tenant\SermonController;
 use App\Http\Controllers\Tenant\SubscriptionController;
 use App\Http\Controllers\WebhookController;
+use App\Http\Controllers\Admin\PlatformOperationsController;
+use App\Http\Controllers\Tenant\SupportController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home')->middleware('throttle:60,1');
@@ -52,6 +54,19 @@ Route::get('/sites/{church}/sermons/{sermon}', [PublicSiteController::class, 'se
 Route::get('/sites/{church}/events/{event}', [PublicSiteController::class, 'event'])->name('public-site.event')->middleware('throttle:60,1');
 Route::post('/sites/{church}/prayer', [PublicContactController::class, 'storePrayer'])->name('public-site.prayer.store')->middleware('throttle:contact');
 Route::post('/sites/{church}/contact', [PublicContactController::class, 'storeContact'])->name('public-site.contact.store')->middleware('throttle:contact');
+
+Route::prefix('embed')->name('embed.')->middleware('throttle:60,1')->group(function () {
+    Route::get('/{church}/giving', [\App\Http\Controllers\Embed\EmbedController::class, 'giving'])->name('giving');
+    Route::get('/{church}/events', [\App\Http\Controllers\Embed\EmbedController::class, 'events'])->name('events');
+    Route::get('/{church}/sermons', [\App\Http\Controllers\Embed\EmbedController::class, 'sermons'])->name('sermons');
+    Route::get('/{church}/prayer', [\App\Http\Controllers\Embed\EmbedController::class, 'prayer'])->name('prayer');
+    Route::get('/{church}/contact', [\App\Http\Controllers\Embed\EmbedController::class, 'contact'])->name('contact');
+    Route::post('/{church}/submit/giving', [\App\Http\Controllers\Embed\EmbedController::class, 'storeGiving'])->name('giving.store')->middleware('throttle:20,1');
+    Route::post('/{church}/submit/event-registration', [\App\Http\Controllers\Embed\EmbedController::class, 'storeEventRegistration'])->name('event.register')->middleware('throttle:20,1');
+    Route::post('/{church}/submit/prayer', [\App\Http\Controllers\Embed\EmbedController::class, 'storePrayer'])->name('prayer.store')->middleware('throttle:contact');
+    Route::post('/{church}/submit/contact', [\App\Http\Controllers\Embed\EmbedController::class, 'storeContact'])->name('contact.store')->middleware('throttle:contact');
+    Route::get('/{church}/script.js', [\App\Http\Controllers\Embed\EmbedController::class, 'script'])->name('script');
+});
 
 Route::get('/login', [LoginController::class, 'showLogin'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])->name('login.submit')->middleware('throttle:login');
@@ -96,6 +111,11 @@ Route::middleware('auth')->group(function (): void {
         Route::get('/subscriptions', [PlatformController::class, 'subscriptions'])->name('subscriptions');
         Route::get('/users', [PlatformController::class, 'users'])->name('users');
         Route::put('/users/{user}/password', [PlatformController::class, 'updateUserPassword'])->name('users.password.update');
+        Route::get('/announcements', [PlatformOperationsController::class, 'announcements'])->name('announcements');
+        Route::post('/announcements', [PlatformOperationsController::class, 'storeAnnouncement'])->name('announcements.store');
+        Route::get('/support', [PlatformOperationsController::class, 'support'])->name('support');
+        Route::post('/support/{ticket}/reply', [PlatformOperationsController::class, 'replySupport'])->name('support.reply');
+        Route::get('/audit-logs', [PlatformOperationsController::class, 'auditLogs'])->name('audit-logs');
     });
 
     Route::middleware(['tenant', 'subscription'])->group(function (): void {
@@ -156,6 +176,8 @@ Route::middleware('auth')->group(function (): void {
 
 Route::middleware(['auth', 'tenant'])->group(function (): void {
     Route::get('notifications', [FinanceNotificationController::class, 'index'])->name('notifications.index');
+    Route::get('support', [SupportController::class, 'index'])->name('support.index');
+    Route::post('support', [SupportController::class, 'store'])->name('support.store');
     Route::post('notifications/mark-all-read', [FinanceNotificationController::class, 'markAllRead'])->name('notifications.mark-all-read');
     Route::put('notifications/{notification}/read', [FinanceNotificationController::class, 'markRead'])->name('notifications.mark-read');
 });
@@ -234,3 +256,6 @@ Route::middleware(['auth', 'tenant', 'subscription'])->group(function (): void {
     Route::post('subscriptions/plan', [FinanceSubscriptionController::class, 'selectPlan'])->name('subscriptions.plan')->middleware('permission:subscriptions.manage');
     Route::post('subscriptions/invoices/{invoice}/pay', [FinanceSubscriptionController::class, 'payInvoice'])->name('subscriptions.invoices.pay')->middleware('permission:subscriptions.manage');
 });
+
+
+

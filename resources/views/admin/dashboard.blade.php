@@ -1,10 +1,13 @@
-@php
+﻿@php
     $recentChurches = $recentChurches ?? collect();
     $adminLinks = [
         ['route' => 'admin.churches', 'label' => 'Review churches', 'description' => 'Approve new workspaces and manage status.'],
         ['route' => 'admin.plans', 'label' => 'Manage plans', 'description' => 'Adjust pricing, limits and included features.'],
         ['route' => 'admin.subscriptions', 'label' => 'View subscriptions', 'description' => 'Follow every church plan and billing cycle.'],
         ['route' => 'admin.users', 'label' => 'Reset user passwords', 'description' => 'Update passwords for any account on the platform.'],
+        ['route' => 'admin.announcements', 'label' => 'Platform announcements', 'description' => 'Broadcast system updates to churches.'],
+        ['route' => 'admin.support', 'label' => 'Support tickets', 'description' => 'Respond to church support requests.'],
+        ['route' => 'admin.audit-logs', 'label' => 'Audit logs', 'description' => 'Review platform and tenant actions.'],
     ];
 @endphp
 
@@ -58,3 +61,4 @@
         </x-card>
     </section>
 </x-app-layout>
+

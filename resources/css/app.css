@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+﻿@import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -29,171 +29,83 @@
 }
 
 @layer base {
-    html {
-        scroll-behavior: smooth;
-    }
-
+    html { scroll-behavior: smooth; }
     body {
-        min-height: 100vh;
-        min-height: 100dvh;
-        overflow-x: hidden;
-        background-color: var(--color-ivory);
-        color: var(--color-ink);
-        font-family: var(--font-sans);
-        -webkit-font-smoothing: antialiased;
+        min-height: 100vh; min-height: 100dvh; overflow-x: hidden;
+        background-color: var(--color-ivory); color: var(--color-ink);
+        font-family: var(--font-sans); -webkit-font-smoothing: antialiased;
     }
-
-    .dark body {
-        background-color: #081929;
-        color: #e6e9ee;
-    }
-
-    :focus-visible {
-        outline: 2px solid var(--color-gold);
-        outline-offset: 3px;
-    }
-
-    ::selection {
-        background-color: var(--color-gold);
-        color: var(--color-navy-deep);
-    }
-
-    h1, h2, h3 {
-        text-wrap: balance;
-    }
+    .dark body { background-color: #081929; color: #e6e9ee; }
+    :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+    ::selection { background-color: var(--color-gold); color: var(--color-navy-deep); }
+    h1, h2, h3 { text-wrap: balance; }
 }
 
 @utility paper-grain {
     background-image: radial-gradient(rgba(11, 31, 58, 0.05) 0.7px, transparent 0.7px);
     background-size: 6px 6px;
 }
-
-@utility folio-shadow {
-    box-shadow: 0 1px 0 rgba(11, 31, 58, 0.04), 0 18px 48px -36px rgba(11, 31, 58, 0.45);
-}
-
-@utility lift-shadow {
-    box-shadow: 0 24px 60px -40px rgba(6, 22, 41, 0.55);
-}
-
-@utility rule-gold {
-    border-top: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
-}
-
-@utility scrollbar-slim {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(11, 31, 58, 0.25) transparent;
-}
-
-@utility text-balance {
-    text-wrap: balance;
-}
-
+@utility folio-shadow { box-shadow: 0 1px 0 rgba(11, 31, 58, 0.04), 0 18px 48px -36px rgba(11, 31, 58, 0.45); }
+@utility lift-shadow { box-shadow: 0 24px 60px -40px rgba(6, 22, 41, 0.55); }
+@utility rule-gold { border-top: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent); }
+@utility scrollbar-slim { scrollbar-width: thin; scrollbar-color: rgba(11, 31, 58, 0.25) transparent; }
+@utility text-balance { text-wrap: balance; }
 @utility hero-canvas {
     background-color: var(--color-navy-deep);
     background-image:
         radial-gradient(circle at 82% 18%, rgba(201, 162, 39, 0.16), transparent 36%),
         linear-gradient(115deg, rgba(11, 31, 58, 0.98), rgba(6, 22, 41, 0.9));
 }
-
 @utility kc-prose {
-    color: var(--color-ink);
-    line-height: 1.85;
-
-    & p {
-        margin-block: 1rem;
-    }
-
-    & h2 {
-        font-family: var(--font-display);
-        font-size: 1.75rem;
-        margin-block: 1.75rem 0.75rem;
-        color: var(--color-navy);
-    }
-
-    & blockquote {
-        border-left: 3px solid var(--color-gold);
-        padding-left: 1.25rem;
-        font-family: var(--font-display);
-        font-size: 1.3rem;
-        color: var(--color-navy-soft);
-        margin-block: 1.5rem;
-    }
+    color: var(--color-ink); line-height: 1.85;
+    & p { margin-block: 1rem; }
+    & h2 { font-family: var(--font-display); font-size: 1.75rem; margin-block: 1.75rem 0.75rem; color: var(--color-navy); }
+    & blockquote { border-left: 3px solid var(--color-gold); padding-left: 1.25rem; font-family: var(--font-display); font-size: 1.3rem; color: var(--color-navy-soft); margin-block: 1.5rem; }
 }
-
 @utility brand-cinema {
-    position: relative;
-    isolation: isolate;
-    background-color: var(--color-navy-deep);
+    position: relative; isolation: isolate; background-color: var(--color-navy-deep);
     background-image:
         radial-gradient(circle at 78% 12%, color-mix(in srgb, var(--color-gold) 18%, transparent), transparent 38%),
         radial-gradient(circle at 12% 92%, color-mix(in srgb, var(--color-navy-soft) 70%, transparent), transparent 52%),
         linear-gradient(118deg, var(--color-navy), var(--color-navy-deep));
-
     &::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-        opacity: 0.22;
+        content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.22;
         background-image: radial-gradient(color-mix(in srgb, var(--color-ivory) 28%, transparent) 0.6px, transparent 0.6px);
         background-size: 7px 7px;
     }
 }
+@utility brand-glow { background: radial-gradient(circle, color-mix(in srgb, var(--color-gold) 22%, transparent), transparent 68%); }
+@keyframes kc-seal-float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-8px) scale(1.025); } }
+@utility brand-seal { position: relative; display: grid; place-items: center; filter: drop-shadow(0 18px 32px color-mix(in srgb, var(--color-navy-deep) 45%, transparent)); animation: kc-seal-float 9s ease-in-out infinite; }
+@utility brand-seal-float { animation: kc-seal-float 9s ease-in-out infinite; }
+@keyframes kc-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@utility animate-rise { animation: kc-rise 0.55s ease-out both; }
 
-@utility brand-glow {
-    background: radial-gradient(circle, color-mix(in srgb, var(--color-gold) 22%, transparent), transparent 68%);
+@utility art-panel {
+    position: relative; overflow: hidden;
+    background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(248,245,238,.92));
 }
-
-@keyframes kc-seal-float {
-    0%, 100% { transform: translateY(0) scale(1); }
-    50% { transform: translateY(-8px) scale(1.025); }
-}
-
-@utility brand-seal {
+.art-panel::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at top right, rgba(201,162,39,.12), transparent 35%), radial-gradient(circle at bottom left, rgba(11,31,58,.05), transparent 30%); }
+@utility section-ornament {
     position: relative;
-    display: grid;
-    place-items: center;
-    filter: drop-shadow(0 18px 32px color-mix(in srgb, var(--color-navy-deep) 45%, transparent));
-    animation: kc-seal-float 9s ease-in-out infinite;
 }
-
-@utility brand-seal-float {
-    animation: kc-seal-float 9s ease-in-out infinite;
+@utility glass-card {
+    background: linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.72));
+    backdrop-filter: blur(10px);
 }
-
-@keyframes kc-rise {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@utility animate-rise {
-    animation: kc-rise 0.55s ease-out both;
+@utility gold-line {
+    height: 2px; width: 4rem;
+    background: linear-gradient(90deg, var(--color-gold), transparent);
 }
 
 @media print {
     @page { size: A4; margin: 14mm; }
-
-    body {
-        background: white !important;
-        color: var(--color-navy-deep) !important;
-    }
-
+    body { background: white !important; color: var(--color-navy-deep) !important; }
     .no-print, [data-print-hide] { display: none !important; }
-
-    .print-sheet {
-        border: 1px solid color-mix(in srgb, var(--color-navy) 20%, transparent) !important;
-        box-shadow: none !important;
-        break-inside: avoid;
-    }
+    .print-sheet { border: 1px solid color-mix(in srgb, var(--color-navy) 20%, transparent) !important; box-shadow: none !important; break-inside: avoid; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-    }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 }
+
+
